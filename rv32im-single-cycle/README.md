@@ -304,7 +304,7 @@ Icarus Verilog 11.0 and XSim 2024.1.1 each passed 950 checks, including 774 dire
 
 ## RV32I Core Integration
 
-The implemented single-cycle system connects independent rv32i_core, instruction_memory and data_memory instances. The Core reuses the validated PC, Decoder, RF, ImmGen, ALU, Branch Unit, Next-PC Logic and LSU, adds operand and write-back multiplexers, and shares one PC+4 adder. The unified execution guard qualifies PC, RF and DMEM updates based on instruction fetch errors, illegal instructions, actual jump target alignment and LSU/DMEM faults. ECALL and EBREAK halt at the issuing PC. Sticky halted/fault/stop_reason and the registered commit trace clear through synchronous reset, while storage contents are retained. The RV32M execute-result source remains planned.
+The implemented single-cycle system connects independent rv32i_core, instruction_memory and data_memory instances. The Core reuses the validated PC, Decoder, RF, ImmGen, ALU, Branch Unit, Next-PC Logic and LSU, adds operand and write-back multiplexers, and shares one PC+4 adder. The unified execution guard qualifies PC, RF and DMEM updates based on instruction fetch errors, illegal instructions, actual jump target alignment and LSU/DMEM faults. ECALL and EBREAK halt at the issuing PC. Sticky halted/fault/stop_reason and the registered commit trace clear through synchronous reset, while storage contents are retained. The standalone MDU is verified; RV32M execute-result integration remains planned.
 
 ![Implemented RV32I architecture](docs/architecture/RV32I_Core_Integration_v0.1.png)
 
@@ -336,3 +336,31 @@ With a RISC-V GNU toolchain and Python, regenerate the checked-in test image and
 Icarus Verilog 11.0 and XSim 2024.1.1 each passed 232 system checks across 20 scenarios, covering all 40 base RV32I instructions (38 normal commit mnemonics and two system stops), 111 successful dynamic commits, branch outcomes, loops, loads/stores, function calls and fault/reset side-effect protection. All 22 prior-module regression runs passed. VCD, WDB and WCFG waveforms were saved.
 
 Vivado 2024.1.1 out-of-context synthesis of rv32i_system_top with the populated 256-word IMEM and 256-word DMEM at 0x1000 passed on xc7z020clg400-1. The design uses 1342 Slice LUTs (1166 logic LUTs and 176 distributed RAM LUTs), 139 FFs, 64 CARRY4 primitives, 0 latches, 0 DSPs and 0 BRAMs. LUTLP-1 and check_timing report zero combinational loops. The initial 10 ns analysis reference period had WNS -9.631 ns. Resynthesis with a 20 ns (50 MHz) clock constraint met the specified post-synthesis timing constraints (WNS +0.369 ns, WHS +0.283 ns), with identical resource utilization and a critical data path estimate of 19.319 ns. Physical implementation, board verification and the official architectural test suite remain pending.
+
+## Multiply/Divide Unit (MDU)
+
+The independent combinational MDU accepts two 32-bit register operands and the three-bit RV32M funct3 operation encoding. It supports MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM and REMU. Four multiply operations share one sign-selected 33×33 multiplier. The four divide/remainder operations share a 32-stage restoring division chain with progressively sized subtractors, magnitude conversion, sign restoration and architectural division-by-zero/overflow results. Decoder and execute-result integration into the verified RV32I Core remain planned.
+
+- [RTL](rtl/core/mdu.sv)
+- [Shared MDU operation package](rtl/core/mdu_op_pkg.sv)
+- [Interface and design specification](docs/specifications/mdu.md)
+- [Self-checking testbench](verification/tb/mdu_tb.sv)
+- [Actual verification record](docs/experiments/mdu/verification.md)
+
+### Run
+
+From the rv32im-single-cycle directory:
+
+```bash
+bash scripts/run_mdu_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_mdu_xsim.sh
+bash scripts/run_mdu_synth.sh
+bash scripts/run_mdu_synth.sh 125
+```
+
+Generated waveforms and tool outputs are stored in `build/mdu/`, with selected logs in `docs/experiments/mdu/`.
+
+### Status
+
+Icarus Verilog 11.0 and XSim 2024.1.1 each passed 6181 checks, including 34 directed cases, 2048 boundary-matrix checks, 4096 deterministic randomized checks and three invalid-control/recovery checks. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 1468 logic LUTs, 189 CARRY4 primitives, 4 DSP48E1s, 0 FFs, 0 latches and 0 BRAMs. RTL component statistics and the netlist confirm the shared division chain. Under the original 20 ns input-to-output max-delay budget, the four multiplication modes have synthesized path estimates of 12.269–13.369 ns and meet the budget; the four division/remainder modes have estimates of 102.597–108.088 ns and exceed it. Resynthesis with the 125 ns (8 MHz) reference budget meets the specified delay constraints with WNS +16.912 ns, TNS 0 and identical resource utilization. Full RV32IM system timing and physical implementation remain pending.

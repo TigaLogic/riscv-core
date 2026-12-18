@@ -8,7 +8,7 @@ Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020)
 
 | Architecture | Status |
 |---|---|
-| [RV32IM single-cycle](rv32im-single-cycle/README.md) | Active, Instruction Memory (IMEM), Program Counter (PC), Instruction Fetch Integration, Register File (RF), Immediate Generator (ImmGen), Arithmetic Logic Unit (ALU), Instruction Decoder & Control Unit, Branch Unit, Next-PC Logic, Data Memory (DMEM) and Load/Store Unit (LSU) verified and synthesized; RV32I core integrated, functionally verified and system synthesis complete |
+| [RV32IM single-cycle](rv32im-single-cycle/README.md) | Active, Instruction Memory (IMEM), Program Counter (PC), Instruction Fetch Integration, Register File (RF), Immediate Generator (ImmGen), Arithmetic Logic Unit (ALU), Instruction Decoder & Control Unit, Branch Unit, Next-PC Logic, Data Memory (DMEM) and Load/Store Unit (LSU) verified and synthesized; RV32I core integrated, functionally verified and system synthesis complete; standalone MDU verified and synthesized |
 | RV32IM multi-cycle | Planned |
 | RV32IM pipeline | Planned |
 | RV64IM pipeline | Planned |
@@ -44,6 +44,8 @@ Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020)
 - [Implemented RV32I Core architecture](rv32im-single-cycle/docs/architecture/rv32i_core_integration.md)
 - [RV32I Core integration specification](rv32im-single-cycle/docs/specifications/rv32i_core.md)
 - [RV32I Core integration verification record](rv32im-single-cycle/docs/experiments/rv32i_core/verification.md)
+- [Multiply/Divide Unit (MDU) specification](rv32im-single-cycle/docs/specifications/mdu.md)
+- [Multiply/Divide Unit (MDU) verification record](rv32im-single-cycle/docs/experiments/mdu/verification.md)
 
 Instruction Memory (IMEM) passed 40 behavioral checks in each simulator and three Icarus parameter rejection checks. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 22 logic LUTs, 0 FFs and 0 BRAMs for the IMEM test image. Full-core timing remains to be verified.
 
@@ -66,5 +68,7 @@ Data Memory (DMEM) passed 2753 behavioral checks in each simulator across four c
 Load/Store Unit (LSU) passed 950 checks in each simulator, including 774 direct checks and 176 checks on the integrated Decoder, ImmGen, ALU, LSU and DMEM datapath. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 96 logic LUTs, 0 FFs, 0 latches, 0 DSPs and 0 BRAMs.
 
 The integrated RV32I system passed all 232 checks in each simulator across 20 program/stop/fault scenarios, covering all 40 RV32I base instruction mnemonics. All 22 prior-module regression runs passed. Vivado 2024.1.1 out-of-context synthesis of the populated system on xc7z020clg400-1 used 1342 Slice LUTs (1166 logic LUTs and 176 distributed RAM LUTs), 139 FFs, 0 latches, 0 DSPs and 0 BRAMs, with no combinational loops. The initial 10 ns analysis reference had WNS -9.631 ns. Resynthesis with a 20 ns (50 MHz) clock constraint met the specified post-synthesis timing constraints (WNS +0.369 ns, WHS +0.283 ns), with the same reported resource usage. Placement, routing and hardware validation remain pending.
+
+Multiply/Divide Unit (MDU) passed 6181 checks in each simulator, covering all eight RV32M operations, boundary operands and 512 deterministic random pairs per operation. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 1468 logic LUTs, 189 CARRY4 primitives, 4 DSP48E1s, 0 FFs and 0 latches. All four multiply modes meet the original 20 ns budget; division and remainder exceed it, with a maximum synthesized path estimate of 108.088 ns. Resynthesis with a 125 ns (8 MHz) reference budget meets the specified post-synthesis delay constraints (WNS +16.912 ns, TNS 0). RV32M Core integration and full-system timing remain pending.
 
 [Original Instruction Memory handoff](docs/handoffs/instruction_memory_handoff.md)

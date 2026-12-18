@@ -1,0 +1,490 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 18 15:56:02 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -from [get_ports {a* b*}] -to [get_ports mdu_result*] -delay_type max -max_paths 1 -file divu_timing.rpt
+| Design       : mdu
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             22.403ns  (required time - arrival time)
+  Source:                 b[9]
+                            (input port)
+  Destination:            mdu_result[0]
+  Path Group:             **default**
+  Path Type:              Max at Slow Process Corner
+  Requirement:            125.000ns  (MaxDelay Path 125.000ns)
+  Data Path Delay:        102.597ns  (logic 37.900ns (36.941%)  route 64.697ns (63.059%))
+  Logic Levels:           174  (CARRY4=97 LUT2=16 LUT3=1 LUT4=2 LUT5=28 LUT6=30)
+  Output Delay:           0.000ns
+  Timing Exception:       MaxDelay Path 125.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  b[9] (IN)
+                         net (fo=29, unset)           0.973     0.973    b[9]
+                         LUT5 (Prop_lut5_I4_O)        0.124     1.097 f  mdu_result[26]_INST_0_i_17/O
+                         net (fo=8, unplaced)         1.149     2.246    mdu_result[26]_INST_0_i_17_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     2.370 r  mdu_result[29]_INST_0_i_52/O
+                         net (fo=1, unplaced)         0.902     3.272    mdu_result[29]_INST_0_i_52_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124     3.396 f  mdu_result[29]_INST_0_i_41/O
+                         net (fo=2, unplaced)         0.460     3.856    mdu_result[29]_INST_0_i_41_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124     3.980 f  mdu_result[29]_INST_0_i_17/O
+                         net (fo=6, unplaced)         0.481     4.461    mdu_result[29]_INST_0_i_17_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.585 r  mdu_result[28]_INST_0_i_39/O
+                         net (fo=1, unplaced)         0.449     5.034    partial_remainder[2][0]
+                         LUT6 (Prop_lut6_I5_O)        0.124     5.158 r  mdu_result[28]_INST_0_i_31/O
+                         net (fo=2, unplaced)         0.460     5.618    partial_remainder[3][1]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.742 r  mdu_result[28]_INST_0_i_10/O
+                         net (fo=4, unplaced)         0.443     6.185    mdu_result[28]_INST_0_i_10_n_0
+                         LUT4 (Prop_lut4_I1_O)        0.150     6.335 r  mdu_result[28]_INST_0_i_4/O
+                         net (fo=6, unplaced)         0.481     6.816    quotient_mag[28]
+                         LUT4 (Prop_lut4_I0_O)        0.124     6.940 r  mdu_result[27]_INST_0_i_15/O
+                         net (fo=3, unplaced)         0.920     7.860    partial_remainder[4][2]
+                         LUT6 (Prop_lut6_I1_O)        0.124     7.984 r  mdu_result[27]_INST_0_i_5/O
+                         net (fo=10, unplaced)        0.492     8.476    quotient_mag[27]
+                         LUT5 (Prop_lut5_I0_O)        0.124     8.600 r  mdu_result[26]_INST_0_i_65/O
+                         net (fo=2, unplaced)         0.650     9.250    partial_remainder[5][0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520     9.770 r  mdu_result[26]_INST_0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.009     9.779    mdu_result[26]_INST_0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252    10.031 r  mdu_result[26]_INST_0_i_16/CO[2]
+                         net (fo=1, unplaced)         0.452    10.483    mdu_result[26]_INST_0_i_16_n_1
+                         LUT6 (Prop_lut6_I1_O)        0.310    10.793 r  mdu_result[26]_INST_0_i_8/O
+                         net (fo=14, unplaced)        0.500    11.293    quotient_mag[26]
+                         LUT5 (Prop_lut5_I1_O)        0.124    11.417 r  mdu_result[25]_INST_0_i_38/O
+                         net (fo=2, unplaced)         0.650    12.067    partial_remainder[6][0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    12.587 r  mdu_result[25]_INST_0_i_23/CO[3]
+                         net (fo=1, unplaced)         0.009    12.596    mdu_result[25]_INST_0_i_23_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    12.713 r  mdu_result[25]_INST_0_i_15/CO[3]
+                         net (fo=1, unplaced)         0.918    13.631    mdu_result[25]_INST_0_i_15_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    13.755 r  mdu_result[25]_INST_0_i_7/O
+                         net (fo=15, unplaced)        0.502    14.257    quotient_mag[25]
+                         LUT5 (Prop_lut5_I1_O)        0.124    14.381 r  mdu_result[24]_INST_0_i_59/O
+                         net (fo=4, unplaced)         0.663    15.044    partial_remainder[7][0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    15.564 r  mdu_result[24]_INST_0_i_31/CO[3]
+                         net (fo=1, unplaced)         0.009    15.573    mdu_result[24]_INST_0_i_31_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    15.690 r  mdu_result[24]_INST_0_i_27/CO[3]
+                         net (fo=1, unplaced)         0.000    15.690    mdu_result[24]_INST_0_i_27_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    15.971 r  mdu_result[24]_INST_0_i_12/CO[0]
+                         net (fo=1, unplaced)         0.311    16.282    mdu_result[24]_INST_0_i_12_n_3
+                         LUT5 (Prop_lut5_I4_O)        0.367    16.649 r  mdu_result[24]_INST_0_i_7/O
+                         net (fo=28, unplaced)        0.517    17.166    quotient_mag[24]
+                         LUT5 (Prop_lut5_I1_O)        0.124    17.290 r  mdu_result[23]_INST_0_i_51/O
+                         net (fo=2, unplaced)         0.650    17.940    partial_remainder[8][0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    18.460 r  mdu_result[23]_INST_0_i_41/CO[3]
+                         net (fo=1, unplaced)         0.009    18.469    mdu_result[23]_INST_0_i_41_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    18.586 r  mdu_result[23]_INST_0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.000    18.586    mdu_result[23]_INST_0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    18.765 f  mdu_result[23]_INST_0_i_27/CO[1]
+                         net (fo=1, unplaced)         0.312    19.077    mdu_result[23]_INST_0_i_27_n_2
+                         LUT6 (Prop_lut6_I4_O)        0.332    19.409 f  mdu_result[23]_INST_0_i_15/O
+                         net (fo=23, unplaced)        0.512    19.921    quotient_mag[23]
+                         LUT2 (Prop_lut2_I0_O)        0.116    20.037 r  mdu_result[22]_INST_0_i_39/O
+                         net (fo=5, unplaced)         0.930    20.967    mdu_result[22]_INST_0_i_39_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    21.091 r  mdu_result[22]_INST_0_i_24/O
+                         net (fo=5, unplaced)         0.667    21.758    partial_remainder[9][4]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    22.278 r  mdu_result[22]_INST_0_i_15/CO[3]
+                         net (fo=1, unplaced)         0.000    22.278    mdu_result[22]_INST_0_i_15_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252    22.530 r  mdu_result[22]_INST_0_i_13/CO[2]
+                         net (fo=1, unplaced)         0.452    22.982    mdu_result[22]_INST_0_i_13_n_1
+                         LUT3 (Prop_lut3_I1_O)        0.310    23.292 r  mdu_result[22]_INST_0_i_6/O
+                         net (fo=32, unplaced)        0.520    23.812    quotient_mag[22]
+                         LUT5 (Prop_lut5_I1_O)        0.124    23.936 r  mdu_result[21]_INST_0_i_40/O
+                         net (fo=2, unplaced)         0.650    24.586    partial_remainder[10][0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    25.106 r  mdu_result[21]_INST_0_i_29/CO[3]
+                         net (fo=1, unplaced)         0.009    25.115    mdu_result[21]_INST_0_i_29_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    25.232 r  mdu_result[21]_INST_0_i_18/CO[3]
+                         net (fo=1, unplaced)         0.000    25.232    mdu_result[21]_INST_0_i_18_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    25.349 f  mdu_result[21]_INST_0_i_15/CO[3]
+                         net (fo=1, unplaced)         0.918    26.267    mdu_result[21]_INST_0_i_15_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    26.391 f  mdu_result[21]_INST_0_i_7/O
+                         net (fo=28, unplaced)        0.517    26.908    quotient_mag[21]
+                         LUT2 (Prop_lut2_I0_O)        0.124    27.032 r  mdu_result[20]_INST_0_i_55/O
+                         net (fo=5, unplaced)         0.930    27.962    mdu_result[20]_INST_0_i_55_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    28.086 r  mdu_result[20]_INST_0_i_33/O
+                         net (fo=5, unplaced)         0.502    28.588    partial_remainder[11][9]
+                         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.404    28.992 r  mdu_result[20]_INST_0_i_28/CO[3]
+                         net (fo=1, unplaced)         0.000    28.992    mdu_result[20]_INST_0_i_28_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    29.273 r  mdu_result[20]_INST_0_i_17/CO[0]
+                         net (fo=1, unplaced)         0.311    29.584    mdu_result[20]_INST_0_i_17_n_3
+                         LUT6 (Prop_lut6_I4_O)        0.367    29.951 r  mdu_result[20]_INST_0_i_5/O
+                         net (fo=35, unplaced)        0.522    30.473    quotient_mag[20]
+                         LUT5 (Prop_lut5_I1_O)        0.124    30.597 r  mdu_result[19]_INST_0_i_65/O
+                         net (fo=3, unplaced)         0.657    31.254    partial_remainder[12][0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    31.774 r  mdu_result[19]_INST_0_i_54/CO[3]
+                         net (fo=1, unplaced)         0.009    31.783    mdu_result[19]_INST_0_i_54_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    31.900 r  mdu_result[19]_INST_0_i_41/CO[3]
+                         net (fo=1, unplaced)         0.000    31.900    mdu_result[19]_INST_0_i_41_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    32.017 r  mdu_result[19]_INST_0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000    32.017    mdu_result[19]_INST_0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    32.196 r  mdu_result[19]_INST_0_i_26/CO[1]
+                         net (fo=1, unplaced)         0.312    32.508    mdu_result[19]_INST_0_i_26_n_2
+                         LUT5 (Prop_lut5_I3_O)        0.332    32.840 r  mdu_result[19]_INST_0_i_15/O
+                         net (fo=30, unplaced)        0.519    33.359    quotient_mag[19]
+                         LUT5 (Prop_lut5_I1_O)        0.124    33.483 r  mdu_result[18]_INST_0_i_49/O
+                         net (fo=4, unplaced)         0.663    34.146    partial_remainder[13][0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    34.666 r  mdu_result[18]_INST_0_i_32/CO[3]
+                         net (fo=1, unplaced)         0.009    34.675    mdu_result[18]_INST_0_i_32_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    34.792 r  mdu_result[18]_INST_0_i_21/CO[3]
+                         net (fo=1, unplaced)         0.000    34.792    mdu_result[18]_INST_0_i_21_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    34.909 r  mdu_result[18]_INST_0_i_10/CO[3]
+                         net (fo=1, unplaced)         0.000    34.909    mdu_result[18]_INST_0_i_10_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252    35.161 r  mdu_result[18]_INST_0_i_7/CO[2]
+                         net (fo=1, unplaced)         0.452    35.613    mdu_result[18]_INST_0_i_7_n_1
+                         LUT6 (Prop_lut6_I4_O)        0.310    35.923 r  mdu_result[18]_INST_0_i_4/O
+                         net (fo=38, unplaced)        0.524    36.447    quotient_mag[18]
+                         LUT5 (Prop_lut5_I1_O)        0.124    36.571 r  mdu_result[17]_INST_0_i_56/O
+                         net (fo=4, unplaced)         0.663    37.234    partial_remainder[14][0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    37.754 r  mdu_result[17]_INST_0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009    37.763    mdu_result[17]_INST_0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    37.880 r  mdu_result[17]_INST_0_i_28/CO[3]
+                         net (fo=1, unplaced)         0.000    37.880    mdu_result[17]_INST_0_i_28_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    37.997 r  mdu_result[17]_INST_0_i_17/CO[3]
+                         net (fo=1, unplaced)         0.000    37.997    mdu_result[17]_INST_0_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    38.114 f  mdu_result[17]_INST_0_i_14/CO[3]
+                         net (fo=1, unplaced)         0.918    39.032    mdu_result[17]_INST_0_i_14_n_0
+                         LUT5 (Prop_lut5_I3_O)        0.124    39.156 f  mdu_result[17]_INST_0_i_7/O
+                         net (fo=31, unplaced)        0.519    39.675    quotient_mag[17]
+                         LUT2 (Prop_lut2_I0_O)        0.116    39.791 r  mdu_result[16]_INST_0_i_51/O
+                         net (fo=10, unplaced)        0.945    40.736    mdu_result[16]_INST_0_i_51_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    40.860 r  mdu_result[16]_INST_0_i_31/O
+                         net (fo=3, unplaced)         0.657    41.517    partial_remainder[15][12]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    42.037 r  mdu_result[16]_INST_0_i_25/CO[3]
+                         net (fo=1, unplaced)         0.000    42.037    mdu_result[16]_INST_0_i_25_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    42.318 r  mdu_result[16]_INST_0_i_14/CO[0]
+                         net (fo=1, unplaced)         0.311    42.629    mdu_result[16]_INST_0_i_14_n_3
+                         LUT2 (Prop_lut2_I0_O)        0.367    42.996 r  mdu_result[16]_INST_0_i_5/O
+                         net (fo=41, unplaced)        0.526    43.522    quotient_mag[16]
+                         LUT5 (Prop_lut5_I1_O)        0.124    43.646 r  mdu_result[16]_INST_0_i_84/O
+                         net (fo=4, unplaced)         0.663    44.309    partial_remainder[16][0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    44.829 r  mdu_result[15]_INST_0_i_59/CO[3]
+                         net (fo=1, unplaced)         0.009    44.838    mdu_result[15]_INST_0_i_59_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    44.955 r  mdu_result[15]_INST_0_i_51/CO[3]
+                         net (fo=1, unplaced)         0.000    44.955    mdu_result[15]_INST_0_i_51_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    45.072 r  mdu_result[15]_INST_0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000    45.072    mdu_result[15]_INST_0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    45.189 r  mdu_result[15]_INST_0_i_33/CO[3]
+                         net (fo=1, unplaced)         0.000    45.189    mdu_result[15]_INST_0_i_33_n_0
+                         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    45.368 f  mdu_result[15]_INST_0_i_22/CO[1]
+                         net (fo=1, unplaced)         0.312    45.680    mdu_result[15]_INST_0_i_22_n_2
+                         LUT5 (Prop_lut5_I0_O)        0.332    46.012 f  mdu_result[15]_INST_0_i_14/O
+                         net (fo=43, unplaced)        0.528    46.540    quotient_mag[15]
+                         LUT2 (Prop_lut2_I0_O)        0.124    46.664 r  mdu_result[14]_INST_0_i_31/O
+                         net (fo=7, unplaced)         0.937    47.601    mdu_result[14]_INST_0_i_31_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    47.725 r  mdu_result[14]_INST_0_i_12/O
+                         net (fo=3, unplaced)         0.657    48.382    partial_remainder[17][16]
+                         CARRY4 (Prop_carry4_DI[1]_CO[2])
+                                                      0.559    48.941 f  mdu_result[14]_INST_0_i_7/CO[2]
+                         net (fo=1, unplaced)         0.452    49.393    mdu_result[14]_INST_0_i_7_n_1
+                         LUT2 (Prop_lut2_I0_O)        0.310    49.703 f  mdu_result[14]_INST_0_i_4/O
+                         net (fo=47, unplaced)        0.530    50.233    quotient_mag[14]
+                         LUT2 (Prop_lut2_I0_O)        0.116    50.349 r  mdu_result[26]_INST_0_i_97/O
+                         net (fo=1, unplaced)         0.902    51.251    mdu_result[26]_INST_0_i_97_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    51.375 r  mdu_result[26]_INST_0_i_86/O
+                         net (fo=5, unplaced)         0.667    52.042    partial_remainder[18][12]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    52.562 r  mdu_result[13]_INST_0_i_18/CO[3]
+                         net (fo=1, unplaced)         0.000    52.562    mdu_result[13]_INST_0_i_18_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    52.679 f  mdu_result[13]_INST_0_i_14/CO[3]
+                         net (fo=1, unplaced)         0.918    53.597    mdu_result[13]_INST_0_i_14_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    53.721 f  mdu_result[13]_INST_0_i_7/O
+                         net (fo=47, unplaced)        0.530    54.251    quotient_mag[13]
+                         LUT2 (Prop_lut2_I0_O)        0.116    54.367 r  mdu_result[31]_INST_0_i_113/O
+                         net (fo=6, unplaced)         0.934    55.301    mdu_result[31]_INST_0_i_113_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    55.425 r  mdu_result[29]_INST_0_i_59/O
+                         net (fo=4, unplaced)         0.663    56.088    partial_remainder[19][16]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    56.608 r  mdu_result[12]_INST_0_i_29/CO[3]
+                         net (fo=1, unplaced)         0.000    56.608    mdu_result[12]_INST_0_i_29_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    56.889 r  mdu_result[12]_INST_0_i_14/CO[0]
+                         net (fo=1, unplaced)         0.311    57.200    mdu_result[12]_INST_0_i_14_n_3
+                         LUT6 (Prop_lut6_I0_O)        0.367    57.567 r  mdu_result[12]_INST_0_i_5/O
+                         net (fo=54, unplaced)        0.533    58.100    quotient_mag[12]
+                         LUT5 (Prop_lut5_I1_O)        0.124    58.224 r  mdu_result[12]_INST_0_i_61/O
+                         net (fo=4, unplaced)         0.663    58.887    partial_remainder[20][0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    59.407 r  mdu_result[14]_INST_0_i_71/CO[3]
+                         net (fo=1, unplaced)         0.009    59.416    mdu_result[14]_INST_0_i_71_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    59.533 r  mdu_result[24]_INST_0_i_104/CO[3]
+                         net (fo=1, unplaced)         0.000    59.533    mdu_result[24]_INST_0_i_104_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    59.650 r  mdu_result[24]_INST_0_i_80/CO[3]
+                         net (fo=1, unplaced)         0.000    59.650    mdu_result[24]_INST_0_i_80_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    59.767 r  mdu_result[24]_INST_0_i_55/CO[3]
+                         net (fo=1, unplaced)         0.000    59.767    mdu_result[24]_INST_0_i_55_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    59.884 r  mdu_result[11]_INST_0_i_34/CO[3]
+                         net (fo=1, unplaced)         0.000    59.884    mdu_result[11]_INST_0_i_34_n_0
+                         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    60.063 f  mdu_result[11]_INST_0_i_22/CO[1]
+                         net (fo=1, unplaced)         0.312    60.375    mdu_result[11]_INST_0_i_22_n_2
+                         LUT5 (Prop_lut5_I3_O)        0.332    60.707 f  mdu_result[11]_INST_0_i_14/O
+                         net (fo=53, unplaced)        0.533    61.240    quotient_mag[11]
+                         LUT2 (Prop_lut2_I0_O)        0.116    61.356 r  mdu_result[31]_INST_0_i_100/O
+                         net (fo=7, unplaced)         0.937    62.293    mdu_result[31]_INST_0_i_100_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    62.417 r  mdu_result[31]_INST_0_i_81/O
+                         net (fo=4, unplaced)         0.663    63.080    partial_remainder[21][20]
+                         CARRY4 (Prop_carry4_DI[1]_CO[2])
+                                                      0.559    63.639 r  mdu_result[10]_INST_0_i_7/CO[2]
+                         net (fo=1, unplaced)         0.452    64.091    mdu_result[10]_INST_0_i_7_n_1
+                         LUT6 (Prop_lut6_I4_O)        0.310    64.401 r  mdu_result[10]_INST_0_i_4/O
+                         net (fo=54, unplaced)        0.533    64.934    quotient_mag[10]
+                         LUT5 (Prop_lut5_I1_O)        0.124    65.058 r  mdu_result[10]_INST_0_i_29/O
+                         net (fo=4, unplaced)         0.663    65.721    partial_remainder[22][0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    66.241 r  mdu_result[12]_INST_0_i_55/CO[3]
+                         net (fo=1, unplaced)         0.009    66.250    mdu_result[12]_INST_0_i_55_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    66.367 r  mdu_result[24]_INST_0_i_70/CO[3]
+                         net (fo=1, unplaced)         0.000    66.367    mdu_result[24]_INST_0_i_70_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    66.484 r  mdu_result[24]_INST_0_i_47/CO[3]
+                         net (fo=1, unplaced)         0.000    66.484    mdu_result[24]_INST_0_i_47_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    66.601 r  mdu_result[24]_INST_0_i_29/CO[3]
+                         net (fo=1, unplaced)         0.000    66.601    mdu_result[24]_INST_0_i_29_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    66.718 r  mdu_result[28]_INST_0_i_50/CO[3]
+                         net (fo=1, unplaced)         0.000    66.718    mdu_result[28]_INST_0_i_50_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    66.835 r  mdu_result[9]_INST_0_i_15/CO[3]
+                         net (fo=1, unplaced)         0.918    67.753    mdu_result[9]_INST_0_i_15_n_0
+                         LUT5 (Prop_lut5_I3_O)        0.124    67.877 r  mdu_result[9]_INST_0_i_7/O
+                         net (fo=57, unplaced)        0.535    68.412    quotient_mag[9]
+                         LUT5 (Prop_lut5_I1_O)        0.124    68.536 r  mdu_result[9]_INST_0_i_22/O
+                         net (fo=4, unplaced)         0.663    69.199    partial_remainder[23][0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    69.719 r  mdu_result[11]_INST_0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.009    69.728    mdu_result[11]_INST_0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    69.845 r  mdu_result[15]_INST_0_i_36/CO[3]
+                         net (fo=1, unplaced)         0.000    69.845    mdu_result[15]_INST_0_i_36_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    69.962 r  mdu_result[19]_INST_0_i_40/CO[3]
+                         net (fo=1, unplaced)         0.000    69.962    mdu_result[19]_INST_0_i_40_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    70.079 r  mdu_result[24]_INST_0_i_40/CO[3]
+                         net (fo=1, unplaced)         0.000    70.079    mdu_result[24]_INST_0_i_40_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    70.196 r  mdu_result[24]_INST_0_i_28/CO[3]
+                         net (fo=1, unplaced)         0.000    70.196    mdu_result[24]_INST_0_i_28_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    70.313 r  mdu_result[8]_INST_0_i_26/CO[3]
+                         net (fo=1, unplaced)         0.000    70.313    mdu_result[8]_INST_0_i_26_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    70.594 f  mdu_result[8]_INST_0_i_14/CO[0]
+                         net (fo=1, unplaced)         0.311    70.905    mdu_result[8]_INST_0_i_14_n_3
+                         LUT2 (Prop_lut2_I0_O)        0.367    71.272 f  mdu_result[8]_INST_0_i_5/O
+                         net (fo=58, unplaced)        0.535    71.807    quotient_mag[8]
+                         LUT2 (Prop_lut2_I0_O)        0.124    71.931 r  mdu_result[26]_INST_0_i_62/O
+                         net (fo=2, unplaced)         0.913    72.844    mdu_result[26]_INST_0_i_62_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    72.968 r  mdu_result[26]_INST_0_i_71/O
+                         net (fo=3, unplaced)         0.491    73.459    partial_remainder[24][18]
+                         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    73.855 r  mdu_result[26]_INST_0_i_56/CO[3]
+                         net (fo=1, unplaced)         0.000    73.855    mdu_result[26]_INST_0_i_56_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    73.972 r  mdu_result[30]_INST_0_i_29/CO[3]
+                         net (fo=1, unplaced)         0.000    73.972    mdu_result[30]_INST_0_i_29_n_0
+                         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    74.151 f  mdu_result[31]_INST_0_i_85/CO[1]
+                         net (fo=1, unplaced)         0.312    74.463    mdu_result[31]_INST_0_i_85_n_2
+                         LUT5 (Prop_lut5_I0_O)        0.332    74.795 f  mdu_result[7]_INST_0_i_14/O
+                         net (fo=58, unplaced)        0.535    75.330    quotient_mag[7]
+                         LUT2 (Prop_lut2_I0_O)        0.116    75.446 r  mdu_result[31]_INST_0_i_84/O
+                         net (fo=10, unplaced)        0.945    76.391    mdu_result[31]_INST_0_i_84_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    76.515 r  mdu_result[29]_INST_0_i_53/O
+                         net (fo=3, unplaced)         0.657    77.172    partial_remainder[25][20]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    77.692 r  mdu_result[29]_INST_0_i_42/CO[3]
+                         net (fo=1, unplaced)         0.000    77.692    mdu_result[29]_INST_0_i_42_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252    77.944 r  mdu_result[6]_INST_0_i_7/CO[2]
+                         net (fo=1, unplaced)         0.452    78.396    mdu_result[6]_INST_0_i_7_n_1
+                         LUT2 (Prop_lut2_I0_O)        0.310    78.706 r  mdu_result[6]_INST_0_i_4/O
+                         net (fo=62, unplaced)        0.537    79.243    quotient_mag[6]
+                         LUT5 (Prop_lut5_I1_O)        0.124    79.367 r  mdu_result[6]_INST_0_i_15/O
+                         net (fo=4, unplaced)         0.663    80.030    partial_remainder[26][0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    80.550 r  mdu_result[8]_INST_0_i_28/CO[3]
+                         net (fo=1, unplaced)         0.009    80.559    mdu_result[8]_INST_0_i_28_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    80.676 r  mdu_result[12]_INST_0_i_32/CO[3]
+                         net (fo=1, unplaced)         0.000    80.676    mdu_result[12]_INST_0_i_32_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    80.793 r  mdu_result[16]_INST_0_i_27/CO[3]
+                         net (fo=1, unplaced)         0.000    80.793    mdu_result[16]_INST_0_i_27_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    80.910 r  mdu_result[20]_INST_0_i_30/CO[3]
+                         net (fo=1, unplaced)         0.000    80.910    mdu_result[20]_INST_0_i_30_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    81.027 r  mdu_result[26]_INST_0_i_54/CO[3]
+                         net (fo=1, unplaced)         0.000    81.027    mdu_result[26]_INST_0_i_54_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    81.144 r  mdu_result[28]_INST_0_i_33/CO[3]
+                         net (fo=1, unplaced)         0.000    81.144    mdu_result[28]_INST_0_i_33_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    81.261 f  mdu_result[5]_INST_0_i_15/CO[3]
+                         net (fo=1, unplaced)         0.918    82.179    mdu_result[5]_INST_0_i_15_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    82.303 f  mdu_result[5]_INST_0_i_6/O
+                         net (fo=62, unplaced)        0.537    82.840    quotient_mag[5]
+                         LUT2 (Prop_lut2_I0_O)        0.116    82.956 r  mdu_result[31]_INST_0_i_39/O
+                         net (fo=7, unplaced)         0.937    83.893    mdu_result[31]_INST_0_i_39_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    84.017 r  mdu_result[31]_INST_0_i_64/O
+                         net (fo=3, unplaced)         0.492    84.509    partial_remainder[27][25]
+                         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.404    84.913 r  mdu_result[31]_INST_0_i_33/CO[3]
+                         net (fo=1, unplaced)         0.000    84.913    mdu_result[31]_INST_0_i_33_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    85.194 f  mdu_result[4]_INST_0_i_15/CO[0]
+                         net (fo=1, unplaced)         0.311    85.505    mdu_result[4]_INST_0_i_15_n_3
+                         LUT6 (Prop_lut6_I0_O)        0.367    85.872 f  mdu_result[4]_INST_0_i_5/O
+                         net (fo=65, unplaced)        0.538    86.410    quotient_mag[4]
+                         LUT2 (Prop_lut2_I0_O)        0.116    86.526 r  mdu_result[26]_INST_0_i_26/O
+                         net (fo=2, unplaced)         0.913    87.439    mdu_result[26]_INST_0_i_26_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    87.563 r  mdu_result[24]_INST_0_i_10/O
+                         net (fo=4, unplaced)         0.663    88.226    partial_remainder[28][20]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    88.746 r  mdu_result[26]_INST_0_i_10/CO[3]
+                         net (fo=1, unplaced)         0.000    88.746    mdu_result[26]_INST_0_i_10_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    88.863 r  mdu_result[30]_INST_0_i_11/CO[3]
+                         net (fo=1, unplaced)         0.000    88.863    mdu_result[30]_INST_0_i_11_n_0
+                         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    89.042 f  mdu_result[31]_INST_0_i_32/CO[1]
+                         net (fo=1, unplaced)         0.312    89.354    mdu_result[31]_INST_0_i_32_n_2
+                         LUT5 (Prop_lut5_I0_O)        0.332    89.686 f  mdu_result[26]_INST_0_i_12/O
+                         net (fo=63, unplaced)        0.537    90.223    quotient_mag[3]
+                         LUT2 (Prop_lut2_I0_O)        0.116    90.339 r  mdu_result[31]_INST_0_i_34/O
+                         net (fo=8, unplaced)         0.940    91.279    mdu_result[31]_INST_0_i_34_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    91.403 r  mdu_result[27]_INST_0_i_6/O
+                         net (fo=2, unplaced)         0.650    92.053    partial_remainder[29][24]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    92.573 r  mdu_result[29]_INST_0_i_10/CO[3]
+                         net (fo=1, unplaced)         0.000    92.573    mdu_result[29]_INST_0_i_10_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252    92.825 r  mdu_result[31]_INST_0_i_25/CO[2]
+                         net (fo=1, unplaced)         0.452    93.277    mdu_result[31]_INST_0_i_25_n_1
+                         LUT6 (Prop_lut6_I0_O)        0.310    93.587 r  mdu_result[29]_INST_0_i_8/O
+                         net (fo=63, unplaced)        0.537    94.124    quotient_mag[2]
+                         LUT5 (Prop_lut5_I1_O)        0.124    94.248 r  mdu_result[2]_INST_0_i_4/O
+                         net (fo=5, unplaced)         0.667    94.915    partial_remainder[30][0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    95.435 r  mdu_result[4]_INST_0_i_8/CO[3]
+                         net (fo=1, unplaced)         0.009    95.444    mdu_result[4]_INST_0_i_8_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    95.561 r  mdu_result[8]_INST_0_i_8/CO[3]
+                         net (fo=1, unplaced)         0.000    95.561    mdu_result[8]_INST_0_i_8_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    95.678 r  mdu_result[12]_INST_0_i_8/CO[3]
+                         net (fo=1, unplaced)         0.000    95.678    mdu_result[12]_INST_0_i_8_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    95.795 r  mdu_result[16]_INST_0_i_8/CO[3]
+                         net (fo=1, unplaced)         0.000    95.795    mdu_result[16]_INST_0_i_8_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    95.912 r  mdu_result[20]_INST_0_i_8/CO[3]
+                         net (fo=1, unplaced)         0.000    95.912    mdu_result[20]_INST_0_i_8_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    96.029 r  mdu_result[24]_INST_0_i_9/CO[3]
+                         net (fo=1, unplaced)         0.000    96.029    mdu_result[24]_INST_0_i_9_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    96.146 r  mdu_result[28]_INST_0_i_7/CO[3]
+                         net (fo=1, unplaced)         0.000    96.146    mdu_result[28]_INST_0_i_7_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    96.263 r  mdu_result[29]_INST_0_i_12/CO[3]
+                         net (fo=7, unplaced)         0.953    97.216    mdu_result[29]_INST_0_i_12_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    97.340 r  mdu_result[29]_INST_0_i_11/O
+                         net (fo=68, unplaced)        0.539    97.879    quotient_mag[1]
+                         LUT5 (Prop_lut5_I1_O)        0.124    98.003 r  mdu_result[1]_INST_0_i_1/O
+                         net (fo=3, unplaced)         0.657    98.660    partial_remainder[31][0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    99.180 r  mdu_result[3]_INST_0_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009    99.189    mdu_result[3]_INST_0_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    99.306 r  mdu_result[7]_INST_0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    99.306    mdu_result[7]_INST_0_i_3_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    99.423 r  mdu_result[11]_INST_0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    99.423    mdu_result[11]_INST_0_i_3_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    99.540 r  mdu_result[15]_INST_0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    99.540    mdu_result[15]_INST_0_i_3_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    99.657 r  mdu_result[19]_INST_0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    99.657    mdu_result[19]_INST_0_i_3_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    99.774 r  mdu_result[23]_INST_0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    99.774    mdu_result[23]_INST_0_i_3_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    99.891 r  mdu_result[27]_INST_0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    99.891    mdu_result[27]_INST_0_i_3_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   100.008 r  mdu_result[31]_INST_0_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000   100.008    mdu_result[31]_INST_0_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281   100.289 r  mdu_result[0]_INST_0_i_2/CO[0]
+                         net (fo=53, unplaced)        0.395   100.684    mdu_result[0]_INST_0_i_2_n_3
+                         LUT6 (Prop_lut6_I3_O)        0.367   101.051 r  mdu_result[0]_INST_0_i_1/O
+                         net (fo=1, unplaced)         0.449   101.500    mdu_result[0]_INST_0_i_1_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124   101.624 r  mdu_result[0]_INST_0/O
+                         net (fo=0)                   0.973   102.597    mdu_result[0]
+                                                                      r  mdu_result[0] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                  125.000   125.000    
+                         clock pessimism              0.000   125.000    
+                         output delay                -0.000   125.000    
+  -------------------------------------------------------------------
+                         required time                        125.000    
+                         arrival time                        -102.597    
+  -------------------------------------------------------------------
+                         slack                                 22.403    
+
+
+
+

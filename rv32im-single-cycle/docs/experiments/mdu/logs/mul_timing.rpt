@@ -1,0 +1,70 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 18 15:46:56 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -from [get_ports {a* b*}] -to [get_ports mdu_result*] -delay_type max -max_paths 1 -file mul_timing.rpt
+| Design       : mdu
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             7.731ns  (required time - arrival time)
+  Source:                 a[16]
+                            (input port)
+  Destination:            mdu_result[24]
+  Path Group:             **default**
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (MaxDelay Path 20.000ns)
+  Data Path Delay:        12.269ns  (logic 7.219ns (58.841%)  route 5.050ns (41.159%))
+  Logic Levels:           10  (CARRY4=3 DSP48E1=2 LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Output Delay:           0.000ns
+  Timing Exception:       MaxDelay Path 20.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  a[16] (IN)
+                         net (fo=8, unset)            0.973     0.973    a[16]
+                         DSP48E1 (Prop_dsp48e1_A[16]_PCOUT[47])
+                                                      4.036     5.009 r  product__1/PCOUT[47]
+                         net (fo=1, unplaced)         0.055     5.064    product__1_n_106
+                         DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518     6.582 r  product__2/P[0]
+                         net (fo=2, unplaced)         0.800     7.382    product__2_n_105
+                         LUT2 (Prop_lut2_I0_O)        0.124     7.506 r  mdu_result[19]_INST_0_i_21/O
+                         net (fo=1, unplaced)         0.000     7.506    mdu_result[19]_INST_0_i_21_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     8.039 r  mdu_result[19]_INST_0_i_13/CO[3]
+                         net (fo=1, unplaced)         0.009     8.048    mdu_result[19]_INST_0_i_13_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.165 r  mdu_result[23]_INST_0_i_13/CO[3]
+                         net (fo=1, unplaced)         0.000     8.165    mdu_result[23]_INST_0_i_13_n_0
+                         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.232     8.397 r  mdu_result[31]_INST_0_i_51/O[0]
+                         net (fo=1, unplaced)         0.470     8.867    mdu_result[31]_INST_0_i_51_n_7
+                         LUT6 (Prop_lut6_I1_O)        0.295     9.162 r  mdu_result[24]_INST_0_i_11/O
+                         net (fo=1, unplaced)         0.449     9.611    mdu_result[24]_INST_0_i_11_n_0
+                         LUT3 (Prop_lut3_I0_O)        0.116     9.727 r  mdu_result[24]_INST_0_i_6/O
+                         net (fo=1, unplaced)         0.902    10.629    mdu_result[24]_INST_0_i_6_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    10.753 r  mdu_result[24]_INST_0_i_1/O
+                         net (fo=1, unplaced)         0.419    11.172    mdu_result[24]_INST_0_i_1_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    11.296 r  mdu_result[24]_INST_0/O
+                         net (fo=0)                   0.973    12.269    mdu_result[24]
+                                                                      r  mdu_result[24] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                   20.000    20.000    
+                         clock pessimism              0.000    20.000    
+                         output delay                -0.000    20.000    
+  -------------------------------------------------------------------
+                         required time                         20.000    
+                         arrival time                         -12.269    
+  -------------------------------------------------------------------
+                         slack                                  7.731    
+
+
+
+
