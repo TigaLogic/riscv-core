@@ -1,0 +1,84 @@
+#-----------------------------------------------------------
+# xsim v2024.1.1 (64-bit)
+# SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+# IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+# SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+# Start of session at: Fri Dec 18 02:01:33 2026
+# Process ID: 19722
+# Current directory: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/xsim/run.BqtIVwMA
+# Command line: xsim -log xsim.log -mode tcl -source {xsim.dir/imem_tb_sim/xsim_script.tcl}
+# Log file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/xsim/run.BqtIVwMA/xsim.log
+# Journal file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/xsim/run.BqtIVwMA/xsim.jou
+# Running On        :shane-Alienware-16X-Aurora-AC16251
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.5 LTS
+# Processor Detail  :Intel(R) Core(TM) Ultra 9 275HX
+# CPU Frequency     :2700.000 MHz
+# CPU Physical cores:24
+# CPU Logical cores :24
+# Host memory       :33073 MB
+# Swap memory       :8192 MB
+# Total Virtual     :41266 MB
+# Available Virtual :30809 MB
+#-----------------------------------------------------------
+source xsim.dir/imem_tb_sim/xsim_script.tcl
+# xsim {imem_tb_sim} -wdb {imem_tb.wdb} -autoloadwcfg -tclbatch {/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/scripts/imem_wave.tcl} -onfinish stop -onerror quit
+Time resolution is 1 ps
+source /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/scripts/imem_wave.tcl
+## set tb /instruction_memory_tb
+## create_wave_config imem
+## foreach name {dut dut_small dut_top dut_sparse} {
+##     set dut $tb/$name
+##     log_wave -r $dut
+##     foreach signal {imem_addr byte_offset word_offset word_index imem_rdata} {
+##         add_wave -radix hex $dut/$signal
+##     }
+##     add_wave $dut/address_valid
+##     add_wave $dut/imem_access_fault
+## }
+## save_wave_config imem_tb.wcfg
+## run all
+PASS 01: first word (addr=00000000 data=00500093 fault=0)
+PASS 02: second word (addr=00000004 data=00300113 fault=0)
+PASS 03: ADD instruction (addr=00000008 data=002081b3 fault=0)
+PASS 04: MUL instruction (addr=0000000c data=02208233 fault=0)
+PASS 05: EBREAK instruction (addr=00000010 data=00100073 fault=0)
+PASS 06: valid zero word (addr=00000014 data=00000000 fault=0)
+PASS 07: last legal word (addr=000003fc data=00000013 fault=0)
+PASS 08: misalignment +1 (addr=00000001 data=00000000 fault=1)
+PASS 09: misalignment +2 (addr=00000002 data=00000000 fault=1)
+PASS 10: misalignment +3 (addr=00000003 data=00000000 fault=1)
+PASS 11: last byte not aligned (addr=000003ff data=00000000 fault=1)
+PASS 12: first out-of-range word (addr=00000400 data=00000000 fault=1)
+PASS 13: no index alias (addr=00000800 data=00000000 fault=1)
+PASS 14: high-address fault (addr=fffffffc data=00000000 fault=1)
+PASS 15: recovery after fault (addr=00000000 data=00500093 fault=0)
+PASS 16: below base (addr=00000ffc data=00000000 fault=1)
+PASS 17: relocated first word (addr=00001000 data=11111111 fault=0)
+PASS 18: relocated middle word (addr=00001004 data=22222222 fault=0)
+PASS 19: relocated last word (addr=00001008 data=33333333 fault=0)
+PASS 20: non-power-of-two boundary (addr=0000100c data=00000000 fault=1)
+PASS 21: relocated misalignment (addr=00001002 data=00000000 fault=1)
+PASS 22: relocated alias rejected (addr=00001010 data=00000000 fault=1)
+PASS 23: top memory below base (addr=fffffff8 data=00000000 fault=1)
+PASS 24: one-word memory (addr=fffffffc data=00000000 fault=0)
+PASS 25: top memory misalignment (addr=ffffffff data=00000000 fault=1)
+PASS 26: address wrap rejected (addr=00000000 data=00000000 fault=1)
+PASS 27: high base underflow (addr=80000000 data=00000000 fault=1)
+PASS 28: low unsigned address rejected (addr=00000000 data=00000000 fault=1)
+PASS 29: sparse first word (addr=80000004 data=89abcdef fault=0)
+PASS 30: sparse second word (addr=80000008 data=12345678 fault=0)
+PASS 31: sparse zero fill word 2 (addr=8000000c data=00000000 fault=0)
+PASS 32: sparse zero fill word 3 (addr=80000010 data=00000000 fault=0)
+PASS 33: sparse last word (addr=80000014 data=fedcba98 fault=0)
+PASS 34: sparse upper bound (addr=80000018 data=00000000 fault=1)
+PASS 35: sparse truncated-index alias (addr=80000024 data=00000000 fault=1)
+PASS 36: sparse misalignment +1 (addr=80000015 data=00000000 fault=1)
+PASS 37: sparse misalignment +2 (addr=80000016 data=00000000 fault=1)
+PASS 38: sparse misalignment +3 (addr=80000017 data=00000000 fault=1)
+PASS 39: sparse high out-of-range (addr=fffffffc data=00000000 fault=1)
+PASS 40: sparse recovery after fault (addr=80000014 data=fedcba98 fault=0)
+PASS: all 40 IMEM checks passed.
+$finish called at time : 40 ns : File "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/verification/tb/instruction_memory_tb.sv" Line 160
+## quit
+INFO: [Common 17-206] Exiting xsim at Fri Dec 18 02:01:36 2026...

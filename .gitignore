@@ -1,0 +1,50 @@
+# Local HDL simulation and synthesis output
+build/
+.Xil/
+xsim.dir/
+*.jou
+*.log
+*.wdb
+*.wcfg
+*.vcd
+*.vvp
+*.dcp
+*.pb
+
+# Vivado generated projects, caches, implementation and simulator output
+*.xpr
+*.cache/
+*.runs/
+*.gen/
+*.hw/
+*.sim/
+*.ip_user_files/
+.xsim/
+*.str
+*.bit
+*.ltx
+*.wlf
+*.fst
+webtalk*
+usage_statistics_webtalk.*
+
+# Editors and local files
+*.swp
+*~
+.DS_Store
+__pycache__/
+
+# Local credentials and agent configuration
+.aws/
+.codex/
+.agents/
+.env
+.env.*
+!.env.example
+.ssh/
+.secrets/
+credentials
+credentials.json
+*.pem
+*.key
+*.lic

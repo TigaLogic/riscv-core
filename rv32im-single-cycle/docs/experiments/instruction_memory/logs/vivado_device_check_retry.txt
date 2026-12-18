@@ -1,0 +1,39 @@
+#-----------------------------------------------------------
+# Vivado v2024.1.1 (64-bit)
+# SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+# IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+# SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+# Start of session at: Fri Dec 18 02:19:25 2026
+# Process ID: 45
+# Current directory: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/synth/device_check.WgZMNzOS
+# Command line: vivado -mode batch -source check_devices.tcl -log check_devices.log -journal check_devices.jou
+# Log file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/synth/device_check.WgZMNzOS/check_devices.log
+# Journal file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/synth/device_check.WgZMNzOS/check_devices.jou
+# Running On        :shane-Alienware-16X-Aurora-AC16251
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.5 LTS
+# Processor Detail  :Intel(R) Core(TM) Ultra 9 275HX
+# CPU Frequency     :2700.000 MHz
+# CPU Physical cores:24
+# CPU Logical cores :24
+# Host memory       :33073 MB
+# Swap memory       :8192 MB
+# Total Virtual     :41266 MB
+# Available Virtual :30054 MB
+#-----------------------------------------------------------
+CRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at '/home/shane/.Xilinx/Vivado/2024.1.1/XilinxTclStore'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.
+source check_devices.tcl
+# puts "VIVADO_VERSION=[version -short]"
+VIVADO_VERSION=2024.1.1
+# puts "XC7Z020_MATCH=[get_parts -quiet xc7z020clg400-1]"
+XC7Z020_MATCH=
+# puts "ZYNQ7000_PART_COUNT=[llength [get_parts -quiet xc7z*]]"
+ZYNQ7000_PART_COUNT=0
+# puts "ARTIX7_PART_COUNT=[llength [get_parts -quiet xc7a*]]"
+ARTIX7_PART_COUNT=210
+# puts "KINTEX7_PART_COUNT=[llength [get_parts -quiet xc7k*]]"
+KINTEX7_PART_COUNT=212
+# puts "ZYNQ_ULTRASCALE_PLUS_PART_COUNT=[llength [get_parts -quiet xczu*]]"
+ZYNQ_ULTRASCALE_PLUS_PART_COUNT=648
+# exit
+INFO: [Common 17-206] Exiting Vivado at Fri Dec 18 02:19:27 2026...

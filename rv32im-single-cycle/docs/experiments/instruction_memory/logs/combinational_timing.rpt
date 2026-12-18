@@ -1,0 +1,132 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 18 02:27:49 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -from [get_ports imem_addr*] -to [get_ports {imem_rdata* imem_access_fault}] -delay_type max -max_paths 5 -file combinational_timing.rpt
+| Design       : instruction_memory
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Synthesized
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack:                    inf
+  Source:                 imem_addr[30]
+                            (input port)
+  Destination:            imem_rdata[0]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        3.921ns  (logic 0.372ns (9.487%)  route 3.549ns (90.513%))
+  Logic Levels:           3  (LUT4=1 LUT6=2)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  imem_addr[30] (IN)
+                         net (fo=0)                   0.973     0.973    imem_addr[30]
+                         LUT4 (Prop_lut4_I3_O)        0.124     1.097 f  imem_access_fault_INST_0_i_2/O
+                         net (fo=1, unplaced)         1.111     2.208    imem_access_fault_INST_0_i_2_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     2.332 f  imem_access_fault_INST_0/O
+                         net (fo=10, unplaced)        0.492     2.824    imem_access_fault
+                         LUT6 (Prop_lut6_I5_O)        0.124     2.948 r  imem_rdata[0]_INST_0/O
+                         net (fo=0)                   0.973     3.921    imem_rdata[4]
+                                                                      r  imem_rdata[0] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 imem_addr[30]
+                            (input port)
+  Destination:            imem_rdata[15]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        3.921ns  (logic 0.372ns (9.487%)  route 3.549ns (90.513%))
+  Logic Levels:           3  (LUT3=1 LUT4=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  imem_addr[30] (IN)
+                         net (fo=0)                   0.973     0.973    imem_addr[30]
+                         LUT4 (Prop_lut4_I3_O)        0.124     1.097 f  imem_access_fault_INST_0_i_2/O
+                         net (fo=1, unplaced)         1.111     2.208    imem_access_fault_INST_0_i_2_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     2.332 f  imem_access_fault_INST_0/O
+                         net (fo=10, unplaced)        0.492     2.824    imem_access_fault
+                         LUT3 (Prop_lut3_I2_O)        0.124     2.948 r  imem_rdata[15]_INST_0/O
+                         net (fo=0)                   0.973     3.921    imem_rdata[15]
+                                                                      r  imem_rdata[15] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 imem_addr[30]
+                            (input port)
+  Destination:            imem_rdata[1]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        3.921ns  (logic 0.372ns (9.487%)  route 3.549ns (90.513%))
+  Logic Levels:           3  (LUT4=1 LUT6=2)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  imem_addr[30] (IN)
+                         net (fo=0)                   0.973     0.973    imem_addr[30]
+                         LUT4 (Prop_lut4_I3_O)        0.124     1.097 f  imem_access_fault_INST_0_i_2/O
+                         net (fo=1, unplaced)         1.111     2.208    imem_access_fault_INST_0_i_2_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     2.332 f  imem_access_fault_INST_0/O
+                         net (fo=10, unplaced)        0.492     2.824    imem_access_fault
+                         LUT6 (Prop_lut6_I5_O)        0.124     2.948 r  imem_rdata[0]_INST_0/O
+                         net (fo=0)                   0.973     3.921    imem_rdata[4]
+                                                                      r  imem_rdata[1] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 imem_addr[30]
+                            (input port)
+  Destination:            imem_rdata[20]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        3.921ns  (logic 0.372ns (9.487%)  route 3.549ns (90.513%))
+  Logic Levels:           3  (LUT4=1 LUT5=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  imem_addr[30] (IN)
+                         net (fo=0)                   0.973     0.973    imem_addr[30]
+                         LUT4 (Prop_lut4_I3_O)        0.124     1.097 f  imem_access_fault_INST_0_i_2/O
+                         net (fo=1, unplaced)         1.111     2.208    imem_access_fault_INST_0_i_2_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     2.332 f  imem_access_fault_INST_0/O
+                         net (fo=10, unplaced)        0.492     2.824    imem_access_fault
+                         LUT5 (Prop_lut5_I4_O)        0.124     2.948 r  imem_rdata[20]_INST_0/O
+                         net (fo=0)                   0.973     3.921    imem_rdata[20]
+                                                                      r  imem_rdata[20] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 imem_addr[30]
+                            (input port)
+  Destination:            imem_rdata[21]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        3.921ns  (logic 0.372ns (9.487%)  route 3.549ns (90.513%))
+  Logic Levels:           3  (LUT4=2 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  imem_addr[30] (IN)
+                         net (fo=0)                   0.973     0.973    imem_addr[30]
+                         LUT4 (Prop_lut4_I3_O)        0.124     1.097 f  imem_access_fault_INST_0_i_2/O
+                         net (fo=1, unplaced)         1.111     2.208    imem_access_fault_INST_0_i_2_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     2.332 f  imem_access_fault_INST_0/O
+                         net (fo=10, unplaced)        0.492     2.824    imem_access_fault
+                         LUT4 (Prop_lut4_I3_O)        0.124     2.948 r  imem_rdata[21]_INST_0/O
+                         net (fo=0)                   0.973     3.921    imem_rdata[21]
+                                                                      r  imem_rdata[21] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+

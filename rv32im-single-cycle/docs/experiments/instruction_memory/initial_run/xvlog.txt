@@ -1,0 +1,4 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/RV32IM_Codex_Handoff_Task_02_1/Task_02_1_Instruction_Memory/rtl/memory/instruction_memory.sv" into library work
+INFO: [VRFC 10-311] analyzing module instruction_memory
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/RV32IM_Codex_Handoff_Task_02_1/Task_02_1_Instruction_Memory/verification/tb/instruction_memory_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module instruction_memory_tb

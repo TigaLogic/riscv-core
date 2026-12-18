@@ -1,0 +1,37 @@
+#-----------------------------------------------------------
+# Vivado v2024.1.1 (64-bit)
+# SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+# IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+# SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+# Start of session at: Fri Dec 18 02:01:26 2026
+# Process ID: 48
+# Current directory: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/synth/run.SDELnwOY
+# Command line: vivado -mode batch -source /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/scripts/synth_imem.tcl -log vivado.log -journal vivado.jou
+# Log file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/synth/run.SDELnwOY/vivado.log
+# Journal file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/synth/run.SDELnwOY/vivado.jou
+# Running On        :shane-Alienware-16X-Aurora-AC16251
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.5 LTS
+# Processor Detail  :Intel(R) Core(TM) Ultra 9 275HX
+# CPU Frequency     :2658.132 MHz
+# CPU Physical cores:24
+# CPU Logical cores :24
+# Host memory       :33073 MB
+# Swap memory       :8192 MB
+# Total Virtual     :41266 MB
+# Available Virtual :31373 MB
+#-----------------------------------------------------------
+CRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at '/home/shane/.Xilinx/Vivado/2024.1.1/XilinxTclStore'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.
+source /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/scripts/synth_imem.tcl
+# set task_dir [file normalize [file join [file dirname [info script]] ..]]
+# set image [file join $task_dir verification data imem_test.hex]
+# read_verilog -sv [file join $task_dir rtl memory instruction_memory.sv]
+# read_mem $image
+# synth_design -top instruction_memory -part xc7z020clg400-1 \
+#     -mode out_of_context -generic [list INIT_FILE=$image]
+Command: synth_design -top instruction_memory -part xc7z020clg400-1 -mode out_of_context -generic INIT_FILE=/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/verification/data/imem_test.hex
+WARNING: [Device 21-436] No parts matched 'xc7z020clg400-1'
+0 Infos, 1 Warnings, 0 Critical Warnings and 1 Errors encountered.
+synth_design failed
+ERROR: [Common 17-162] Invalid option value specified for '-part'.
+INFO: [Common 17-206] Exiting Vivado at Fri Dec 18 02:01:33 2026...

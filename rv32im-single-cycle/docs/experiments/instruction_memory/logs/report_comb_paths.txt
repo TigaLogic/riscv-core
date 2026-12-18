@@ -1,0 +1,52 @@
+#-----------------------------------------------------------
+# Vivado v2024.1.1 (64-bit)
+# SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+# IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+# SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+# Start of session at: Fri Dec 18 02:27:31 2026
+# Process ID: 38258
+# Current directory: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/synth/run.EPLAwrFC
+# Command line: vivado -mode batch -source report_comb_paths.tcl -log report_comb_paths.log -journal report_comb_paths.jou
+# Log file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/synth/run.EPLAwrFC/report_comb_paths.log
+# Journal file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/synth/run.EPLAwrFC/report_comb_paths.jou
+# Running On        :shane-Alienware-16X-Aurora-AC16251
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.5 LTS
+# Processor Detail  :Intel(R) Core(TM) Ultra 9 275HX
+# CPU Frequency     :2436.604 MHz
+# CPU Physical cores:24
+# CPU Logical cores :24
+# Host memory       :33073 MB
+# Swap memory       :8192 MB
+# Total Virtual     :41266 MB
+# Available Virtual :28959 MB
+#-----------------------------------------------------------
+source report_comb_paths.tcl
+# open_checkpoint imem_synth.dcp
+Command: open_checkpoint imem_synth.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.04 . Memory (MB): peak = 1366.074 ; gain = 0.000 ; free physical = 7374 ; free virtual = 27298
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Device 21-9227] Part: xc7z020clg400-1 does not have CEAM library.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1738.547 ; gain = 0.000 ; free physical = 7002 ; free virtual = 26928
+INFO: [Project 1-479] Netlist was created with Vivado 2024.1.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1814.215 ; gain = 0.000 ; free physical = 6912 ; free virtual = 26841
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2024.1.1 (64-bit) build 5094488
+open_checkpoint: Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 1838.090 ; gain = 472.016 ; free physical = 6913 ; free virtual = 26841
+# report_timing_summary -report_unconstrained -file timing_unconstrained.rpt
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+report_timing_summary: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2399.918 ; gain = 561.828 ; free physical = 6564 ; free virtual = 26495
+# report_timing -from [get_ports imem_addr*] -to [get_ports {imem_rdata* imem_access_fault}] -delay_type max -max_paths 5 -file combinational_timing.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 5 -nworst 1 -delay_type max -sort_by slack.
+# exit
+INFO: [Common 17-206] Exiting Vivado at Fri Dec 18 02:27:49 2026...

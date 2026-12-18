@@ -1,0 +1,2 @@
+FATAL: rtl/memory/instruction_memory.sv:35: IMEM range must not wrap past 32-bit address space
+       Time: 0 Scope: instruction_memory

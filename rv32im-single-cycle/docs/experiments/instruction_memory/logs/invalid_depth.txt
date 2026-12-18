@@ -1,0 +1,2 @@
+FATAL: rtl/memory/instruction_memory.sv:31: IMEM DEPTH_WORDS must be positive
+       Time: 0 Scope: instruction_memory

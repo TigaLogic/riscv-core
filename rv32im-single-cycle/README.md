@@ -1,0 +1,37 @@
+[English](README.md) | [简体中文](README.zh-CN.md)
+
+# RV32IM Single-Cycle CPU
+
+## Instruction Memory (IMEM)
+
+Independent instruction ROM for the RV32IM Single-Cycle Architecture v0.1, targeting PYNQ-Z2 (XC7Z020). The default capacity is 256 × 32 bits (1 KiB). Asynchronous instruction fetch uses a 32-bit byte address, returns a 32-bit instruction and asserts an access fault for misaligned or out-of-range addresses. The ROM supports a configurable aligned base, positive depth and optional word-oriented hex initialization. Uninitialized words are zero.
+
+- [Architecture v0.1](docs/architecture/RV32IM_System_Architecture_v0.1.png)
+- [Single-cycle datapath v0.1](docs/architecture/RV32IM_Single_Cycle_Datapath_v0.1.png)
+- [Editable architecture diagrams](docs/architecture/RV32IM_Architecture_v0.1.drawio)
+- [RTL](rtl/memory/instruction_memory.sv)
+- [Interface and design specification](docs/specifications/instruction_memory.md)
+- [Self-checking testbench](verification/tb/instruction_memory_tb.sv)
+- [Actual verification record](docs/experiments/instruction_memory/verification.md)
+
+## Run
+
+From the rv32im-single-cycle directory, with Icarus Verilog installed:
+
+```bash
+bash scripts/run_imem_tb.sh
+```
+
+For Vivado XSim and out-of-context synthesis:
+
+```bash
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_imem_xsim.sh
+bash scripts/run_imem_synth.sh
+```
+
+The scripts locate sources relative to their own directory. Generated waveforms and tool outputs are stored in `build/`, and selected logs in `docs/experiments/instruction_memory/`.
+
+## Status
+
+Icarus Verilog 11.0 and XSim 2024.1.1 each passed all 40 behavioral checks in four memory configurations. Icarus additionally rejected all three tested illegal parameter configurations. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1. The 256-word test image uses 22 logic LUTs, 0 FFs and 0 BRAMs. The standalone combinational design has no user timing constraints, so WNS/TNS are NA; full-core timing remains to be verified. The ROM's combinational read is required by the single-cycle architecture.
