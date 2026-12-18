@@ -31,7 +31,7 @@ flowchart LR
 - `instruction_fetch_top` 位于 rtl/top/，将取指模块和独立 IMEM 并列实例化，通过 imem_addr、imem_rdata、imem_access_fault 连接。
 - 当前 PC 驱动 IMEM 的字节地址接口。IMEM 在组合传播后返回指令和访问故障。
 - 取指有效时，PC 在下一个时钟上升沿更新为 PC+4。故障立即阻断 PC 更新，并在上升沿锁存停止状态，复位清除该状态。
-- v0.1 架构中的 Decoder、分支比较器、JAL/JALR 目标、next-PC mux、完整停止原因及提交控制属于后续集成工作。
+- v0.1 架构中的 Decoder、分支比较及 next-PC 选择已独立实现。完整 Core 集成时将现有 pc_plus4 接至 next_pc_logic 与写回选择器，并将 next_pc_logic.next_pc 接至独立 PC 寄存器。完整停止原因、故障门控和提交控制仍需集成。详见 [下一 PC 控制及取指连接](../specifications/next_pc_logic.md#connection-to-instruction-fetch)。
 
 原始 v0.1 [系统架构](RV32IM_System_Architecture_v0.1.png) 与 [单周期数据通路](RV32IM_Single_Cycle_Datapath_v0.1.png) 定义整体微架构。本文记录当前已实现的顺序取指子集。
 

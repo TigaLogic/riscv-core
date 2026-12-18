@@ -1,0 +1,4 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/branch_unit.sv" into library work
+INFO: [VRFC 10-311] analyzing module branch_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/verification/tb/branch_unit_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module branch_unit_tb

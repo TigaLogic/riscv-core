@@ -197,3 +197,55 @@ Generated waveforms and tool outputs are stored in `build/instruction_decoder/`,
 ### Status
 
 Icarus Verilog 11.0 and XSim 2024.1.1 each passed 2318 checks, including all 40 base RV32I instructions and exhaustive OP/OP-IMM funct3/funct7 combinations. All 1473 illegal or unsupported encoding cases cleared side-effect requests. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 56 logic LUTs, 0 FFs, 0 latches, 0 DSPs and 0 BRAMs. The maximum unconstrained synthesized path estimate is 4.393 ns. Full-core timing and architectural state updates require integration verification.
+
+## Branch Unit
+
+The combinational branch unit receives two 32-bit register operands and the decoder's funct3 and branch_en. It supports BEQ, BNE, BLT, BGE, BLTU and BGEU, with signed or unsigned ordering as required. Reserved funct3 values produce a false condition. The qualified branch_taken output drives the next-PC logic.
+
+- [RTL](rtl/core/branch_unit.sv)
+- [Interface and design specification](docs/specifications/branch_unit.md)
+- [Self-checking testbench](verification/tb/branch_unit_tb.sv)
+- [Actual verification record](docs/experiments/branch_unit/verification.md)
+
+### Run
+
+From the rv32im-single-cycle directory:
+
+```bash
+bash scripts/run_branch_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_branch_xsim.sh
+bash scripts/run_branch_synth.sh
+```
+
+Generated waveforms and tool outputs are stored in `build/branch_unit/`, with selected logs in `docs/experiments/branch_unit/`.
+
+### Status
+
+Icarus Verilog 11.0 and XSim 2024.1.1 each passed 1040 checks, including all 64 ordered operand pairs across eight funct3 values and both enable values in the boundary matrix. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 72 logic LUTs, 18 CARRY4 primitives, 0 FFs, 0 latches, 0 DSPs and 0 BRAMs. The maximum unconstrained synthesized path estimate is 4.769 ns.
+
+## Next-PC Logic
+
+The combinational next-PC logic receives the shared pc_plus4, current PC, ImmGen offset, ALU result, next_pc_sel and branch_taken. It selects sequential PC+4, the PC-relative branch or JAL target, or the JALR ALU result with bit 0 cleared. A taken control transfer with an unaligned selected target asserts target_misaligned. Untaken branches select sequential PC+4 with no target fault. The existing independent PC register and external execution guard handle the eventual state update. The PC+4 path of the sequential fetch implementation will also feed the write-back mux in the full-core datapath.
+
+- [RTL](rtl/core/next_pc_logic.sv)
+- [Interface, design specification and fetch mapping](docs/specifications/next_pc_logic.md)
+- [Self-checking testbench](verification/tb/next_pc_logic_tb.sv)
+- [Actual verification record](docs/experiments/next_pc_logic/verification.md)
+
+### Run
+
+From the rv32im-single-cycle directory:
+
+```bash
+bash scripts/run_next_pc_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_next_pc_xsim.sh
+bash scripts/run_next_pc_synth.sh
+```
+
+Generated waveforms and tool outputs are stored in `build/next_pc_logic/`, with selected logs in `docs/experiments/next_pc_logic/`.
+
+### Status
+
+Icarus Verilog 11.0 and XSim 2024.1.1 each passed 45 checks, including 23 direct tests and 22 encoded-instruction tests connecting the actual Decoder, ImmGen, ALU and Branch Unit. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 65 logic LUTs, 8 CARRY4 primitives, 0 FFs, 0 latches, 0 DSPs and 0 BRAMs. The maximum unconstrained synthesized path estimate is 4.570 ns. Full-core fault gating, architectural state updates and timing require integration verification.

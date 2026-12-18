@@ -197,3 +197,55 @@ bash scripts/run_decoder_synth.sh
 ### 当前状态
 
 Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 2318 项自检，覆盖全部 40 条 RV32I 基础指令以及 OP/OP-IMM 的 funct3/funct7 全组合扫描。1473 项非法或未支持编码均正确清除副作用请求。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，使用 56 个逻辑 LUT、0 个 FF、0 个 Latch、0 个 DSP、0 个 BRAM。综合后最大无约束路径估计为 4.393 ns，整核时序及架构状态更新仍需集成验证。
+
+## 分支比较单元（Branch Unit）
+
+组合逻辑分支比较单元接收两个 32 位寄存器操作数及 Decoder 输出的 funct3、branch_en，支持 BEQ、BNE、BLT、BGE、BLTU、BGEU，并按指令语义执行有符号或无符号比较。保留 funct3 产生假条件。经过使能门控的 branch_taken 输出驱动下一 PC 控制。
+
+- [RTL](rtl/core/branch_unit.sv)
+- [接口与设计规范](docs/specifications/branch_unit.md)
+- [自检式测试平台](verification/tb/branch_unit_tb.sv)
+- [实际验证记录](docs/experiments/branch_unit/verification.md)
+
+### 运行
+
+在 rv32im-single-cycle 目录运行：
+
+```bash
+bash scripts/run_branch_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_branch_xsim.sh
+bash scripts/run_branch_synth.sh
+```
+
+生成的波形和工具产物位于 `build/branch_unit/`，精选日志位于 `docs/experiments/branch_unit/`。
+
+### 当前状态
+
+Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 1040 项自检，包括 8 个 funct3 与两种使能值下全部 64 组边界操作数有序组合。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，使用 72 个逻辑 LUT、18 个 CARRY4、0 个 FF、0 个 Latch、0 个 DSP、0 个 BRAM。综合后最大无约束路径估计为 4.769 ns。
+
+## 下一 PC 控制（Next-PC Logic）
+
+组合逻辑下一 PC 控制接收共享 pc_plus4、当前 PC、ImmGen 偏移、ALU 结果、next_pc_sel 和 branch_taken，选择顺序 PC+4、PC 相对的分支或 JAL 目标，或者清除 bit 0 的 JALR ALU 结果。实际跳转目标未四字节对齐时置位 target_misaligned。未跳转分支选择顺序 PC+4，无目标故障。现有独立 PC 寄存器和外部执行门控负责最终状态更新。整核数据通路将顺序取指实现中的 PC+4 同时接至写回选择器。
+
+- [RTL](rtl/core/next_pc_logic.sv)
+- [接口、设计规范及取指连接关系](docs/specifications/next_pc_logic.md)
+- [自检式测试平台](verification/tb/next_pc_logic_tb.sv)
+- [实际验证记录](docs/experiments/next_pc_logic/verification.md)
+
+### 运行
+
+在 rv32im-single-cycle 目录运行：
+
+```bash
+bash scripts/run_next_pc_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_next_pc_xsim.sh
+bash scripts/run_next_pc_synth.sh
+```
+
+生成的波形和工具产物位于 `build/next_pc_logic/`，精选日志位于 `docs/experiments/next_pc_logic/`。
+
+### 当前状态
+
+Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 45 项自检，包括 23 项直接输入测试及连接实际 Decoder、ImmGen、ALU 和分支比较单元的 22 项指令编码测试。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，使用 65 个逻辑 LUT、8 个 CARRY4、0 个 FF、0 个 Latch、0 个 DSP、0 个 BRAM。综合后最大无约束路径估计为 4.570 ns。整核故障门控、架构状态更新及实际时序仍需集成验证。

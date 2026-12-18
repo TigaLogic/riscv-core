@@ -1,0 +1,22 @@
+Vivado Simulator v2024.1.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/shane/tool/Xilinx/Vivado/2024.1/bin/unwrapped/lnx64.o/xelab next_pc_logic_tb -debug typical -s next_pc_logic_tb_sim -log xelab.log 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3645] port 'opcode' remains unconnected for this instance [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/verification/tb/next_pc_logic_tb.sv:31]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.decode_ctrl_pkg
+Compiling package work.alu_op_pkg
+Compiling package work.imm_sel_pkg
+Compiling module work.next_pc_logic
+Compiling module work.instruction_decoder
+Compiling module work.immediate_generator
+Compiling module work.alu_default
+Compiling module work.branch_unit
+Compiling module work.next_pc_logic_tb
+Built simulation snapshot next_pc_logic_tb_sim

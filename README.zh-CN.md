@@ -8,7 +8,7 @@
 
 | 微架构 | 状态 |
 |---|---|
-| [RV32IM 单周期](rv32im-single-cycle/README.zh-CN.md) | 当前开发，指令存储器（IMEM）、程序计数器（PC）、取指集成、寄存器堆（RF）、立即数生成器（ImmGen）、算术逻辑单元（ALU）及指令译码与控制单元行为验证及综合通过 |
+| [RV32IM 单周期](rv32im-single-cycle/README.zh-CN.md) | 当前开发，指令存储器（IMEM）、程序计数器（PC）、取指集成、寄存器堆（RF）、立即数生成器（ImmGen）、算术逻辑单元（ALU）、指令译码与控制单元、分支比较单元及下一 PC 控制行为验证及综合通过 |
 | RV32IM 多周期 | 规划中 |
 | RV32IM 流水线 | 规划中 |
 | RV64IM 流水线 | 规划中 |
@@ -33,6 +33,10 @@
 - [指令译码与控制单元设计规范](rv32im-single-cycle/docs/specifications/instruction_decoder.md)
 - [指令译码控制信号表](rv32im-single-cycle/docs/specifications/instruction_decoder_control_table.md)
 - [指令译码验证记录](rv32im-single-cycle/docs/experiments/instruction_decoder/verification.md)
+- [分支比较单元设计规范](rv32im-single-cycle/docs/specifications/branch_unit.md)
+- [分支比较单元验证记录](rv32im-single-cycle/docs/experiments/branch_unit/verification.md)
+- [下一 PC 控制设计规范](rv32im-single-cycle/docs/specifications/next_pc_logic.md)
+- [下一 PC 控制验证记录](rv32im-single-cycle/docs/experiments/next_pc_logic/verification.md)
 
 指令存储器（IMEM）在两种仿真器上分别通过 40 项行为自检，Icarus 额外正确拒绝三种非法参数配置。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，IMEM 测试镜像使用 22 个逻辑 LUT、0 个 FF、0 个 BRAM。整核时序待验证。
 
@@ -47,5 +51,7 @@
 算术逻辑单元（ALU）在两种仿真器上分别通过四种 XLEN 配置下的 1534 项自检，包括 1280 组确定种子的随机操作数。Vivado 2024.1.1 面向 xc7z020clg400-1 的默认 32 位 ALU 独立综合通过，使用 420 个逻辑 LUT、24 个 CARRY4、0 个 FF、0 个 DSP、0 个 BRAM。
 
 指令译码与控制单元在两种仿真器上分别通过 2318 项自检，覆盖全部 40 条 RV32I 基础指令及 1473 项非法或未支持编码。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，使用 56 个逻辑 LUT、0 个 FF、0 个 Latch、0 个 DSP、0 个 BRAM。
+
+分支比较单元在两种仿真器上分别通过 1040 项自检，覆盖六种分支条件及两种译码使能值。下一 PC 控制在两种仿真器上分别通过 45 项自检，其中 22 项连接实际 Decoder、ImmGen、ALU 及分支比较单元。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，分支比较单元使用 72 个逻辑 LUT 和 18 个 CARRY4，下一 PC 控制使用 65 个逻辑 LUT 和 8 个 CARRY4。两者均使用 0 个 FF、0 个 Latch、0 个 DSP、0 个 BRAM。
 
 [指令存储器原始交接文档](docs/handoffs/instruction_memory_handoff.md)

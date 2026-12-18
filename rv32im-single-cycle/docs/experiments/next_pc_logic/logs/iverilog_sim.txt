@@ -1,0 +1,47 @@
+VCD info: dumpfile next_pc_logic_tb.vcd opened for output.
+PASS 0001: sequential pc=00001000 pc4=00001004 imm=00000002 alu=00001003 sel=00 taken=0 next=00001004 fault=0
+PASS 0002: external PC+4 selected pc=00001000 pc4=00002000 imm=00000002 alu=00001003 sel=00 taken=1 next=00002000 fault=0
+PASS 0003: sequential wrap pc=fffffffc pc4=00000000 imm=00000002 alu=00000003 sel=00 taken=0 next=00000000 fault=0
+PASS 0004: branch not taken unaligned target pc=00001000 pc4=00001004 imm=00000002 alu=00000003 sel=01 taken=0 next=00001004 fault=0
+PASS 0005: branch forward pc=00001000 pc4=00001004 imm=0000000c alu=00000000 sel=01 taken=1 next=0000100c fault=0
+PASS 0006: branch backward pc=00001000 pc4=00001004 imm=fffffff4 alu=00000000 sel=01 taken=1 next=00000ff4 fault=0
+PASS 0007: branch taken misaligned pc=00001000 pc4=00001004 imm=00000002 alu=00000000 sel=01 taken=1 next=00001002 fault=1
+PASS 0008: branch wraps high pc=fffffffc pc4=00000000 imm=00000008 alu=00000000 sel=01 taken=1 next=00000004 fault=0
+PASS 0009: branch wraps low pc=00000000 pc4=00000004 imm=fffffffc alu=00000000 sel=01 taken=1 next=fffffffc fault=0
+PASS 0010: JAL forward pc=00001000 pc4=00001004 imm=00000010 alu=00000000 sel=10 taken=0 next=00001010 fault=0
+PASS 0011: JAL backward pc=00001000 pc4=00001004 imm=fffffff0 alu=00000000 sel=10 taken=1 next=00000ff0 fault=0
+PASS 0012: JAL misaligned pc=00001000 pc4=00001004 imm=fffffffe alu=00000000 sel=10 taken=0 next=00000ffe fault=1
+PASS 0013: JAL wrap pc=fffffffc pc4=00000000 imm=00000004 alu=00000000 sel=10 taken=0 next=00000000 fault=0
+PASS 0014: JALR low bits 00 pc=00001000 pc4=00001004 imm=00000010 alu=00002000 sel=11 taken=0 next=00002000 fault=0
+PASS 0015: JALR low bits 01 pc=00001000 pc4=00001004 imm=00000010 alu=00002001 sel=11 taken=0 next=00002000 fault=0
+PASS 0016: JALR low bits 10 pc=00001000 pc4=00001004 imm=00000010 alu=00002002 sel=11 taken=0 next=00002002 fault=1
+PASS 0017: JALR low bits 11 pc=00001000 pc4=00001004 imm=00000010 alu=00002003 sel=11 taken=0 next=00002002 fault=1
+PASS 0018: JALR maximum pc=00000000 pc4=00000004 imm=00000000 alu=ffffffff sel=11 taken=1 next=fffffffe fault=1
+PASS 0019: JALR zero pc=00001000 pc4=00001004 imm=00000000 alu=00000000 sel=11 taken=0 next=00000000 fault=0
+PASS 0020: unknown select pc=00001000 pc4=00001004 imm=00000002 alu=00000003 sel=x1 taken=1 next=00001004 fault=0
+PASS 0021: high impedance select pc=00001000 pc4=00001004 imm=00000002 alu=00000003 sel=z0 taken=1 next=00001004 fault=0
+PASS 0022: unknown branch condition pc=00001000 pc4=00001004 imm=00000002 alu=00000003 sel=01 taken=x next=00001004 fault=0
+PASS 0023: recovery taken pc=00001000 pc4=00001004 imm=00000004 alu=00000000 sel=01 taken=1 next=00001004 fault=0
+PASS 0024: BEQ taken instr=00730663 pc=00001000 a=00000007 b=00000007 imm=0000000c alu=0000000e sel=01 taken=1 next=0000100c fault=0 illegal=0
+PASS 0025: BEQ untaken misaligned instr=00730163 pc=00001000 a=00000007 b=00000008 imm=00000002 alu=0000000f sel=01 taken=0 next=00001004 fault=0 illegal=0
+PASS 0026: BNE taken instr=fe731ae3 pc=00001000 a=00000007 b=00000008 imm=fffffff4 alu=0000000f sel=01 taken=1 next=00000ff4 fault=0 illegal=0
+PASS 0027: BNE untaken instr=fe731fe3 pc=00001000 a=00000007 b=00000007 imm=fffffffe alu=0000000e sel=01 taken=0 next=00001004 fault=0 illegal=0
+PASS 0028: BLT taken instr=80734063 pc=00002000 a=80000000 b=7fffffff imm=fffff000 alu=ffffffff sel=01 taken=1 next=00001000 fault=0 illegal=0
+PASS 0029: BLT untaken instr=7e734fe3 pc=00002000 a=7fffffff b=80000000 imm=00000ffe alu=ffffffff sel=01 taken=0 next=00002004 fault=0 illegal=0
+PASS 0030: BGE taken misaligned instr=7e735fe3 pc=00002000 a=7fffffff b=80000000 imm=00000ffe alu=ffffffff sel=01 taken=1 next=00002ffe fault=1 illegal=0
+PASS 0031: BGE untaken instr=00735263 pc=00001000 a=80000000 b=7fffffff imm=00000004 alu=ffffffff sel=01 taken=0 next=00001004 fault=0 illegal=0
+PASS 0032: BLTU taken instr=7e736ee3 pc=00002000 a=7fffffff b=80000000 imm=00000ffc alu=ffffffff sel=01 taken=1 next=00002ffc fault=0 illegal=0
+PASS 0033: BLTU untaken instr=00736163 pc=00001000 a=80000000 b=7fffffff imm=00000002 alu=ffffffff sel=01 taken=0 next=00001004 fault=0 illegal=0
+PASS 0034: BGEU taken instr=80737063 pc=00000000 a=ffffffff b=00000000 imm=fffff000 alu=ffffffff sel=01 taken=1 next=fffff000 fault=0 illegal=0
+PASS 0035: BGEU untaken instr=00737163 pc=00001000 a=00000000 b=ffffffff imm=00000002 alu=ffffffff sel=01 taken=0 next=00001004 fault=0 illegal=0
+PASS 0036: JAL positive limit instr=7ffff2ef pc=00001000 a=00000000 b=00000000 imm=000ffffe alu=00000000 sel=10 taken=0 next=00100ffe fault=1 illegal=0
+PASS 0037: JAL aligned positive instr=7fdff2ef pc=00001000 a=00000000 b=00000000 imm=000ffffc alu=00000000 sel=10 taken=0 next=00100ffc fault=0 illegal=0
+PASS 0038: JAL negative limit instr=800002ef pc=00001000 a=00000000 b=00000000 imm=fff00000 alu=00000000 sel=10 taken=0 next=fff01000 fault=0 illegal=0
+PASS 0039: JAL zero offset instr=000002ef pc=00001000 a=00000000 b=00000000 imm=00000000 alu=00000000 sel=10 taken=0 next=00001000 fault=0 illegal=0
+PASS 0040: JALR positive odd instr=7ff302e7 pc=00001000 a=00002001 b=00000000 imm=000007ff alu=00002800 sel=11 taken=0 next=00002800 fault=0 illegal=0
+PASS 0041: JALR negative limit instr=800302e7 pc=00001000 a=00002001 b=00000000 imm=fffff800 alu=00001801 sel=11 taken=0 next=00001800 fault=0 illegal=0
+PASS 0042: JALR misaligned after mask instr=fff302e7 pc=00001000 a=00002004 b=00000000 imm=ffffffff alu=00002003 sel=11 taken=0 next=00002002 fault=1 illegal=0
+PASS 0043: JALR wrap instr=001302e7 pc=00001000 a=ffffffff b=00000000 imm=00000001 alu=00000000 sel=11 taken=0 next=00000000 fault=0 illegal=0
+PASS 0044: reserved branch instr=00732163 pc=00001000 a=00000007 b=00000007 imm=00000000 alu=0000000e sel=00 taken=0 next=00001004 fault=0 illegal=1
+PASS 0045: ordinary ADDI sequential instr=00500093 pc=fffffffc a=00000000 b=00000000 imm=00000005 alu=00000005 sel=00 taken=0 next=00000000 fault=0 illegal=0
+PASS: all 45 next PC logic checks passed.
