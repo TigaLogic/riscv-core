@@ -61,3 +61,31 @@ bash scripts/run_pc_synth.sh
 ### 当前状态
 
 Icarus Verilog 11.0 和 XSim 2024.1.1 均通过默认和重定位复位向量配置下的 33 项行为自检。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，默认复位向量配置使用 32 个 FDRE 触发器、0 个 LUT、0 个 BRAM。独立 PC 模块未指定时钟周期和 I/O 时序约束，整核时序需在集成及实现后验证。
+
+## 取指集成（Instruction Fetch）
+
+Core 侧 instruction_fetch 复用程序计数器，计算 PC+4，并通过 v0.1 的字节地址、读数据及访问故障接口连接独立 instruction_memory。集成顶层提供当前 PC、指令、fetch_valid、IMEM 访问故障及 halted 状态。取指使能控制 PC 顺序更新，访问故障使取指立即无效，并在下一上升沿锁存停止状态。同步复位恢复初始 PC 并清除停止状态。
+
+- [Core 侧取指 RTL](rtl/core/instruction_fetch.sv)
+- [集成顶层](rtl/top/instruction_fetch_top.sv)
+- [架构映射](docs/architecture/instruction_fetch.md)
+- [接口与设计规范](docs/specifications/instruction_fetch.md)
+- [自检式集成测试平台](verification/tb/instruction_fetch_tb.sv)
+- [实际验证记录](docs/experiments/instruction_fetch/verification.md)
+
+### 运行
+
+在 rv32im-single-cycle 目录运行：
+
+```bash
+bash scripts/run_fetch_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_fetch_xsim.sh
+bash scripts/run_fetch_synth.sh
+```
+
+生成的波形和工具产物位于 `build/instruction_fetch/`，精选日志位于 `docs/experiments/instruction_fetch/`。
+
+### 当前状态
+
+Icarus Verilog 11.0 和 XSim 2024.1.1 均通过四种 IMEM 配置和外部故障响应场景下的 314 项集成自检，覆盖默认镜像的全部 256 字。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，默认参数及测试镜像优化后使用 19 个逻辑 LUT、31 个 FDRE 触发器、8 个 CARRY4、0 个 BRAM。整核时序需在集成及实现后验证。

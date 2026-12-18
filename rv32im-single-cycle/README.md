@@ -61,3 +61,31 @@ Generated waveforms and tool outputs are stored in `build/program_counter/`, wit
 ### Status
 
 Icarus Verilog 11.0 and XSim 2024.1.1 each passed 33 behavioral checks across the default and relocated reset vectors. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 with 32 FDRE flip-flops, 0 LUTs and 0 BRAMs for the default reset vector. The standalone PC has no specified clock or I/O timing constraints; full-core timing requires integration and implementation.
+
+## Instruction Fetch Integration
+
+The core-side instruction_fetch reuses the program counter, computes PC+4, and connects to an independent instruction_memory through the v0.1 byte-address, read-data and access-fault interface. The integration top exposes the current PC, instruction, fetch_valid, IMEM fault and halted status. Fetch enable controls sequential PC advancement; an access fault immediately invalidates the fetch and latches a halt on the next rising edge. Synchronous reset restores the reset vector and clears the halt.
+
+- [Core-side instruction fetch RTL](rtl/core/instruction_fetch.sv)
+- [Integration top](rtl/top/instruction_fetch_top.sv)
+- [Architecture mapping](docs/architecture/instruction_fetch.md)
+- [Interface and design specification](docs/specifications/instruction_fetch.md)
+- [Self-checking integration testbench](verification/tb/instruction_fetch_tb.sv)
+- [Actual verification record](docs/experiments/instruction_fetch/verification.md)
+
+### Run
+
+From the rv32im-single-cycle directory:
+
+```bash
+bash scripts/run_fetch_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_fetch_xsim.sh
+bash scripts/run_fetch_synth.sh
+```
+
+Generated waveforms and tool outputs are stored in `build/instruction_fetch/`, with selected logs in `docs/experiments/instruction_fetch/`.
+
+### Status
+
+Icarus Verilog 11.0 and XSim 2024.1.1 each passed 314 integration checks across four IMEM configurations and an external fault-response case, including all 256 words of the default image. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1. The default configuration and test image use 19 logic LUTs, 31 FDRE flip-flops, 8 CARRY4 primitives and 0 BRAMs after optimization. Full-core timing requires integration and implementation.

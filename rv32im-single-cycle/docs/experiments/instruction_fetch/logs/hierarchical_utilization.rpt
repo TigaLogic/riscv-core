@@ -1,0 +1,32 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 18 03:02:36 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_utilization -hierarchical -file hierarchical_utilization.rpt
+| Design       : instruction_fetch_top
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|          Instance         |       Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++---------------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| instruction_fetch_top     |             (top) |         19 |         19 |       0 |    0 |  31 |      0 |      0 |          0 |
+|   (instruction_fetch_top) |             (top) |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|   fetch_unit              | instruction_fetch |         19 |         19 |       0 |    0 |  31 |      0 |      0 |          0 |
+|     (fetch_unit)          | instruction_fetch |          0 |          0 |       0 |    0 |   1 |      0 |      0 |          0 |
+|     pc_reg                |   program_counter |         19 |         19 |       0 |    0 |  30 |      0 |      0 |          0 |
++---------------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+
