@@ -8,7 +8,7 @@ Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020)
 
 | Architecture | Status |
 |---|---|
-| [RV32IM single-cycle](rv32im-single-cycle/README.md) | Active, Instruction Memory (IMEM), Program Counter (PC), Instruction Fetch Integration, Register File (RF), Immediate Generator (ImmGen), Arithmetic Logic Unit (ALU), Instruction Decoder & Control Unit, Branch Unit, Next-PC Logic and Data Memory (DMEM) verified and synthesized |
+| [RV32IM single-cycle](rv32im-single-cycle/README.md) | Active, Instruction Memory (IMEM), Program Counter (PC), Instruction Fetch Integration, Register File (RF), Immediate Generator (ImmGen), Arithmetic Logic Unit (ALU), Instruction Decoder & Control Unit, Branch Unit, Next-PC Logic, Data Memory (DMEM) and Load/Store Unit (LSU) verified and synthesized |
 | RV32IM multi-cycle | Planned |
 | RV32IM pipeline | Planned |
 | RV64IM pipeline | Planned |
@@ -39,6 +39,8 @@ Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020)
 - [Next-PC Logic verification record](rv32im-single-cycle/docs/experiments/next_pc_logic/verification.md)
 - [Data Memory (DMEM) specification](rv32im-single-cycle/docs/specifications/data_memory.md)
 - [Data Memory (DMEM) verification record](rv32im-single-cycle/docs/experiments/data_memory/verification.md)
+- [Load/Store Unit (LSU) specification](rv32im-single-cycle/docs/specifications/load_store_unit.md)
+- [Load/Store Unit (LSU) verification record](rv32im-single-cycle/docs/experiments/load_store_unit/verification.md)
 
 Instruction Memory (IMEM) passed 40 behavioral checks in each simulator and three Icarus parameter rejection checks. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 22 logic LUTs, 0 FFs and 0 BRAMs for the IMEM test image. Full-core timing remains to be verified.
 
@@ -57,5 +59,7 @@ Instruction Decoder & Control Unit passed 2318 behavioral checks in each simulat
 Branch Unit passed 1040 behavioral checks in each simulator, including all six branch conditions and both decoded enable values. Next-PC Logic passed 45 checks in each simulator, including 22 checks with the actual Decoder, ImmGen, ALU and Branch Unit. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 72 logic LUTs and 18 CARRY4 primitives for Branch Unit, and 65 logic LUTs and 8 CARRY4 primitives for Next-PC Logic. Each uses 0 FFs, 0 latches, 0 DSPs and 0 BRAMs.
 
 Data Memory (DMEM) passed 2753 behavioral checks in each simulator across four configurations. Icarus also rejected four invalid parameter configurations. Vivado 2024.1.1 out-of-context synthesis of the default 1 KiB DMEM passed on xc7z020clg400-1 using 179 Slice LUTs (51 logic LUTs and 128 distributed RAM LUTs), 0 FFs, 0 latches and 0 BRAMs.
+
+Load/Store Unit (LSU) passed 950 checks in each simulator, including 774 direct checks and 176 checks on the integrated Decoder, ImmGen, ALU, LSU and DMEM datapath. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 96 logic LUTs, 0 FFs, 0 latches, 0 DSPs and 0 BRAMs.
 
 [Original Instruction Memory handoff](docs/handoffs/instruction_memory_handoff.md)

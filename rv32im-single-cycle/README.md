@@ -275,3 +275,29 @@ Generated waveforms and tool outputs are stored in `build/data_memory/`, with se
 ### Status
 
 Icarus Verilog 11.0 and XSim 2024.1.1 each passed 2753 behavioral checks across four configurations, including all 1060 legal byte addresses, all 16 strobe masks, every enable combination at selected invalid addresses and final readback of all 265 words. Icarus also rejected four invalid parameter configurations. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 for default parameters using 179 Slice LUTs (51 logic LUTs and 128 distributed RAM LUTs), 0 FFs, 0 latches, 0 DSPs and 0 BRAMs. The inferred memory comprises 128 RAMS64E primitives and associated multiplexers. The maximum unconstrained synthesized path estimate is 3.953 ns. Full-core execution gating and timing require integration and implementation.
+
+## Load/Store Unit (LSU)
+
+The combinational LSU implements LB, LH, LW, LBU, LHU, SB, SH and SW using the effective byte address from the ALU and raw funct3, mem_read and mem_write from the decoder. It forwards the address to DMEM, selects and extends the load byte or halfword, and aligns store data and byte strobes to little-endian lanes. Halfword and word misalignment are checked independently of final memory enables and read data. Misaligned stores clear byte strobes. The external execution guard qualifies final memory and register write requests using misalign, DMEM range faults and other core fault/stop conditions.
+
+- [RTL](rtl/core/load_store_unit.sv)
+- [Interface and design specification](docs/specifications/load_store_unit.md)
+- [Self-checking testbench](verification/tb/load_store_unit_tb.sv)
+- [Actual verification record](docs/experiments/load_store_unit/verification.md)
+
+### Run
+
+From the rv32im-single-cycle directory:
+
+```bash
+bash scripts/run_lsu_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_lsu_xsim.sh
+bash scripts/run_lsu_synth.sh
+```
+
+Generated waveforms and tool outputs are stored in `build/load_store_unit/`, with selected logs in `docs/experiments/load_store_unit/`.
+
+### Status
+
+Icarus Verilog 11.0 and XSim 2024.1.1 each passed 950 checks, including 774 direct LSU checks across data/address boundaries, all funct3 values and request combinations, and 176 checks (88 transactions) with the actual Decoder, ImmGen, ALU, LSU and relocated three-word DMEM. The integrated test verifies the external memory-related execution guard, successful loads and stores, and rejection of misaligned and invalid writes with final memory readback. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 96 logic LUTs, 0 FFs, 0 latches, 0 DSPs and 0 BRAMs. The maximum unconstrained synthesized path estimate is 4.213 ns. Full-core state updates, fault/stop handling and timing require further integration verification.

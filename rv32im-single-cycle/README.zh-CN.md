@@ -275,3 +275,29 @@ bash scripts/run_dmem_synth.sh
 ### 当前状态
 
 Icarus Verilog 11.0 和 XSim 2024.1.1 均通过四种配置下的 2753 项行为自检，包括所有 1060 个合法字节地址、全部 16 种写掩码、选定非法地址的全部使能组合及所有 265 个存储字最终回读。Icarus 额外正确拒绝四种非法参数配置。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的默认参数独立综合通过，使用 179 个 Slice LUT（51 个逻辑 LUT、128 个分布式 RAM LUT）、0 个 FF、0 个 Latch、0 个 DSP、0 个 BRAM。推断的存储器由 128 个 RAMS64E 原语及相应多路选择器组成。综合后最大无约束路径估计为 3.953 ns，整核执行门控及时序需在集成及实现后验证。
+
+## 访存单元（LSU）
+
+组合逻辑 LSU 使用 ALU 产生的有效字节地址及 Decoder 的原始 funct3、mem_read、mem_write，支持 LB、LH、LW、LBU、LHU、SB、SH、SW。直接向 DMEM 转发有效地址，选择并扩展载入的字节或半字，按 Little-Endian 通道对齐 Store 数据及生成写掩码。半字和全字对齐检测独立于最终访存使能和读数据，非对齐 Store 清除写掩码。外部执行门控结合 misalign、DMEM 范围故障及其他整核故障/停止条件限定最终访存及寄存器写入请求。
+
+- [RTL](rtl/core/load_store_unit.sv)
+- [接口与设计规范](docs/specifications/load_store_unit.md)
+- [自检式测试平台](verification/tb/load_store_unit_tb.sv)
+- [实际验证记录](docs/experiments/load_store_unit/verification.md)
+
+### 运行
+
+在 rv32im-single-cycle 目录运行：
+
+```bash
+bash scripts/run_lsu_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_lsu_xsim.sh
+bash scripts/run_lsu_synth.sh
+```
+
+生成的波形和工具产物位于 `build/load_store_unit/`，精选日志位于 `docs/experiments/load_store_unit/`。
+
+### 当前状态
+
+Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 950 项自检，包括覆盖数据/地址边界、全部 funct3 和请求组合的 774 项 LSU 直接检查，以及连接实际 Decoder、ImmGen、ALU、LSU 和重定位三字 DMEM 的 176 项集成检查（88 个事务）。集成测试验证外部访存执行门控、合法读写、非对齐和非法写入的屏蔽及最终内存回读。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，使用 96 个逻辑 LUT、0 个 FF、0 个 Latch、0 个 DSP、0 个 BRAM。综合后最大无约束路径估计为 4.213 ns。整核状态更新、故障/停止处理及时序仍需集成验证。
