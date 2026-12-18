@@ -22,6 +22,4 @@ Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020)
 
 Instruction Memory (IMEM) passed 40 behavioral checks in each simulator and three Icarus parameter rejection checks. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 22 logic LUTs, 0 FFs and 0 BRAMs for the IMEM test image. Full-core timing remains to be verified.
 
-[Repository development guidelines](AGENTS.md)
-
 [Original Instruction Memory handoff](docs/handoffs/instruction_memory_handoff.md)

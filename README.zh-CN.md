@@ -22,6 +22,4 @@
 
 指令存储器（IMEM）在两种仿真器上分别通过 40 项行为自检，Icarus 额外正确拒绝三种非法参数配置。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，IMEM 测试镜像使用 22 个逻辑 LUT、0 个 FF、0 个 BRAM。整核时序待验证。
 
-[仓库开发规范](AGENTS.md)
-
 [指令存储器原始交接文档](docs/handoffs/instruction_memory_handoff.md)

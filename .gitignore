@@ -35,6 +35,7 @@ usage_statistics_webtalk.*
 __pycache__/
 
 # Local credentials and agent configuration
+/AGENTS.md
 .aws/
 .codex/
 .agents/
