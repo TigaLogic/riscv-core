@@ -1,0 +1,2 @@
+FATAL: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/memory/data_memory.sv:35: DMEM range must not wrap past 32-bit address space
+       Time: 0 Scope: data_memory

@@ -1,0 +1,4 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/memory/data_memory.sv" into library work
+INFO: [VRFC 10-311] analyzing module data_memory
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/verification/tb/data_memory_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module data_memory_tb

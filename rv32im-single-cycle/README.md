@@ -249,3 +249,29 @@ Generated waveforms and tool outputs are stored in `build/next_pc_logic/`, with 
 ### Status
 
 Icarus Verilog 11.0 and XSim 2024.1.1 each passed 45 checks, including 23 direct tests and 22 encoded-instruction tests connecting the actual Decoder, ImmGen, ALU and Branch Unit. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 65 logic LUTs, 8 CARRY4 primitives, 0 FFs, 0 latches, 0 DSPs and 0 BRAMs. The maximum unconstrained synthesized path estimate is 4.570 ns. Full-core fault gating, architectural state updates and timing require integration verification.
+
+## Data Memory (DMEM)
+
+The independent data memory has a default capacity of 256 × 32 bits (1 KiB), with configurable positive DEPTH_WORDS and four-byte-aligned BASE_ADDR (default 0x00000000). It uses byte addresses, combinational read, rising-edge write and four little-endian byte write strobes. Every legal byte address selects its containing word. Disabled or invalid reads return zero, and the full address range check produces dmem_access_fault independently of read and write enables. Each enabled byte updates on the rising edge, preserving unselected bytes. Memory contents are unspecified until written. The LSU supplies lane-aligned write data, strobes, access alignment checks and load extraction; the execution guard supplies qualified enables.
+
+- [RTL](rtl/memory/data_memory.sv)
+- [Interface and design specification](docs/specifications/data_memory.md)
+- [Self-checking testbench](verification/tb/data_memory_tb.sv)
+- [Actual verification record](docs/experiments/data_memory/verification.md)
+
+### Run
+
+From the rv32im-single-cycle directory:
+
+```bash
+bash scripts/run_dmem_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_dmem_xsim.sh
+bash scripts/run_dmem_synth.sh
+```
+
+Generated waveforms and tool outputs are stored in `build/data_memory/`, with selected logs in `docs/experiments/data_memory/`.
+
+### Status
+
+Icarus Verilog 11.0 and XSim 2024.1.1 each passed 2753 behavioral checks across four configurations, including all 1060 legal byte addresses, all 16 strobe masks, every enable combination at selected invalid addresses and final readback of all 265 words. Icarus also rejected four invalid parameter configurations. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 for default parameters using 179 Slice LUTs (51 logic LUTs and 128 distributed RAM LUTs), 0 FFs, 0 latches, 0 DSPs and 0 BRAMs. The inferred memory comprises 128 RAMS64E primitives and associated multiplexers. The maximum unconstrained synthesized path estimate is 3.953 ns. Full-core execution gating and timing require integration and implementation.

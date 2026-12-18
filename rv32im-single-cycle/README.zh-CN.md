@@ -249,3 +249,29 @@ bash scripts/run_next_pc_synth.sh
 ### 当前状态
 
 Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 45 项自检，包括 23 项直接输入测试及连接实际 Decoder、ImmGen、ALU 和分支比较单元的 22 项指令编码测试。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，使用 65 个逻辑 LUT、8 个 CARRY4、0 个 FF、0 个 Latch、0 个 DSP、0 个 BRAM。综合后最大无约束路径估计为 4.570 ns。整核故障门控、架构状态更新及实际时序仍需集成验证。
+
+## 数据存储器（DMEM）
+
+独立数据存储器默认容量为 256 × 32 bit（1 KiB），支持正数 DEPTH_WORDS 参数和四字节对齐的 BASE_ADDR 参数（默认 0x00000000）。采用字节寻址、组合读取、上升沿写入与四位 Little-Endian 字节写掩码。每个合法字节地址选择所在存储字。读使能关闭或地址非法时返回零，完整地址范围检查独立于读写使能产生 dmem_access_fault。被选中字节在上升沿更新，其余字节保持原值。存储数据在写入前未定义。LSU 提供已进行 lane 映射的写数据、写掩码、访存对齐检查和载入数据提取，执行门控提供限定后的读写使能。
+
+- [RTL](rtl/memory/data_memory.sv)
+- [接口与设计规范](docs/specifications/data_memory.md)
+- [自检式测试平台](verification/tb/data_memory_tb.sv)
+- [实际验证记录](docs/experiments/data_memory/verification.md)
+
+### 运行
+
+在 rv32im-single-cycle 目录运行：
+
+```bash
+bash scripts/run_dmem_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_dmem_xsim.sh
+bash scripts/run_dmem_synth.sh
+```
+
+生成的波形和工具产物位于 `build/data_memory/`，精选日志位于 `docs/experiments/data_memory/`。
+
+### 当前状态
+
+Icarus Verilog 11.0 和 XSim 2024.1.1 均通过四种配置下的 2753 项行为自检，包括所有 1060 个合法字节地址、全部 16 种写掩码、选定非法地址的全部使能组合及所有 265 个存储字最终回读。Icarus 额外正确拒绝四种非法参数配置。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的默认参数独立综合通过，使用 179 个 Slice LUT（51 个逻辑 LUT、128 个分布式 RAM LUT）、0 个 FF、0 个 Latch、0 个 DSP、0 个 BRAM。推断的存储器由 128 个 RAMS64E 原语及相应多路选择器组成。综合后最大无约束路径估计为 3.953 ns，整核执行门控及时序需在集成及实现后验证。

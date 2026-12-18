@@ -1,0 +1,2 @@
+FATAL: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/memory/data_memory.sv:31: DMEM DEPTH_WORDS must be positive
+       Time: 0 Scope: data_memory

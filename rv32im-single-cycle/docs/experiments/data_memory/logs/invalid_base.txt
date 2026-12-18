@@ -1,0 +1,2 @@
+FATAL: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/memory/data_memory.sv:33: DMEM BASE_ADDR must be 4-byte aligned
+       Time: 0 Scope: data_memory
