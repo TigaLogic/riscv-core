@@ -169,3 +169,31 @@ bash scripts/run_alu_synth.sh
 ### 当前状态
 
 Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 XLEN=32、64、5、1 四种配置下的 1534 项行为自检，包括 1280 组确定种子的随机操作数。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的 XLEN=32 独立综合通过，使用 420 个逻辑 LUT、24 个 CARRY4、0 个 FF、0 个 DSP、0 个 BRAM。综合后最大无约束路径估计为 5.135 ns，整核时序需在集成及实现后验证。
+
+## 指令译码与控制单元（Instruction Decoder & Control Unit）
+
+组合逻辑指令译码器接收 32 位 instr，提取 opcode、funct3、funct7、rs1、rs2、rd，支持全部 40 条 RV32I 基础指令，并沿用 ALU 与 ImmGen 控制编码。输出包含操作数及写回选择、寄存器及访存操作请求、分支及下一 PC 选择，以及 ECALL 和 EBREAK 的独立停止请求。非法编码清除所有副作用请求。FENCE 在 v0.1 有序存储架构中顺序完成。当前暂不支持 RV32M、CSR 和 FENCE.I。Core 的执行门控负责在状态更新前限定译码请求。
+
+- [RTL](rtl/core/instruction_decoder.sv)
+- [共享数据通路控制编码包](rtl/core/decode_ctrl_pkg.sv)
+- [接口与设计规范](docs/specifications/instruction_decoder.md)
+- [完整控制信号表](docs/specifications/instruction_decoder_control_table.md)
+- [自检式测试平台](verification/tb/instruction_decoder_tb.sv)
+- [实际验证记录](docs/experiments/instruction_decoder/verification.md)
+
+### 运行
+
+在 rv32im-single-cycle 目录运行：
+
+```bash
+bash scripts/run_decoder_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_decoder_xsim.sh
+bash scripts/run_decoder_synth.sh
+```
+
+生成的波形和工具产物位于 `build/instruction_decoder/`，精选日志位于 `docs/experiments/instruction_decoder/`。
+
+### 当前状态
+
+Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 2318 项自检，覆盖全部 40 条 RV32I 基础指令以及 OP/OP-IMM 的 funct3/funct7 全组合扫描。1473 项非法或未支持编码均正确清除副作用请求。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，使用 56 个逻辑 LUT、0 个 FF、0 个 Latch、0 个 DSP、0 个 BRAM。综合后最大无约束路径估计为 4.393 ns，整核时序及架构状态更新仍需集成验证。

@@ -169,3 +169,31 @@ Generated waveforms and tool outputs are stored in `build/alu/`, with selected l
 ### Status
 
 Icarus Verilog 11.0 and XSim 2024.1.1 each passed 1534 behavioral checks across XLEN=32, 64, 5 and 1, including 1280 deterministic random operand pairs. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 for XLEN=32 using 420 logic LUTs, 24 CARRY4 primitives, 0 FFs, 0 DSPs and 0 BRAMs. The maximum unconstrained synthesized path estimate is 5.135 ns; full-core timing requires integration and implementation.
+
+## Instruction Decoder & Control Unit
+
+The combinational instruction decoder accepts a 32-bit instr and extracts opcode, funct3, funct7, rs1, rs2 and rd. It supports all 40 RV32I base instructions and reuses the ALU and ImmGen control encodings. The decoded outputs include operand and write-back selections, register and memory operation requests, branch and next-PC selections, and independent ECALL and EBREAK stop requests. Illegal encodings clear all side-effect requests. FENCE completes sequentially in the v0.1 in-order memory architecture. RV32M, CSR and FENCE.I are currently unsupported. The core's execution guard qualifies decoded requests before state updates.
+
+- [RTL](rtl/core/instruction_decoder.sv)
+- [Shared datapath control package](rtl/core/decode_ctrl_pkg.sv)
+- [Interface and design specification](docs/specifications/instruction_decoder.md)
+- [Complete control signal table](docs/specifications/instruction_decoder_control_table.md)
+- [Self-checking testbench](verification/tb/instruction_decoder_tb.sv)
+- [Actual verification record](docs/experiments/instruction_decoder/verification.md)
+
+### Run
+
+From the rv32im-single-cycle directory:
+
+```bash
+bash scripts/run_decoder_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_decoder_xsim.sh
+bash scripts/run_decoder_synth.sh
+```
+
+Generated waveforms and tool outputs are stored in `build/instruction_decoder/`, with selected logs in `docs/experiments/instruction_decoder/`.
+
+### Status
+
+Icarus Verilog 11.0 and XSim 2024.1.1 each passed 2318 checks, including all 40 base RV32I instructions and exhaustive OP/OP-IMM funct3/funct7 combinations. All 1473 illegal or unsupported encoding cases cleared side-effect requests. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 56 logic LUTs, 0 FFs, 0 latches, 0 DSPs and 0 BRAMs. The maximum unconstrained synthesized path estimate is 4.393 ns. Full-core timing and architectural state updates require integration verification.
