@@ -89,3 +89,29 @@ bash scripts/run_fetch_synth.sh
 ### 当前状态
 
 Icarus Verilog 11.0 和 XSim 2024.1.1 均通过四种 IMEM 配置和外部故障响应场景下的 314 项集成自检，覆盖默认镜像的全部 256 字。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，默认参数及测试镜像优化后使用 19 个逻辑 LUT、31 个 FDRE 触发器、8 个 CARRY4、0 个 BRAM。整核时序需在集成及实现后验证。
+
+## 寄存器堆（RF）
+
+寄存器堆提供 32 个架构级 32 位整数寄存器，rs1 和 rs2 为两个独立组合读地址，rd、wb_data 和 reg_write 构成上升沿同步写端口。读取 x0 恒为零，写入 x0 被屏蔽。普通寄存器没有复位或初始化过程，由 Core 提供经过门控的写使能。存储阵列采用支持分布式 RAM 推断的 RTL 写法。
+
+- [RTL](rtl/core/register_file.sv)
+- [接口与设计规范](docs/specifications/register_file.md)
+- [自检式测试平台](verification/tb/register_file_tb.sv)
+- [实际验证记录](docs/experiments/register_file/verification.md)
+
+### 运行
+
+在 rv32im-single-cycle 目录运行：
+
+```bash
+bash scripts/run_rf_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_rf_xsim.sh
+bash scripts/run_rf_synth.sh
+```
+
+生成的波形和工具产物位于 `build/register_file/`，精选日志位于 `docs/experiments/register_file/`。
+
+### 当前状态
+
+Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 1114 项行为自检，覆盖全部有序双读地址组合。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，使用 113 个 Slice LUT（65 个逻辑 LUT、48 个分布式 RAM LUT）、0 个 FF、0 个 BRAM。综合存储阵列采用分布式 RAM 原语实现。整核时序需在集成及实现后验证。

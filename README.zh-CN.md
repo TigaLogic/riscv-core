@@ -8,7 +8,7 @@
 
 | 微架构 | 状态 |
 |---|---|
-| [RV32IM 单周期](rv32im-single-cycle/README.zh-CN.md) | 当前开发，指令存储器（IMEM）、程序计数器（PC）和取指集成行为验证及综合通过 |
+| [RV32IM 单周期](rv32im-single-cycle/README.zh-CN.md) | 当前开发，指令存储器（IMEM）、程序计数器（PC）、取指集成及寄存器堆（RF）行为验证及综合通过 |
 | RV32IM 多周期 | 规划中 |
 | RV32IM 流水线 | 规划中 |
 | RV64IM 流水线 | 规划中 |
@@ -24,11 +24,15 @@
 - [取指架构](rv32im-single-cycle/docs/architecture/instruction_fetch.md)
 - [取指集成设计规范](rv32im-single-cycle/docs/specifications/instruction_fetch.md)
 - [取指集成验证记录](rv32im-single-cycle/docs/experiments/instruction_fetch/verification.md)
+- [寄存器堆（RF）设计规范](rv32im-single-cycle/docs/specifications/register_file.md)
+- [寄存器堆（RF）验证记录](rv32im-single-cycle/docs/experiments/register_file/verification.md)
 
 指令存储器（IMEM）在两种仿真器上分别通过 40 项行为自检，Icarus 额外正确拒绝三种非法参数配置。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，IMEM 测试镜像使用 22 个逻辑 LUT、0 个 FF、0 个 BRAM。整核时序待验证。
 
 程序计数器（PC）在两种仿真器上分别通过两种复位向量配置下的 33 项自检。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，默认复位向量配置使用 32 个 FDRE 触发器、0 个 LUT、0 个 BRAM。
 
 取指集成在两种仿真器上分别通过 314 项自检，覆盖全部 256 字指令存储器顺序取指及访问故障恢复。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，默认参数与测试镜像使用 19 个逻辑 LUT、31 个 FF、8 个 CARRY4、0 个 BRAM。
+
+寄存器堆（RF）在两种仿真器上分别通过 1114 项自检，覆盖全部 1024 组双读地址组合。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，使用 113 个 Slice LUT（65 个逻辑 LUT、48 个分布式 RAM LUT）、0 个 FF、0 个 BRAM。
 
 [指令存储器原始交接文档](docs/handoffs/instruction_memory_handoff.md)

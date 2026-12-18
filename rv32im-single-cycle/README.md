@@ -89,3 +89,29 @@ Generated waveforms and tool outputs are stored in `build/instruction_fetch/`, w
 ### Status
 
 Icarus Verilog 11.0 and XSim 2024.1.1 each passed 314 integration checks across four IMEM configurations and an external fault-response case, including all 256 words of the default image. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1. The default configuration and test image use 19 logic LUTs, 31 FDRE flip-flops, 8 CARRY4 primitives and 0 BRAMs after optimization. Full-core timing requires integration and implementation.
+
+## Register File (RF)
+
+The register file provides 32 architectural 32-bit integer registers, two independent combinational reads addressed by rs1 and rs2, and a rising-edge synchronous write addressed by rd with wb_data and reg_write. Reads of x0 return zero, and writes to x0 are blocked. Ordinary registers have no reset or initialization process; the core supplies a qualified write enable. The memory inference style allows distributed RAM implementation.
+
+- [RTL](rtl/core/register_file.sv)
+- [Interface and design specification](docs/specifications/register_file.md)
+- [Self-checking testbench](verification/tb/register_file_tb.sv)
+- [Actual verification record](docs/experiments/register_file/verification.md)
+
+### Run
+
+From the rv32im-single-cycle directory:
+
+```bash
+bash scripts/run_rf_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_rf_xsim.sh
+bash scripts/run_rf_synth.sh
+```
+
+Generated waveforms and tool outputs are stored in `build/register_file/`, with selected logs in `docs/experiments/register_file/`.
+
+### Status
+
+Icarus Verilog 11.0 and XSim 2024.1.1 each passed 1114 behavioral checks, including every ordered read-address pair. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 113 Slice LUTs (65 logic LUTs and 48 distributed RAM LUTs), 0 FFs and 0 BRAMs. The synthesized memory is implemented with distributed RAM primitives. Full-core timing requires integration and implementation.
