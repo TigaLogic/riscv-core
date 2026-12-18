@@ -1,0 +1,5 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/imm_sel_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/immediate_generator.sv" into library work
+INFO: [VRFC 10-311] analyzing module immediate_generator
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/verification/tb/immediate_generator_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module immediate_generator_tb

@@ -115,3 +115,30 @@ Generated waveforms and tool outputs are stored in `build/register_file/`, with 
 ### Status
 
 Icarus Verilog 11.0 and XSim 2024.1.1 each passed 1114 behavioral checks, including every ordered read-address pair. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 113 Slice LUTs (65 logic LUTs and 48 distributed RAM LUTs), 0 FFs and 0 BRAMs. The synthesized memory is implemented with distributed RAM primitives. Full-core timing requires integration and implementation.
+
+## Immediate Generator (ImmGen)
+
+The combinational immediate generator accepts a 32-bit instr and three-bit imm_sel, and produces a 32-bit imm. It supports I, S, B, U and J format assembly and sign extension. B and J clear bit 0, U clears the low 12 bits, and IMM_NONE or an undefined select produces zero. The shared imm_sel_pkg establishes the decoder control encoding IMM_NONE=0, IMM_I/S/B/U/J=1/2/3/4/5.
+
+- [RTL](rtl/core/immediate_generator.sv)
+- [Shared immediate-select package](rtl/core/imm_sel_pkg.sv)
+- [Interface and design specification](docs/specifications/immediate_generator.md)
+- [Self-checking testbench](verification/tb/immediate_generator_tb.sv)
+- [Actual verification record](docs/experiments/immediate_generator/verification.md)
+
+### Run
+
+From the rv32im-single-cycle directory:
+
+```bash
+bash scripts/run_immgen_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_immgen_xsim.sh
+bash scripts/run_immgen_synth.sh
+```
+
+Generated waveforms and tool outputs are stored in `build/immediate_generator/`, with selected logs in `docs/experiments/immediate_generator/`.
+
+### Status
+
+Icarus Verilog 11.0 and XSim 2024.1.1 each passed all 205 behavioral checks, covering positive and negative boundaries, immediate-bit placement, shared control encoding and undefined selectors. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 32 logic LUTs, 0 FFs and 0 BRAMs. Standalone timing is unconstrained; full-core timing requires integration and implementation.

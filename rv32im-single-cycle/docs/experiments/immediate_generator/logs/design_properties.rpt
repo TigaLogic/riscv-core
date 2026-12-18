@@ -1,0 +1,13 @@
+Property                 Type     Read-only  Value
+CLASS                    string   true       design
+CONSTRSET                fileset  true       constrs_1
+DCP_VERSION              string   true       
+ENABLE_AIE_NETLIST_VIEW  bool     false      1
+ENABLE_NOC_NETLIST_VIEW  bool     false      1
+IS_BLOCK                 bool     true       1
+NAME                     string   true       design_1
+NEEDS_REFRESH            bool     true       0
+NEEDS_SAVE               bool     true       0
+PART                     part     true       xc7z020clg400-1
+SRCSET                   fileset  true       sources_1
+TOP                      string   true       immediate_generator

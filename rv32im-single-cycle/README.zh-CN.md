@@ -115,3 +115,30 @@ bash scripts/run_rf_synth.sh
 ### 当前状态
 
 Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 1114 项行为自检，覆盖全部有序双读地址组合。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，使用 113 个 Slice LUT（65 个逻辑 LUT、48 个分布式 RAM LUT）、0 个 FF、0 个 BRAM。综合存储阵列采用分布式 RAM 原语实现。整核时序需在集成及实现后验证。
+
+## 立即数生成器（ImmGen）
+
+组合逻辑立即数生成器接收 32 位 instr 和 3 位 imm_sel，输出 32 位 imm。支持 I、S、B、U、J 五种格式的字段拼接和符号扩展。B/J 将最低位清零，U 将低 12 位清零，IMM_NONE 或未定义选择返回零。共享 imm_sel_pkg 定义 Decoder 控制编码 IMM_NONE=0、IMM_I/S/B/U/J=1/2/3/4/5。
+
+- [RTL](rtl/core/immediate_generator.sv)
+- [共享立即数选择编码包](rtl/core/imm_sel_pkg.sv)
+- [接口与设计规范](docs/specifications/immediate_generator.md)
+- [自检式测试平台](verification/tb/immediate_generator_tb.sv)
+- [实际验证记录](docs/experiments/immediate_generator/verification.md)
+
+### 运行
+
+在 rv32im-single-cycle 目录运行：
+
+```bash
+bash scripts/run_immgen_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_immgen_xsim.sh
+bash scripts/run_immgen_synth.sh
+```
+
+生成的波形和工具产物位于 `build/immediate_generator/`，精选日志位于 `docs/experiments/immediate_generator/`。
+
+### 当前状态
+
+Icarus Verilog 11.0 和 XSim 2024.1.1 均通过全部 205 项行为自检，覆盖正负边界、立即数字段位映射、共享控制编码及未定义选择。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，使用 32 个逻辑 LUT、0 个 FF、0 个 BRAM。独立模块无时序约束，整核时序需在集成及实现后验证。
