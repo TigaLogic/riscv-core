@@ -301,3 +301,38 @@ Generated waveforms and tool outputs are stored in `build/load_store_unit/`, wit
 ### Status
 
 Icarus Verilog 11.0 and XSim 2024.1.1 each passed 950 checks, including 774 direct LSU checks across data/address boundaries, all funct3 values and request combinations, and 176 checks (88 transactions) with the actual Decoder, ImmGen, ALU, LSU and relocated three-word DMEM. The integrated test verifies the external memory-related execution guard, successful loads and stores, and rejection of misaligned and invalid writes with final memory readback. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 96 logic LUTs, 0 FFs, 0 latches, 0 DSPs and 0 BRAMs. The maximum unconstrained synthesized path estimate is 4.213 ns. Full-core state updates, fault/stop handling and timing require further integration verification.
+
+## RV32I Core Integration
+
+The implemented single-cycle system connects independent rv32i_core, instruction_memory and data_memory instances. The Core reuses the validated PC, Decoder, RF, ImmGen, ALU, Branch Unit, Next-PC Logic and LSU, adds operand and write-back multiplexers, and shares one PC+4 adder. The unified execution guard qualifies PC, RF and DMEM updates based on instruction fetch errors, illegal instructions, actual jump target alignment and LSU/DMEM faults. ECALL and EBREAK halt at the issuing PC. Sticky halted/fault/stop_reason and the registered commit trace clear through synchronous reset, while storage contents are retained. The RV32M execute-result source remains planned.
+
+![Implemented RV32I architecture](docs/architecture/RV32I_Core_Integration_v0.1.png)
+
+- [Implemented architecture and detailed data path](docs/architecture/rv32i_core_integration.md)
+- [Core RTL](rtl/core/rv32i_core.sv)
+- [System integration top](rtl/top/rv32i_system_top.sv)
+- [Interface and design specification](docs/specifications/rv32i_core.md)
+- [Self-checking system testbench](verification/tb/rv32i_system_top_tb.sv)
+- [Test assembly program](verification/programs/rv32i_core_test.S)
+- [Actual verification record](docs/experiments/rv32i_core/verification.md)
+
+### Run
+
+From the rv32im-single-cycle directory:
+
+```bash
+bash scripts/run_rv32i_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_rv32i_xsim.sh
+bash scripts/run_rv32i_regression.sh
+bash scripts/run_rv32i_synth.sh
+bash scripts/run_rv32i_synth.sh 20
+```
+
+With a RISC-V GNU toolchain and Python, regenerate the checked-in test image and independent trace fixture with `bash scripts/build_rv32i_core_test.sh`. Generated waveforms and tool outputs are stored in `build/rv32i_core/`, with selected logs in `docs/experiments/rv32i_core/`. Regression scripts run in an isolated build copy to preserve historical module evidence.
+
+### Status
+
+Icarus Verilog 11.0 and XSim 2024.1.1 each passed 232 system checks across 20 scenarios, covering all 40 base RV32I instructions (38 normal commit mnemonics and two system stops), 111 successful dynamic commits, branch outcomes, loops, loads/stores, function calls and fault/reset side-effect protection. All 22 prior-module regression runs passed. VCD, WDB and WCFG waveforms were saved.
+
+Vivado 2024.1.1 out-of-context synthesis of rv32i_system_top with the populated 256-word IMEM and 256-word DMEM at 0x1000 passed on xc7z020clg400-1. The design uses 1342 Slice LUTs (1166 logic LUTs and 176 distributed RAM LUTs), 139 FFs, 64 CARRY4 primitives, 0 latches, 0 DSPs and 0 BRAMs. LUTLP-1 and check_timing report zero combinational loops. The initial 10 ns analysis reference period had WNS -9.631 ns. Resynthesis with a 20 ns (50 MHz) clock constraint met the specified post-synthesis timing constraints (WNS +0.369 ns, WHS +0.283 ns), with identical resource utilization and a critical data path estimate of 19.319 ns. Physical implementation, board verification and the official architectural test suite remain pending.

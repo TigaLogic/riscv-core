@@ -1,0 +1,36 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 18 15:37:11 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_utilization -hierarchical -file hierarchical_utilization.rpt
+| Design       : rv32i_system_top
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+|     Instance     |      Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+| rv32i_system_top |           (top) |       1342 |       1166 |     176 |    0 | 139 |      0 |      0 |          0 |
+|   core           |      rv32i_core |       1193 |       1145 |      48 |    0 | 139 |      0 |      0 |          0 |
+|     (core)       |      rv32i_core |          0 |          0 |       0 |    0 | 107 |      0 |      0 |          0 |
+|     alu_unit     |             alu |          2 |          2 |       0 |    0 |   0 |      0 |      0 |          0 |
+|     compare      |     branch_unit |          1 |          1 |       0 |    0 |   0 |      0 |      0 |          0 |
+|     next_address |   next_pc_logic |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|     pc_reg       | program_counter |       1021 |       1021 |       0 |    0 |  32 |      0 |      0 |          0 |
+|     rf           |   register_file |        169 |        121 |      48 |    0 |   0 |      0 |      0 |          0 |
+|   dmem           |     data_memory |        149 |         21 |     128 |    0 |   0 |      0 |      0 |          0 |
++------------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+

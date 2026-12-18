@@ -8,7 +8,7 @@
 
 | 微架构 | 状态 |
 |---|---|
-| [RV32IM 单周期](rv32im-single-cycle/README.zh-CN.md) | 当前开发，指令存储器（IMEM）、程序计数器（PC）、取指集成、寄存器堆（RF）、立即数生成器（ImmGen）、算术逻辑单元（ALU）、指令译码与控制单元、分支比较单元、下一 PC 控制、数据存储器（DMEM）及访存单元（LSU）行为验证及综合通过 |
+| [RV32IM 单周期](rv32im-single-cycle/README.zh-CN.md) | 当前开发，指令存储器（IMEM）、程序计数器（PC）、取指集成、寄存器堆（RF）、立即数生成器（ImmGen）、算术逻辑单元（ALU）、指令译码与控制单元、分支比较单元、下一 PC 控制、数据存储器（DMEM）及访存单元（LSU）行为验证及综合通过，RV32I 整核集成、功能验证及系统综合完成 |
 | RV32IM 多周期 | 规划中 |
 | RV32IM 流水线 | 规划中 |
 | RV64IM 流水线 | 规划中 |
@@ -41,6 +41,9 @@
 - [数据存储器（DMEM）验证记录](rv32im-single-cycle/docs/experiments/data_memory/verification.md)
 - [访存单元（LSU）设计规范](rv32im-single-cycle/docs/specifications/load_store_unit.md)
 - [访存单元（LSU）验证记录](rv32im-single-cycle/docs/experiments/load_store_unit/verification.md)
+- [RV32I Core 实际集成架构](rv32im-single-cycle/docs/architecture/rv32i_core_integration.md)
+- [RV32I Core 集成设计规范](rv32im-single-cycle/docs/specifications/rv32i_core.md)
+- [RV32I Core 集成验证记录](rv32im-single-cycle/docs/experiments/rv32i_core/verification.md)
 
 指令存储器（IMEM）在两种仿真器上分别通过 40 项行为自检，Icarus 额外正确拒绝三种非法参数配置。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，IMEM 测试镜像使用 22 个逻辑 LUT、0 个 FF、0 个 BRAM。整核时序待验证。
 
@@ -61,5 +64,7 @@
 数据存储器（DMEM）在两种仿真器上分别通过四种配置下的 2753 项行为自检，Icarus 额外正确拒绝四种非法参数配置。Vivado 2024.1.1 面向 xc7z020clg400-1 的默认 1 KiB DMEM 独立综合通过，使用 179 个 Slice LUT（51 个逻辑 LUT、128 个分布式 RAM LUT）、0 个 FF、0 个 Latch、0 个 BRAM。
 
 访存单元（LSU）在两种仿真器上分别通过 950 项自检，包括 774 项直接检查，以及连接实际 Decoder、ImmGen、ALU、LSU 和 DMEM 的 176 项集成检查。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，使用 96 个逻辑 LUT、0 个 FF、0 个 Latch、0 个 DSP、0 个 BRAM。
+
+集成 RV32I 系统在两种仿真器上分别通过 20 个程序、停止及故障场景下的 232 项自检，覆盖全部 40 条 RV32I 基础指令。此前模块 22 次回归全部通过。Vivado 2024.1.1 面向 xc7z020clg400-1 的实际填充指令镜像系统独立综合使用 1342 个 Slice LUT（1166 个逻辑 LUT、176 个分布式 RAM LUT）、139 个 FF、0 个 Latch、0 个 DSP、0 个 BRAM，组合环路为零。初次 10 ns 分析参考周期 WNS 为 -9.631 ns。采用 20 ns（50 MHz）时钟约束重新综合后满足已指定的综合后时序约束（WNS +0.369 ns，WHS +0.283 ns），资源用量一致。布局布线及时序和板级验证仍待执行。
 
 [指令存储器原始交接文档](docs/handoffs/instruction_memory_handoff.md)

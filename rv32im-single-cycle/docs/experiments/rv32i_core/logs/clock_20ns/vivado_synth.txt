@@ -1,0 +1,399 @@
+#-----------------------------------------------------------
+# Vivado v2024.1.1 (64-bit)
+# SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+# IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+# SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+# Start of session at: Fri Dec 18 15:36:06 2026
+# Process ID: 155733
+# Current directory: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/rv32i_core/synth/run.EJW6UAr0
+# Command line: vivado -mode batch -source /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/scripts/synth_rv32i.tcl -log vivado.log -journal vivado.jou -tclargs 20
+# Log file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/rv32i_core/synth/run.EJW6UAr0/vivado.log
+# Journal file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/rv32i_core/synth/run.EJW6UAr0/vivado.jou
+# Running On        :shane-Alienware-16X-Aurora-AC16251
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.5 LTS
+# Processor Detail  :Intel(R) Core(TM) Ultra 9 275HX
+# CPU Frequency     :2340.413 MHz
+# CPU Physical cores:24
+# CPU Logical cores :24
+# Host memory       :33073 MB
+# Swap memory       :8192 MB
+# Total Virtual     :41266 MB
+# Available Virtual :29066 MB
+#-----------------------------------------------------------
+source /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/scripts/synth_rv32i.tcl
+# set arch_dir [file normalize [file join [file dirname [info script]] ..]]
+# set image [file join $arch_dir verification programs rv32i_core_test.hex]
+# read_verilog -sv [list \
+#     [file join $arch_dir rtl core alu_op_pkg.sv] \
+#     [file join $arch_dir rtl core imm_sel_pkg.sv] \
+#     [file join $arch_dir rtl core decode_ctrl_pkg.sv] \
+#     [file join $arch_dir rtl core core_status_pkg.sv] \
+#     [file join $arch_dir rtl core program_counter.sv] \
+#     [file join $arch_dir rtl core instruction_decoder.sv] \
+#     [file join $arch_dir rtl core register_file.sv] \
+#     [file join $arch_dir rtl core immediate_generator.sv] \
+#     [file join $arch_dir rtl core alu.sv] \
+#     [file join $arch_dir rtl core branch_unit.sv] \
+#     [file join $arch_dir rtl core next_pc_logic.sv] \
+#     [file join $arch_dir rtl core load_store_unit.sv] \
+#     [file join $arch_dir rtl core rv32i_core.sv] \
+#     [file join $arch_dir rtl memory instruction_memory.sv] \
+#     [file join $arch_dir rtl memory data_memory.sv] \
+#     [file join $arch_dir rtl top rv32i_system_top.sv]]
+# read_mem $image
+# set constrained [expr {$argc == 1}]
+# if {$constrained} {
+#     set period_ns [lindex $argv 0]
+#     if {![string is double -strict $period_ns] || $period_ns <= 0} {
+#         error "Clock period must be a positive number of ns"
+#     }
+#     set xdc_file [open clock_constraint.xdc w]
+#     puts $xdc_file "create_clock -name core_clk -period $period_ns \[get_ports clk\]"
+#     close $xdc_file
+#     read_xdc clock_constraint.xdc
+# }
+# synth_design -top rv32i_system_top -part xc7z020clg400-1 -mode out_of_context \
+#     -generic [list IMEM_INIT_FILE=$image DMEM_BASE_ADDR=32'h00001000]
+Command: synth_design -top rv32i_system_top -part xc7z020clg400-1 -mode out_of_context -generic {IMEM_INIT_FILE=/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/verification/programs/rv32i_core_test.hex DMEM_BASE_ADDR=32'h00001000}
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Device 21-9227] Part: xc7z020clg400-1 does not have CEAM library.
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 155888
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2149.711 ; gain = 406.598 ; free physical = 4680 ; free virtual = 26329
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'rv32i_system_top' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/top/rv32i_system_top.sv:4]
+	Parameter IMEM_INIT_FILE bound to: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/verification/programs/rv32i_core_test.hex - type: string 
+	Parameter DMEM_BASE_ADDR bound to: 32'b00000000000000000001000000000000 
+INFO: [Synth 8-6157] synthesizing module 'rv32i_core' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/rv32i_core.sv:4]
+	Parameter RESET_VECTOR bound to: 0 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'program_counter' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/program_counter.sv:4]
+	Parameter RESET_VECTOR bound to: 0 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'program_counter' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/program_counter.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'instruction_decoder' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/instruction_decoder.sv:4]
+INFO: [Synth 8-226] default block is never used [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/instruction_decoder.sv:147]
+INFO: [Synth 8-6155] done synthesizing module 'instruction_decoder' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/instruction_decoder.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'register_file' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/register_file.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'register_file' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/register_file.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'immediate_generator' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/immediate_generator.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'immediate_generator' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/immediate_generator.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'alu' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/alu.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'alu' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/alu.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'branch_unit' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/branch_unit.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'branch_unit' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/branch_unit.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'next_pc_logic' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/next_pc_logic.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'next_pc_logic' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/next_pc_logic.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'load_store_unit' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/load_store_unit.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'load_store_unit' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/load_store_unit.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'rv32i_core' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/rv32i_core.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'instruction_memory' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/memory/instruction_memory.sv:5]
+	Parameter DEPTH_WORDS bound to: 256 - type: integer 
+	Parameter BASE_ADDR bound to: 0 - type: integer 
+	Parameter INIT_FILE bound to: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/verification/programs/rv32i_core_test.hex - type: string 
+INFO: [Synth 8-3876] $readmem data file '/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/verification/programs/rv32i_core_test.hex' is read successfully [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/memory/instruction_memory.sv:46]
+INFO: [Synth 8-6155] done synthesizing module 'instruction_memory' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/memory/instruction_memory.sv:5]
+INFO: [Synth 8-6157] synthesizing module 'data_memory' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/memory/data_memory.sv:4]
+	Parameter DEPTH_WORDS bound to: 256 - type: integer 
+	Parameter BASE_ADDR bound to: 32'b00000000000000000001000000000000 
+INFO: [Synth 8-6155] done synthesizing module 'data_memory' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/memory/data_memory.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'rv32i_system_top' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/top/rv32i_system_top.sv:4]
+WARNING: [Synth 8-7129] Port alu_result[0] in module next_pc_logic is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[6] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[5] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[4] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[3] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[2] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[1] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[0] in module immediate_generator is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2230.680 ; gain = 487.566 ; free physical = 4557 ; free virtual = 26220
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2248.492 ; gain = 505.379 ; free physical = 4557 ; free virtual = 26219
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2248.492 ; gain = 505.379 ; free physical = 4557 ; free virtual = 26219
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2248.492 ; gain = 0.000 ; free physical = 4557 ; free virtual = 26219
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/rv32i_core/synth/run.EJW6UAr0/clock_constraint.xdc]
+Finished Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/rv32i_core/synth/run.EJW6UAr0/clock_constraint.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2399.242 ; gain = 0.000 ; free physical = 4556 ; free virtual = 26218
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2399.242 ; gain = 0.000 ; free physical = 4557 ; free virtual = 26219
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2399.242 ; gain = 656.129 ; free physical = 4537 ; free virtual = 26226
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2407.246 ; gain = 664.133 ; free physical = 4537 ; free virtual = 26226
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2407.246 ; gain = 664.133 ; free physical = 4537 ; free virtual = 26226
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 2407.246 ; gain = 664.133 ; free physical = 4538 ; free virtual = 26229
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   32 Bit       Adders := 4     
+	   3 Input   32 Bit       Adders := 1     
++---XORs : 
+	   2 Input     32 Bit         XORs := 1     
+	   2 Input      1 Bit         XORs := 1     
++---Registers : 
+	               32 Bit    Registers := 5     
+	                5 Bit    Registers := 1     
+	                4 Bit    Registers := 1     
+	                1 Bit    Registers := 4     
++---RAMs : 
+	               8K Bit	(256 X 32 bit)          RAMs := 1     
+	             1024 Bit	(32 X 32 bit)          RAMs := 1     
++---Muxes : 
+	   2 Input   32 Bit        Muxes := 19    
+	   4 Input   32 Bit        Muxes := 3     
+	 257 Input   32 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 1     
+	   4 Input    8 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 1     
+	   2 Input    5 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 2     
+	   5 Input    4 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 5     
+	   2 Input    1 Bit        Muxes := 16    
+	   3 Input    1 Bit        Muxes := 1     
+	   4 Input    1 Bit        Muxes := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+WARNING: [Synth 8-7129] Port alu_result[0] in module next_pc_logic is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[6] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[5] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[4] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[3] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[2] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[1] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[0] in module immediate_generator is either unconnected or has no load
+INFO: [Synth 8-6851] RAM (dmem/mem_reg) has partial Byte Wide Write Enable pattern, however no output register found in fanout of RAM. Recommended to use supported Byte Wide Write Enable template. 
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:26 ; elapsed = 00:00:26 . Memory (MB): peak = 2407.246 ; gain = 664.133 ; free physical = 4496 ; free virtual = 26206
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++-----------------+--------------+-----------+----------------------+-----------------+
+|Module Name      | RTL Object   | Inference | Size (Depth x Width) | Primitives      | 
++-----------------+--------------+-----------+----------------------+-----------------+
+|core             | rf/regs_reg  | Implied   | 32 x 32              | RAM32M x 12     | 
+|rv32i_system_top | dmem/mem_reg | Implied   | 256 x 32             | RAM256X1S x 32  | 
++-----------------+--------------+-----------+----------------------+-----------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:31 ; elapsed = 00:00:31 . Memory (MB): peak = 2407.246 ; gain = 664.133 ; free physical = 4555 ; free virtual = 26239
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:45 ; elapsed = 00:00:46 . Memory (MB): peak = 2486.855 ; gain = 743.742 ; free physical = 4425 ; free virtual = 26119
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++-----------------+--------------+-----------+----------------------+-----------------+
+|Module Name      | RTL Object   | Inference | Size (Depth x Width) | Primitives      | 
++-----------------+--------------+-----------+----------------------+-----------------+
+|core             | rf/regs_reg  | Implied   | 32 x 32              | RAM32M x 12     | 
+|rv32i_system_top | dmem/mem_reg | Implied   | 256 x 32             | RAM256X1S x 32  | 
++-----------------+--------------+-----------+----------------------+-----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:46 ; elapsed = 00:00:47 . Memory (MB): peak = 2486.855 ; gain = 743.742 ; free physical = 4484 ; free virtual = 26179
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 2486.855 ; gain = 743.742 ; free physical = 4459 ; free virtual = 26155
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 2486.855 ; gain = 743.742 ; free physical = 4459 ; free virtual = 26155
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 2486.855 ; gain = 743.742 ; free physical = 4459 ; free virtual = 26155
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 2486.855 ; gain = 743.742 ; free physical = 4459 ; free virtual = 26155
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 2486.855 ; gain = 743.742 ; free physical = 4459 ; free virtual = 26155
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 2486.855 ; gain = 743.742 ; free physical = 4463 ; free virtual = 26159
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+----------+------+
+|      |Cell      |Count |
++------+----------+------+
+|1     |CARRY4    |    64|
+|2     |LUT1      |    46|
+|3     |LUT2      |   125|
+|4     |LUT3      |    90|
+|5     |LUT4      |   157|
+|6     |LUT5      |   238|
+|7     |LUT6      |   639|
+|8     |MUXF7     |    44|
+|9     |MUXF8     |     2|
+|10    |RAM256X1S |    32|
+|11    |RAM32M    |    10|
+|12    |RAM32X1D  |     4|
+|13    |FDRE      |   139|
++------+----------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 2486.855 ; gain = 743.742 ; free physical = 4463 ; free virtual = 26159
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 9 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:48 ; elapsed = 00:00:48 . Memory (MB): peak = 2486.855 ; gain = 592.992 ; free physical = 4462 ; free virtual = 26158
+Synthesis Optimization Complete : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 2486.863 ; gain = 743.742 ; free physical = 4462 ; free virtual = 26158
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2489.824 ; gain = 0.000 ; free physical = 4754 ; free virtual = 26450
+INFO: [Netlist 29-17] Analyzing 156 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/rv32i_core/synth/run.EJW6UAr0/clock_constraint.xdc]
+Finished Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/rv32i_core/synth/run.EJW6UAr0/clock_constraint.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2551.789 ; gain = 0.000 ; free physical = 4733 ; free virtual = 26428
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 46 instances were transformed.
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 32 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 10 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
+
+Synth Design complete | Checksum: ef5fd8ca
+INFO: [Common 17-83] Releasing license: Synthesis
+42 Infos, 17 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:59 ; elapsed = 00:00:57 . Memory (MB): peak = 2551.789 ; gain = 1125.074 ; free physical = 4733 ; free virtual = 26427
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2225.409; main = 1963.512; forked = 443.734
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3498.117; main = 2551.793; forked = 1040.859
+# report_utilization -file utilization.rpt
+# report_utilization -hierarchical -file hierarchical_utilization.rpt
+# if {!$constrained} {
+#     report_timing_summary -report_unconstrained -file timing_unconstrained.rpt
+#     create_clock -name core_clk -period 10.000 [get_ports clk]
+# }
+# report_timing_summary -report_unconstrained -max_paths 5 -file timing_summary.rpt
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+report_timing_summary: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2583.789 ; gain = 32.000 ; free physical = 4689 ; free virtual = 26385
+# report_timing -from [get_clocks core_clk] -to [get_clocks core_clk] -max_paths 5 -file critical_paths.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 5 -nworst 1 -delay_type max -sort_by slack.
+# check_timing -verbose -file check_timing.rpt
+# report_drc -checks [get_drc_checks LUTLP-1] -file combinational_loops.rpt
+Command: report_drc -checks LUTLP-1 -file combinational_loops.rpt
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/rv32i_core/synth/run.EJW6UAr0/combinational_loops.rpt.
+report_drc completed successfully
+# report_property [current_design] -file design_properties.rpt
+# write_checkpoint -force rv32i_core_synth.dcp
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2647.820 ; gain = 0.000 ; free physical = 4653 ; free virtual = 26352
+INFO: [Common 17-1381] The checkpoint '/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/rv32i_core/synth/run.EJW6UAr0/rv32i_core_synth.dcp' has been generated.
+INFO: [Common 17-206] Exiting Vivado at Fri Dec 18 15:37:17 2026...

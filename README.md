@@ -8,7 +8,7 @@ Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020)
 
 | Architecture | Status |
 |---|---|
-| [RV32IM single-cycle](rv32im-single-cycle/README.md) | Active, Instruction Memory (IMEM), Program Counter (PC), Instruction Fetch Integration, Register File (RF), Immediate Generator (ImmGen), Arithmetic Logic Unit (ALU), Instruction Decoder & Control Unit, Branch Unit, Next-PC Logic, Data Memory (DMEM) and Load/Store Unit (LSU) verified and synthesized |
+| [RV32IM single-cycle](rv32im-single-cycle/README.md) | Active, Instruction Memory (IMEM), Program Counter (PC), Instruction Fetch Integration, Register File (RF), Immediate Generator (ImmGen), Arithmetic Logic Unit (ALU), Instruction Decoder & Control Unit, Branch Unit, Next-PC Logic, Data Memory (DMEM) and Load/Store Unit (LSU) verified and synthesized; RV32I core integrated, functionally verified and system synthesis complete |
 | RV32IM multi-cycle | Planned |
 | RV32IM pipeline | Planned |
 | RV64IM pipeline | Planned |
@@ -41,6 +41,9 @@ Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020)
 - [Data Memory (DMEM) verification record](rv32im-single-cycle/docs/experiments/data_memory/verification.md)
 - [Load/Store Unit (LSU) specification](rv32im-single-cycle/docs/specifications/load_store_unit.md)
 - [Load/Store Unit (LSU) verification record](rv32im-single-cycle/docs/experiments/load_store_unit/verification.md)
+- [Implemented RV32I Core architecture](rv32im-single-cycle/docs/architecture/rv32i_core_integration.md)
+- [RV32I Core integration specification](rv32im-single-cycle/docs/specifications/rv32i_core.md)
+- [RV32I Core integration verification record](rv32im-single-cycle/docs/experiments/rv32i_core/verification.md)
 
 Instruction Memory (IMEM) passed 40 behavioral checks in each simulator and three Icarus parameter rejection checks. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 22 logic LUTs, 0 FFs and 0 BRAMs for the IMEM test image. Full-core timing remains to be verified.
 
@@ -61,5 +64,7 @@ Branch Unit passed 1040 behavioral checks in each simulator, including all six b
 Data Memory (DMEM) passed 2753 behavioral checks in each simulator across four configurations. Icarus also rejected four invalid parameter configurations. Vivado 2024.1.1 out-of-context synthesis of the default 1 KiB DMEM passed on xc7z020clg400-1 using 179 Slice LUTs (51 logic LUTs and 128 distributed RAM LUTs), 0 FFs, 0 latches and 0 BRAMs.
 
 Load/Store Unit (LSU) passed 950 checks in each simulator, including 774 direct checks and 176 checks on the integrated Decoder, ImmGen, ALU, LSU and DMEM datapath. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 96 logic LUTs, 0 FFs, 0 latches, 0 DSPs and 0 BRAMs.
+
+The integrated RV32I system passed all 232 checks in each simulator across 20 program/stop/fault scenarios, covering all 40 RV32I base instruction mnemonics. All 22 prior-module regression runs passed. Vivado 2024.1.1 out-of-context synthesis of the populated system on xc7z020clg400-1 used 1342 Slice LUTs (1166 logic LUTs and 176 distributed RAM LUTs), 139 FFs, 0 latches, 0 DSPs and 0 BRAMs, with no combinational loops. The initial 10 ns analysis reference had WNS -9.631 ns. Resynthesis with a 20 ns (50 MHz) clock constraint met the specified post-synthesis timing constraints (WNS +0.369 ns, WHS +0.283 ns), with the same reported resource usage. Placement, routing and hardware validation remain pending.
 
 [Original Instruction Memory handoff](docs/handoffs/instruction_memory_handoff.md)

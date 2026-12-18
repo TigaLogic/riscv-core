@@ -1,0 +1,274 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 18 15:37:16 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : check_timing -verbose -file check_timing.rpt
+| Design       : rv32i_system_top
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (1)
+6. checking no_output_delay (173)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (1)
+------------------------------
+ There is 1 input port with no input delay specified. (HIGH)
+
+rst
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (173)
+---------------------------------
+ There are 173 ports with no output delay specified. (HIGH)
+
+commit_instr[0]
+commit_instr[10]
+commit_instr[11]
+commit_instr[12]
+commit_instr[13]
+commit_instr[14]
+commit_instr[15]
+commit_instr[16]
+commit_instr[17]
+commit_instr[18]
+commit_instr[19]
+commit_instr[1]
+commit_instr[20]
+commit_instr[21]
+commit_instr[22]
+commit_instr[23]
+commit_instr[24]
+commit_instr[25]
+commit_instr[26]
+commit_instr[27]
+commit_instr[28]
+commit_instr[29]
+commit_instr[2]
+commit_instr[30]
+commit_instr[31]
+commit_instr[3]
+commit_instr[4]
+commit_instr[5]
+commit_instr[6]
+commit_instr[7]
+commit_instr[8]
+commit_instr[9]
+commit_next_pc[0]
+commit_next_pc[10]
+commit_next_pc[11]
+commit_next_pc[12]
+commit_next_pc[13]
+commit_next_pc[14]
+commit_next_pc[15]
+commit_next_pc[16]
+commit_next_pc[17]
+commit_next_pc[18]
+commit_next_pc[19]
+commit_next_pc[1]
+commit_next_pc[20]
+commit_next_pc[21]
+commit_next_pc[22]
+commit_next_pc[23]
+commit_next_pc[24]
+commit_next_pc[25]
+commit_next_pc[26]
+commit_next_pc[27]
+commit_next_pc[28]
+commit_next_pc[29]
+commit_next_pc[2]
+commit_next_pc[30]
+commit_next_pc[31]
+commit_next_pc[3]
+commit_next_pc[4]
+commit_next_pc[5]
+commit_next_pc[6]
+commit_next_pc[7]
+commit_next_pc[8]
+commit_next_pc[9]
+commit_pc[0]
+commit_pc[10]
+commit_pc[11]
+commit_pc[12]
+commit_pc[13]
+commit_pc[14]
+commit_pc[15]
+commit_pc[16]
+commit_pc[17]
+commit_pc[18]
+commit_pc[19]
+commit_pc[1]
+commit_pc[20]
+commit_pc[21]
+commit_pc[22]
+commit_pc[23]
+commit_pc[24]
+commit_pc[25]
+commit_pc[26]
+commit_pc[27]
+commit_pc[28]
+commit_pc[29]
+commit_pc[2]
+commit_pc[30]
+commit_pc[31]
+commit_pc[3]
+commit_pc[4]
+commit_pc[5]
+commit_pc[6]
+commit_pc[7]
+commit_pc[8]
+commit_pc[9]
+commit_rd[0]
+commit_rd[1]
+commit_rd[2]
+commit_rd[3]
+commit_rd[4]
+commit_reg_write
+commit_valid
+commit_wdata[0]
+commit_wdata[10]
+commit_wdata[11]
+commit_wdata[12]
+commit_wdata[13]
+commit_wdata[14]
+commit_wdata[15]
+commit_wdata[16]
+commit_wdata[17]
+commit_wdata[18]
+commit_wdata[19]
+commit_wdata[1]
+commit_wdata[20]
+commit_wdata[21]
+commit_wdata[22]
+commit_wdata[23]
+commit_wdata[24]
+commit_wdata[25]
+commit_wdata[26]
+commit_wdata[27]
+commit_wdata[28]
+commit_wdata[29]
+commit_wdata[2]
+commit_wdata[30]
+commit_wdata[31]
+commit_wdata[3]
+commit_wdata[4]
+commit_wdata[5]
+commit_wdata[6]
+commit_wdata[7]
+commit_wdata[8]
+commit_wdata[9]
+debug_pc[0]
+debug_pc[10]
+debug_pc[11]
+debug_pc[12]
+debug_pc[13]
+debug_pc[14]
+debug_pc[15]
+debug_pc[16]
+debug_pc[17]
+debug_pc[18]
+debug_pc[19]
+debug_pc[1]
+debug_pc[20]
+debug_pc[21]
+debug_pc[22]
+debug_pc[23]
+debug_pc[24]
+debug_pc[25]
+debug_pc[26]
+debug_pc[27]
+debug_pc[28]
+debug_pc[29]
+debug_pc[2]
+debug_pc[30]
+debug_pc[31]
+debug_pc[3]
+debug_pc[4]
+debug_pc[5]
+debug_pc[6]
+debug_pc[7]
+debug_pc[8]
+debug_pc[9]
+fault
+halted
+stop_reason[0]
+stop_reason[1]
+stop_reason[2]
+stop_reason[3]
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+

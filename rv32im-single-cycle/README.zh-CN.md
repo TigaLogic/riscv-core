@@ -301,3 +301,38 @@ bash scripts/run_lsu_synth.sh
 ### 当前状态
 
 Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 950 项自检，包括覆盖数据/地址边界、全部 funct3 和请求组合的 774 项 LSU 直接检查，以及连接实际 Decoder、ImmGen、ALU、LSU 和重定位三字 DMEM 的 176 项集成检查（88 个事务）。集成测试验证外部访存执行门控、合法读写、非对齐和非法写入的屏蔽及最终内存回读。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，使用 96 个逻辑 LUT、0 个 FF、0 个 Latch、0 个 DSP、0 个 BRAM。综合后最大无约束路径估计为 4.213 ns。整核状态更新、故障/停止处理及时序仍需集成验证。
+
+## RV32I 单周期 Core 集成
+
+当前单周期系统将独立 rv32i_core、instruction_memory 和 data_memory 实例连接。Core 复用已验证的 PC、Decoder、RF、ImmGen、ALU、Branch Unit、Next-PC Logic 和 LSU，增加操作数及写回选择，并共享单一 PC+4 加法器。统一执行门控依据取指错误、非法指令、实际跳转目标对齐及 LSU/DMEM 故障限定 PC、RF、DMEM 更新。ECALL 与 EBREAK 在发出指令的 PC 处停止。halted/fault/stop_reason 粘滞状态及寄存式 Commit Trace 通过同步复位清除，存储内容保持。RV32M 执行结果数据通路仍在规划中。
+
+![RV32I 实际集成架构](docs/architecture/RV32I_Core_Integration_v0.1.png)
+
+- [实际集成架构及详细数据通路](docs/architecture/rv32i_core_integration.md)
+- [Core RTL](rtl/core/rv32i_core.sv)
+- [系统集成顶层](rtl/top/rv32i_system_top.sv)
+- [接口与设计规范](docs/specifications/rv32i_core.md)
+- [自检式系统测试平台](verification/tb/rv32i_system_top_tb.sv)
+- [测试汇编程序](verification/programs/rv32i_core_test.S)
+- [实际验证记录](docs/experiments/rv32i_core/verification.md)
+
+### 运行
+
+在 rv32im-single-cycle 目录运行：
+
+```bash
+bash scripts/run_rv32i_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_rv32i_xsim.sh
+bash scripts/run_rv32i_regression.sh
+bash scripts/run_rv32i_synth.sh
+bash scripts/run_rv32i_synth.sh 20
+```
+
+安装 RISC-V GNU 工具链与 Python 后，可通过 `bash scripts/build_rv32i_core_test.sh` 重新生成已保存的指令镜像及独立参考 trace 数据。波形及生成产物保存在 `build/rv32i_core/`，精选日志位于 `docs/experiments/rv32i_core/`。回归在独立构建副本中执行，保留历史模块验证证据。
+
+### 当前状态
+
+Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 20 个场景的 232 项系统自检，覆盖全部 40 条 RV32I 基础指令（38 种正常提交和两种系统停止）、111 次动态成功提交、各分支结果、循环、访存、函数调用及故障/复位下的副作用保护。此前模块 22 次回归全部通过，已保存 VCD、WDB、WCFG 波形。
+
+Vivado 2024.1.1 面向 xc7z020clg400-1 对填充了指令镜像的 256 字 IMEM 和位于 0x1000 的 256 字 DMEM 的 rv32i_system_top 独立综合通过。设计使用 1342 个 Slice LUT（1166 个逻辑 LUT、176 个分布式 RAM LUT）、139 个 FF、64 个 CARRY4、0 个 Latch、0 个 DSP、0 个 BRAM。LUTLP-1 和 check_timing 报告组合逻辑环路为零。初次 10 ns 分析参考周期 WNS 为 -9.631 ns。采用 20 ns（50 MHz）时钟约束重新综合后满足已指定的综合后时序约束（WNS +0.369 ns，WHS +0.283 ns），资源用量一致，关键数据路径综合估计为 19.319 ns。物理实现、板级验证及正式架构测试套件仍待执行。
