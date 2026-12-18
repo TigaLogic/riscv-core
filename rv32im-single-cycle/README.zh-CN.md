@@ -142,3 +142,30 @@ bash scripts/run_immgen_synth.sh
 ### 当前状态
 
 Icarus Verilog 11.0 和 XSim 2024.1.1 均通过全部 205 项行为自检，覆盖正负边界、立即数字段位映射、共享控制编码及未定义选择。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，使用 32 个逻辑 LUT、0 个 FF、0 个 BRAM。独立模块无时序约束，整核时序需在集成及实现后验证。
+
+## 算术逻辑单元（ALU）
+
+组合逻辑 ALU 接收操作数 a、b 和 4 位 alu_op。XLEN 默认为 32，支持 ADD、SUB、AND、OR、XOR、SLL、SRL、SRA、SLT、SLTU 十种运算。算术运算保留低 XLEN 位，有符号与无符号比较采用对应数值解释，有效移位量由 XLEN 决定。Decoder 与 ALU 通过 alu_op_pkg 共享控制编码。乘除法由独立 MDU 负责。
+
+- [RTL](rtl/core/alu.sv)
+- [共享 ALU 控制编码包](rtl/core/alu_op_pkg.sv)
+- [接口与设计规范](docs/specifications/alu.md)
+- [自检式测试平台](verification/tb/alu_tb.sv)
+- [实际验证记录](docs/experiments/alu/verification.md)
+
+### 运行
+
+在 rv32im-single-cycle 目录运行：
+
+```bash
+bash scripts/run_alu_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_alu_xsim.sh
+bash scripts/run_alu_synth.sh
+```
+
+生成的波形和工具产物位于 `build/alu/`，精选日志位于 `docs/experiments/alu/`。
+
+### 当前状态
+
+Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 XLEN=32、64、5、1 四种配置下的 1534 项行为自检，包括 1280 组确定种子的随机操作数。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的 XLEN=32 独立综合通过，使用 420 个逻辑 LUT、24 个 CARRY4、0 个 FF、0 个 DSP、0 个 BRAM。综合后最大无约束路径估计为 5.135 ns，整核时序需在集成及实现后验证。

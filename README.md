@@ -8,7 +8,7 @@ Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020)
 
 | Architecture | Status |
 |---|---|
-| [RV32IM single-cycle](rv32im-single-cycle/README.md) | Active, Instruction Memory (IMEM), Program Counter (PC), Instruction Fetch Integration, Register File (RF) and Immediate Generator (ImmGen) verified and synthesized |
+| [RV32IM single-cycle](rv32im-single-cycle/README.md) | Active, Instruction Memory (IMEM), Program Counter (PC), Instruction Fetch Integration, Register File (RF), Immediate Generator (ImmGen) and Arithmetic Logic Unit (ALU) verified and synthesized |
 | RV32IM multi-cycle | Planned |
 | RV32IM pipeline | Planned |
 | RV64IM pipeline | Planned |
@@ -28,6 +28,8 @@ Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020)
 - [Register File (RF) verification record](rv32im-single-cycle/docs/experiments/register_file/verification.md)
 - [Immediate Generator (ImmGen) specification](rv32im-single-cycle/docs/specifications/immediate_generator.md)
 - [Immediate Generator (ImmGen) verification record](rv32im-single-cycle/docs/experiments/immediate_generator/verification.md)
+- [Arithmetic Logic Unit (ALU) specification](rv32im-single-cycle/docs/specifications/alu.md)
+- [Arithmetic Logic Unit (ALU) verification record](rv32im-single-cycle/docs/experiments/alu/verification.md)
 
 Instruction Memory (IMEM) passed 40 behavioral checks in each simulator and three Icarus parameter rejection checks. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 22 logic LUTs, 0 FFs and 0 BRAMs for the IMEM test image. Full-core timing remains to be verified.
 
@@ -38,5 +40,7 @@ Instruction Fetch Integration passed 314 behavioral checks in each simulator, in
 Register File (RF) passed 1114 behavioral checks in each simulator, including all 1024 ordered read-address pairs. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 113 Slice LUTs (65 logic LUTs and 48 distributed RAM LUTs), 0 FFs and 0 BRAMs.
 
 Immediate Generator (ImmGen) passed 205 behavioral checks in each simulator covering I/S/B/U/J formats, shared immediate select encoding and undefined select values. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 32 logic LUTs, 0 FFs and 0 BRAMs.
+
+Arithmetic Logic Unit (ALU) passed 1534 checks in each simulator across four XLEN configurations including 1280 deterministic randomized operand pairs. Vivado 2024.1.1 out-of-context synthesis of the default 32-bit ALU passed on xc7z020clg400-1 using 420 logic LUTs, 24 CARRY4 primitives, 0 FFs, 0 DSPs and 0 BRAMs.
 
 [Original Instruction Memory handoff](docs/handoffs/instruction_memory_handoff.md)

@@ -142,3 +142,30 @@ Generated waveforms and tool outputs are stored in `build/immediate_generator/`,
 ### Status
 
 Icarus Verilog 11.0 and XSim 2024.1.1 each passed all 205 behavioral checks, covering positive and negative boundaries, immediate-bit placement, shared control encoding and undefined selectors. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 32 logic LUTs, 0 FFs and 0 BRAMs. Standalone timing is unconstrained; full-core timing requires integration and implementation.
+
+## Arithmetic Logic Unit (ALU)
+
+The combinational ALU accepts operands a and b and a four-bit alu_op. With XLEN=32 by default, it supports ADD, SUB, AND, OR, XOR, SLL, SRL, SRA, SLT and SLTU. Arithmetic retains the low XLEN result bits, signed and unsigned comparisons use the corresponding interpretations, and the effective shift amount depends on XLEN. The decoder and ALU share the operation constants in alu_op_pkg. Multiplication and division belong to the independent MDU.
+
+- [RTL](rtl/core/alu.sv)
+- [Shared ALU operation package](rtl/core/alu_op_pkg.sv)
+- [Interface and design specification](docs/specifications/alu.md)
+- [Self-checking testbench](verification/tb/alu_tb.sv)
+- [Actual verification record](docs/experiments/alu/verification.md)
+
+### Run
+
+From the rv32im-single-cycle directory:
+
+```bash
+bash scripts/run_alu_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_alu_xsim.sh
+bash scripts/run_alu_synth.sh
+```
+
+Generated waveforms and tool outputs are stored in `build/alu/`, with selected logs in `docs/experiments/alu/`.
+
+### Status
+
+Icarus Verilog 11.0 and XSim 2024.1.1 each passed 1534 behavioral checks across XLEN=32, 64, 5 and 1, including 1280 deterministic random operand pairs. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 for XLEN=32 using 420 logic LUTs, 24 CARRY4 primitives, 0 FFs, 0 DSPs and 0 BRAMs. The maximum unconstrained synthesized path estimate is 5.135 ns; full-core timing requires integration and implementation.
