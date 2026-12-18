@@ -1,0 +1,75 @@
+#-----------------------------------------------------------
+# xsim v2024.1.1 (64-bit)
+# SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+# IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+# SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+# Start of session at: Fri Dec 18 02:45:59 2026
+# Process ID: 51326
+# Current directory: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/program_counter/xsim/run.tbIHs8wY
+# Command line: xsim -log xsim.log -mode tcl -source {xsim.dir/program_counter_tb_sim/xsim_script.tcl}
+# Log file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/program_counter/xsim/run.tbIHs8wY/xsim.log
+# Journal file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/program_counter/xsim/run.tbIHs8wY/xsim.jou
+# Running On        :shane-Alienware-16X-Aurora-AC16251
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.5 LTS
+# Processor Detail  :Intel(R) Core(TM) Ultra 9 275HX
+# CPU Frequency     :2700.293 MHz
+# CPU Physical cores:24
+# CPU Logical cores :24
+# Host memory       :33073 MB
+# Swap memory       :8192 MB
+# Total Virtual     :41266 MB
+# Available Virtual :26757 MB
+#-----------------------------------------------------------
+source xsim.dir/program_counter_tb_sim/xsim_script.tcl
+# xsim {program_counter_tb_sim} -wdb {program_counter_tb.wdb} -autoloadwcfg -tclbatch {/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/scripts/pc_wave.tcl} -onfinish stop -onerror quit
+Time resolution is 1 ps
+source /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/scripts/pc_wave.tcl
+## set tb /program_counter_tb
+## create_wave_config program_counter
+## log_wave -r $tb
+## foreach signal {clk rst pc_en} {
+##     add_wave $tb/$signal
+## }
+## foreach signal {next_pc pc_default pc_relocated} {
+##     add_wave -radix hex $tb/$signal
+## }
+## save_wave_config program_counter_tb.wcfg
+## run all
+PASS 01: initial reset (default=00000000 relocated=81234560)
+PASS 02: reset priority over enable before rising edge (default=00000000 relocated=81234560)
+PASS 03: reset priority over enable after rising edge (default=00000000 relocated=81234560)
+PASS 04: hold after reset release before rising edge (default=00000000 relocated=81234560)
+PASS 05: hold after reset release after rising edge (default=00000000 relocated=81234560)
+PASS 06: first enabled update before rising edge (default=00000000 relocated=81234560)
+PASS 07: first enabled update after rising edge (default=00000004 relocated=00000004)
+PASS 08: arbitrary external next PC before rising edge (default=00000004 relocated=00000004)
+PASS 09: arbitrary external next PC after rising edge (default=12345678 relocated=12345678)
+PASS 10: disabled update before rising edge (default=12345678 relocated=12345678)
+PASS 11: disabled update after rising edge (default=12345678 relocated=12345678)
+PASS 12: hold across consecutive cycles before rising edge (default=12345678 relocated=12345678)
+PASS 13: hold across consecutive cycles after rising edge (default=12345678 relocated=12345678)
+PASS 14: re-enable with all bits set before rising edge (default=12345678 relocated=12345678)
+PASS 15: re-enable with all bits set after rising edge (default=ffffffff relocated=ffffffff)
+PASS 16: enabled update to zero before rising edge (default=ffffffff relocated=ffffffff)
+PASS 17: enabled update to zero after rising edge (default=00000000 relocated=00000000)
+PASS 18: unmodified external misaligned address before rising edge (default=00000000 relocated=00000000)
+PASS 19: unmodified external misaligned address after rising edge (default=80000003 relocated=80000003)
+PASS 20: reset assertion while clock high (default=80000003 relocated=80000003)
+PASS 21: reset at falling edge (default=80000003 relocated=80000003)
+PASS 22: synchronous reset with enable (default=00000000 relocated=81234560)
+PASS 23: reset held across cycles before rising edge (default=00000000 relocated=81234560)
+PASS 24: reset held across cycles after rising edge (default=00000000 relocated=81234560)
+PASS 25: update after reset release before rising edge (default=00000000 relocated=81234560)
+PASS 26: update after reset release after rising edge (default=a5a55a5a relocated=a5a55a5a)
+PASS 27: next PC changes while clock high (default=a5a55a5a relocated=a5a55a5a)
+PASS 28: enabled input at falling edge (default=a5a55a5a relocated=a5a55a5a)
+PASS 29: enabled input at rising edge (default=00000100 relocated=00000100)
+PASS 30: reset while disabled and nonzero before rising edge (default=00000100 relocated=00000100)
+PASS 31: reset while disabled and nonzero after rising edge (default=00000000 relocated=81234560)
+PASS 32: final disabled hold before rising edge (default=00000000 relocated=81234560)
+PASS 33: final disabled hold after rising edge (default=00000000 relocated=81234560)
+PASS: all 33 program counter checks passed.
+$finish called at time : 156 ns : File "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/verification/tb/program_counter_tb.sv" Line 156
+## quit
+INFO: [Common 17-206] Exiting xsim at Fri Dec 18 02:46:02 2026...

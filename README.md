@@ -8,7 +8,7 @@ Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020)
 
 | Architecture | Status |
 |---|---|
-| [RV32IM single-cycle](rv32im-single-cycle/README.md) | Active, Instruction Memory (IMEM) verified and synthesized |
+| [RV32IM single-cycle](rv32im-single-cycle/README.md) | Active, Instruction Memory (IMEM) and Program Counter (PC) verified and synthesized |
 | RV32IM multi-cycle | Planned |
 | RV32IM pipeline | Planned |
 | RV64IM pipeline | Planned |
@@ -19,7 +19,11 @@ Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020)
 - [Single-cycle datapath v0.1](rv32im-single-cycle/docs/architecture/RV32IM_Single_Cycle_Datapath_v0.1.png)
 - [Instruction Memory (IMEM) specification](rv32im-single-cycle/docs/specifications/instruction_memory.md)
 - [Instruction Memory (IMEM) verification record](rv32im-single-cycle/docs/experiments/instruction_memory/verification.md)
+- [Program Counter (PC) specification](rv32im-single-cycle/docs/specifications/program_counter.md)
+- [Program Counter (PC) verification record](rv32im-single-cycle/docs/experiments/program_counter/verification.md)
 
 Instruction Memory (IMEM) passed 40 behavioral checks in each simulator and three Icarus parameter rejection checks. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 22 logic LUTs, 0 FFs and 0 BRAMs for the IMEM test image. Full-core timing remains to be verified.
+
+Program Counter (PC) passed 33 behavioral checks in each simulator across two reset-vector configurations. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 32 FDRE flip-flops, 0 LUTs and 0 BRAMs for the default reset vector.
 
 [Original Instruction Memory handoff](docs/handoffs/instruction_memory_handoff.md)

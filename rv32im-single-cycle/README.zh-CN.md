@@ -14,7 +14,7 @@
 - [自检式测试平台](verification/tb/instruction_memory_tb.sv)
 - [实际验证记录](docs/experiments/instruction_memory/verification.md)
 
-## 运行
+### 运行
 
 安装 Icarus Verilog 后，在 rv32im-single-cycle 目录运行：
 
@@ -32,6 +32,32 @@ bash scripts/run_imem_synth.sh
 
 脚本通过自身路径定位源码。生成的波形和工具产物位于 `build/`，精选日志位于 `docs/experiments/instruction_memory/`。
 
-## 当前状态
+### 当前状态
 
 Icarus Verilog 11.0 和 XSim 2024.1.1 均通过四种存储器配置下的全部 40 项行为自检。Icarus 额外正确拒绝三种非法参数配置。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过。256 字测试镜像使用 22 个逻辑 LUT、0 个 FF、0 个 BRAM。独立组合模块无用户时序约束，WNS/TNS 为 NA，整核时序待验证。组合读取为当前单周期架构要求。
+
+## 程序计数器（PC）
+
+独立的 32 位程序计数器支持参数 RESET_VECTOR（默认 0x00000000）。pc_en 为 1 时，在 clk 上升沿锁存外部选定的 next_pc。高电平同步复位 rst 优先于 pc_en。下一地址的计算与选择由外部取指数据通路负责。
+
+- [RTL](rtl/core/program_counter.sv)
+- [接口与设计规范](docs/specifications/program_counter.md)
+- [自检式测试平台](verification/tb/program_counter_tb.sv)
+- [实际验证记录](docs/experiments/program_counter/verification.md)
+
+### 运行
+
+在 rv32im-single-cycle 目录运行：
+
+```bash
+bash scripts/run_pc_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_pc_xsim.sh
+bash scripts/run_pc_synth.sh
+```
+
+生成的波形和工具产物位于 `build/program_counter/`，精选日志位于 `docs/experiments/program_counter/`。
+
+### 当前状态
+
+Icarus Verilog 11.0 和 XSim 2024.1.1 均通过默认和重定位复位向量配置下的 33 项行为自检。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，默认复位向量配置使用 32 个 FDRE 触发器、0 个 LUT、0 个 BRAM。独立 PC 模块未指定时钟周期和 I/O 时序约束，整核时序需在集成及实现后验证。

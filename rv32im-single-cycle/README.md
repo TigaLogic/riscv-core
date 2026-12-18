@@ -14,7 +14,7 @@ Independent instruction ROM for the RV32IM Single-Cycle Architecture v0.1, targe
 - [Self-checking testbench](verification/tb/instruction_memory_tb.sv)
 - [Actual verification record](docs/experiments/instruction_memory/verification.md)
 
-## Run
+### Run
 
 From the rv32im-single-cycle directory, with Icarus Verilog installed:
 
@@ -32,6 +32,32 @@ bash scripts/run_imem_synth.sh
 
 The scripts locate sources relative to their own directory. Generated waveforms and tool outputs are stored in `build/`, and selected logs in `docs/experiments/instruction_memory/`.
 
-## Status
+### Status
 
 Icarus Verilog 11.0 and XSim 2024.1.1 each passed all 40 behavioral checks in four memory configurations. Icarus additionally rejected all three tested illegal parameter configurations. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1. The 256-word test image uses 22 logic LUTs, 0 FFs and 0 BRAMs. The standalone combinational design has no user timing constraints, so WNS/TNS are NA; full-core timing remains to be verified. The ROM's combinational read is required by the single-cycle architecture.
+
+## Program Counter (PC)
+
+The independent 32-bit program counter uses a parameterized RESET_VECTOR (default 0x00000000). It samples the externally selected next_pc on the rising edge of clk when pc_en is asserted. The active-high synchronous rst has priority over pc_en. Next-address calculation and selection reside in the external fetch datapath.
+
+- [RTL](rtl/core/program_counter.sv)
+- [Interface and design specification](docs/specifications/program_counter.md)
+- [Self-checking testbench](verification/tb/program_counter_tb.sv)
+- [Actual verification record](docs/experiments/program_counter/verification.md)
+
+### Run
+
+From the rv32im-single-cycle directory:
+
+```bash
+bash scripts/run_pc_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_pc_xsim.sh
+bash scripts/run_pc_synth.sh
+```
+
+Generated waveforms and tool outputs are stored in `build/program_counter/`, with selected logs in `docs/experiments/program_counter/`.
+
+### Status
+
+Icarus Verilog 11.0 and XSim 2024.1.1 each passed 33 behavioral checks across the default and relocated reset vectors. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 with 32 FDRE flip-flops, 0 LUTs and 0 BRAMs for the default reset vector. The standalone PC has no specified clock or I/O timing constraints; full-core timing requires integration and implementation.
