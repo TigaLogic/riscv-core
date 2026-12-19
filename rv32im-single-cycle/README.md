@@ -172,7 +172,7 @@ Icarus Verilog 11.0 and XSim 2024.1.1 each passed 1534 behavioral checks across 
 
 ## Instruction Decoder & Control Unit
 
-The combinational instruction decoder accepts a 32-bit instr and extracts opcode, funct3, funct7, rs1, rs2 and rd. It supports all 40 RV32I base instructions and reuses the ALU and ImmGen control encodings. The decoded outputs include operand and write-back selections, register and memory operation requests, branch and next-PC selections, and independent ECALL and EBREAK stop requests. Illegal encodings clear all side-effect requests. FENCE completes sequentially in the v0.1 in-order memory architecture. RV32M, CSR and FENCE.I are currently unsupported. The core's execution guard qualifies decoded requests before state updates.
+The combinational instruction decoder accepts a 32-bit instr and extracts opcode, funct3, funct7, rs1, rs2 and rd. It supports all 40 RV32I base instructions and reuses the ALU and ImmGen control encodings. The decoded outputs include operand and write-back selections, register and memory operation requests, branch and next-PC selections, and independent ECALL and EBREAK stop requests. Illegal encodings clear all side-effect requests. FENCE completes sequentially in the v0.1 in-order memory architecture. The baseline RV32I decoder rejects RV32M, CSR and FENCE.I encodings. The RV32IM decoder extension is described in the integration section below. The core's execution guard qualifies decoded requests before state updates.
 
 - [RTL](rtl/core/instruction_decoder.sv)
 - [Shared datapath control package](rtl/core/decode_ctrl_pkg.sv)
@@ -304,7 +304,7 @@ Icarus Verilog 11.0 and XSim 2024.1.1 each passed 950 checks, including 774 dire
 
 ## RV32I Core Integration
 
-The implemented single-cycle system connects independent rv32i_core, instruction_memory and data_memory instances. The Core reuses the validated PC, Decoder, RF, ImmGen, ALU, Branch Unit, Next-PC Logic and LSU, adds operand and write-back multiplexers, and shares one PC+4 adder. The unified execution guard qualifies PC, RF and DMEM updates based on instruction fetch errors, illegal instructions, actual jump target alignment and LSU/DMEM faults. ECALL and EBREAK halt at the issuing PC. Sticky halted/fault/stop_reason and the registered commit trace clear through synchronous reset, while storage contents are retained. The standalone MDU is verified; RV32M execute-result integration remains planned.
+The implemented single-cycle system connects independent rv32i_core, instruction_memory and data_memory instances. The Core reuses the validated PC, Decoder, RF, ImmGen, ALU, Branch Unit, Next-PC Logic and LSU, adds operand and write-back multiplexers, and shares one PC+4 adder. The unified execution guard qualifies PC, RF and DMEM updates based on instruction fetch errors, illegal instructions, actual jump target alignment and LSU/DMEM faults. ECALL and EBREAK halt at the issuing PC. Sticky halted/fault/stop_reason and the registered commit trace clear through synchronous reset, while storage contents are retained. This RV32I implementation is retained as an independent baseline. See the RV32IM integration section below.
 
 ![Implemented RV32I architecture](docs/architecture/RV32I_Core_Integration_v0.1.png)
 
@@ -339,7 +339,7 @@ Vivado 2024.1.1 out-of-context synthesis of rv32i_system_top with the populated 
 
 ## Multiply/Divide Unit (MDU)
 
-The independent combinational MDU accepts two 32-bit register operands and the three-bit RV32M funct3 operation encoding. It supports MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM and REMU. Four multiply operations share one sign-selected 33×33 multiplier. The four divide/remainder operations share a 32-stage restoring division chain with progressively sized subtractors, magnitude conversion, sign restoration and architectural division-by-zero/overflow results. Decoder and execute-result integration into the verified RV32I Core remain planned.
+The independent combinational MDU accepts two 32-bit register operands and the three-bit RV32M funct3 operation encoding. It supports MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM and REMU. Four multiply operations share one sign-selected 33×33 multiplier. The four divide/remainder operations share a 32-stage restoring division chain with progressively sized subtractors, magnitude conversion, sign restoration and architectural division-by-zero/overflow results. The integrated RV32IM Core reuses this MDU.
 
 - [RTL](rtl/core/mdu.sv)
 - [Shared MDU operation package](rtl/core/mdu_op_pkg.sv)
@@ -363,4 +363,39 @@ Generated waveforms and tool outputs are stored in `build/mdu/`, with selected l
 
 ### Status
 
-Icarus Verilog 11.0 and XSim 2024.1.1 each passed 6181 checks, including 34 directed cases, 2048 boundary-matrix checks, 4096 deterministic randomized checks and three invalid-control/recovery checks. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 1468 logic LUTs, 189 CARRY4 primitives, 4 DSP48E1s, 0 FFs, 0 latches and 0 BRAMs. RTL component statistics and the netlist confirm the shared division chain. Under the original 20 ns input-to-output max-delay budget, the four multiplication modes have synthesized path estimates of 12.269–13.369 ns and meet the budget; the four division/remainder modes have estimates of 102.597–108.088 ns and exceed it. Resynthesis with the 125 ns (8 MHz) reference budget meets the specified delay constraints with WNS +16.912 ns, TNS 0 and identical resource utilization. Full RV32IM system timing and physical implementation remain pending.
+Icarus Verilog 11.0 and XSim 2024.1.1 each passed 6181 checks, including 34 directed cases, 2048 boundary-matrix checks, 4096 deterministic randomized checks and three invalid-control/recovery checks. VCD, WDB and WCFG waveforms were saved. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 1468 logic LUTs, 189 CARRY4 primitives, 4 DSP48E1s, 0 FFs, 0 latches and 0 BRAMs. RTL component statistics and the netlist confirm the shared division chain. Under the original 20 ns input-to-output max-delay budget, the four multiplication modes have synthesized path estimates of 12.269–13.369 ns and meet the budget; the four division/remainder modes have estimates of 102.597–108.088 ns and exceed it. Resynthesis with the 125 ns (8 MHz) reference budget meets the specified delay constraints with WNS +16.912 ns, TNS 0 and identical resource utilization. See the RV32IM integration section for full-system synthesis results. Physical implementation remains pending.
+
+## RV32IM Core Integration
+
+The independent rv32im_core and rv32im_system_top integrate all eight M instructions while retaining the RV32I baseline. The extended decoder reuses the original control logic and selects the MDU execute result through exec_sel and mdu_op. Write-back selects the execution result, load result or PC+4. LSU and JALR use the raw ALU result. The unified execution guard, status and registered Commit Trace are shared with the baseline design. Division by zero and signed division overflow commit their architectural results normally.
+
+- [Core RTL](rtl/core/rv32im_core.sv)
+- [Extended decoder RTL](rtl/core/rv32im_instruction_decoder.sv)
+- [System top RTL](rtl/top/rv32im_system_top.sv)
+- [Implemented architecture](docs/architecture/rv32im_core_integration.md)
+- [Design specification](docs/specifications/rv32im_core.md)
+- [Extended decoder self-checking testbench](verification/tb/rv32im_instruction_decoder_tb.sv)
+- [System self-checking testbench](verification/tb/rv32im_system_top_tb.sv)
+- [Mixed-instruction test program](verification/programs/rv32im_core_test.S)
+- [Actual verification record and synthesis comparison](docs/experiments/rv32im_core/verification.md)
+
+### Run
+
+From the rv32im-single-cycle directory:
+
+```bash
+bash scripts/run_rv32im_decoder_tb.sh
+bash scripts/run_rv32im_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_rv32im_decoder_xsim.sh
+bash scripts/run_rv32im_xsim.sh
+bash scripts/run_rv32im_regression.sh
+bash scripts/run_rv32im_synth.sh 125 rv32i
+bash scripts/run_rv32im_synth.sh 125 rv32im
+```
+
+With the RISC-V GNU toolchain and Python installed, use `bash scripts/build_rv32im_core_test.sh` to regenerate the program image and independent trace fixture. Waveforms and generated outputs reside in `build/rv32im_core/`, with selected logs, VCD samples and synthesis reports in `docs/experiments/rv32im_core/`.
+
+### Status
+
+RV32IM Core integration passed 2329 extended-decoder checks and 271 system checks in each simulator, covering all 48 RV32I/M instructions and 19 dynamic M commits. All 26 prior-module and RV32I regression runs passed. Vivado 2024.1.1 synthesized RV32I and RV32IM on xc7z020clg400-1 with the same 125 ns (8 MHz) constraint and instruction image. RV32IM uses 2896 Slice LUTs (including 176 distributed RAM LUTs), 140 FFs, 253 CARRY4 primitives, 4 DSP48E1s, 0 latches and 0 BRAMs. Post-synthesis WNS is +12.339 ns, critical path estimate is 112.349 ns, and zero combinational loops were reported. Placement and routing, board validation and the official architectural test suite remain pending.

@@ -1,0 +1,19 @@
+Vivado Simulator v2024.1.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/shane/tool/Xilinx/Vivado/2024.1/bin/unwrapped/lnx64.o/xelab rv32im_instruction_decoder_tb -debug typical -s rv32im_instruction_decoder_tb_sim -log xelab.log 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.alu_op_pkg
+Compiling package work.imm_sel_pkg
+Compiling package work.decode_ctrl_pkg
+Compiling package work.mdu_op_pkg
+Compiling module work.instruction_decoder
+Compiling module work.rv32im_instruction_decoder
+Compiling module work.rv32im_instruction_decoder_tb
+Built simulation snapshot rv32im_instruction_decoder_tb_sim

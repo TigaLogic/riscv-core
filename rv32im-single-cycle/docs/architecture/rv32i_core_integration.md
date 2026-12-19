@@ -1,6 +1,6 @@
 # RV32I Single-Cycle Core — Implemented Architecture v0.1
 
-The implemented RV32I subsystem connects the independent rv32i_core, instruction_memory and data_memory instances through the existing Harvard interfaces. This diagram describes the implemented system at the current integration milestone. The original [RV32IM v0.1 architecture](RV32IM_Architecture_v0.1.drawio) continues to describe the complete planned RV32IM data path, including the later MDU.
+The implemented RV32I subsystem connects the independent rv32i_core, instruction_memory and data_memory instances through the existing Harvard interfaces. This diagram describes the retained RV32I baseline. See the [implemented RV32IM integration](rv32im_core_integration.md) for the complete data path with the MDU, following the original [RV32IM v0.1 architecture](RV32IM_Architecture_v0.1.drawio).
 
 ![Implemented RV32I core integration](RV32I_Core_Integration_v0.1.png)
 
@@ -68,6 +68,6 @@ The previously verified instruction_fetch and instruction_fetch_top provide the 
 
 The LSU, decoder and memory access checks feed the same execution guard. The guard observes address, instruction control and range information independently of the final memory enables. A single rising edge updates PC, RF, DMEM and the registered trace for an eligible instruction. Faults and ECALL/EBREAK stop requests preserve PC and suppress architectural writes; status is sticky until synchronous reset. Reset sets PC and clears status/trace while retaining memory and register storage.
 
-The current execute-result source is the integer ALU. The future RV32M integration will extend this section through the v0.1 execute-result mux.
+The RV32I baseline execute-result source is the integer ALU. The RV32IM integration uses the v0.1 execute-result mux.
 
 [Core interface specification](../specifications/rv32i_core.md) · [Actual system verification](../experiments/rv32i_core/verification.md)

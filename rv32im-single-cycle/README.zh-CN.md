@@ -34,7 +34,7 @@ bash scripts/run_imem_synth.sh
 
 ### 当前状态
 
-Icarus Verilog 11.0 和 XSim 2024.1.1 均通过四种存储器配置下的全部 40 项行为自检。Icarus 额外正确拒绝三种非法参数配置。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过。256 字测试镜像使用 22 个逻辑 LUT、0 个 FF、0 个 BRAM。独立组合模块无用户时序约束，WNS/TNS 为 NA，整核时序待验证。组合读取为当前单周期架构要求。
+Icarus Verilog 11.0 和 XSim 2024.1.1 均通过四种存储器配置下的全部 40 项行为自检。Icarus 额外正确拒绝三种非法参数配置。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过。256 字测试镜像使用 22 个逻辑 LUT、0 个 FF、0 个 BRAM。独立组合模块无用户时序约束，WNS/TNS 为 NA，整核时序见下方 RV32IM 整核集成章节。组合读取为当前单周期架构要求。
 
 ## 程序计数器（PC）
 
@@ -172,7 +172,7 @@ Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 XLEN=32、64、5、1 四种配�
 
 ## 指令译码与控制单元（Instruction Decoder & Control Unit）
 
-组合逻辑指令译码器接收 32 位 instr，提取 opcode、funct3、funct7、rs1、rs2、rd，支持全部 40 条 RV32I 基础指令，并沿用 ALU 与 ImmGen 控制编码。输出包含操作数及写回选择、寄存器及访存操作请求、分支及下一 PC 选择，以及 ECALL 和 EBREAK 的独立停止请求。非法编码清除所有副作用请求。FENCE 在 v0.1 有序存储架构中顺序完成。当前暂不支持 RV32M、CSR 和 FENCE.I。Core 的执行门控负责在状态更新前限定译码请求。
+组合逻辑指令译码器接收 32 位 instr，提取 opcode、funct3、funct7、rs1、rs2、rd，支持全部 40 条 RV32I 基础指令，并沿用 ALU 与 ImmGen 控制编码。输出包含操作数及写回选择、寄存器及访存操作请求、分支及下一 PC 选择，以及 ECALL 和 EBREAK 的独立停止请求。非法编码清除所有副作用请求。FENCE 在 v0.1 有序存储架构中顺序完成。原 RV32I Decoder 将 RV32M、CSR 和 FENCE.I 视为非法编码；RV32IM 扩展译码器见下方整核集成章节。Core 的执行门控负责在状态更新前限定译码请求。
 
 - [RTL](rtl/core/instruction_decoder.sv)
 - [共享数据通路控制编码包](rtl/core/decode_ctrl_pkg.sv)
@@ -304,7 +304,7 @@ Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 950 项自检，包括覆盖数�
 
 ## RV32I 单周期 Core 集成
 
-当前单周期系统将独立 rv32i_core、instruction_memory 和 data_memory 实例连接。Core 复用已验证的 PC、Decoder、RF、ImmGen、ALU、Branch Unit、Next-PC Logic 和 LSU，增加操作数及写回选择，并共享单一 PC+4 加法器。统一执行门控依据取指错误、非法指令、实际跳转目标对齐及 LSU/DMEM 故障限定 PC、RF、DMEM 更新。ECALL 与 EBREAK 在发出指令的 PC 处停止。halted/fault/stop_reason 粘滞状态及寄存式 Commit Trace 通过同步复位清除，存储内容保持。独立 MDU 已验证，RV32M 执行结果通路仍待集成。
+当前单周期系统将独立 rv32i_core、instruction_memory 和 data_memory 实例连接。Core 复用已验证的 PC、Decoder、RF、ImmGen、ALU、Branch Unit、Next-PC Logic 和 LSU，增加操作数及写回选择，并共享单一 PC+4 加法器。统一执行门控依据取指错误、非法指令、实际跳转目标对齐及 LSU/DMEM 故障限定 PC、RF、DMEM 更新。ECALL 与 EBREAK 在发出指令的 PC 处停止。halted/fault/stop_reason 粘滞状态及寄存式 Commit Trace 通过同步复位清除，存储内容保持。此 RV32I 实现作为独立基准版本保留，RV32IM 整核见下方集成章节。
 
 ![RV32I 实际集成架构](docs/architecture/RV32I_Core_Integration_v0.1.png)
 
@@ -339,7 +339,7 @@ Vivado 2024.1.1 面向 xc7z020clg400-1 对填充了指令镜像的 256 字 IMEM 
 
 ## 乘除法单元（MDU）
 
-独立组合逻辑 MDU 接收两个 32 位寄存器操作数和 3 位 RV32M funct3 运算编码，支持 MUL、MULH、MULHSU、MULHU、DIV、DIVU、REM 和 REMU。四种乘法共用符号可选的 33×33 乘法器；四种除法及取余共用逐级调整减法位宽的 32 级恢复除法器，并执行幅值转换、符号恢复及架构规定的除零/溢出结果。RV32M Decoder 与执行结果通路仍待集成至已验证的 RV32I Core。
+独立组合逻辑 MDU 接收两个 32 位寄存器操作数和 3 位 RV32M funct3 运算编码，支持 MUL、MULH、MULHSU、MULHU、DIV、DIVU、REM 和 REMU。四种乘法共用符号可选的 33×33 乘法器；四种除法及取余共用逐级调整减法位宽的 32 级恢复除法器，并执行幅值转换、符号恢复及架构规定的除零/溢出结果。RV32IM 整核复用此 MDU。
 
 - [RTL](rtl/core/mdu.sv)
 - [共享 MDU 运算编码包](rtl/core/mdu_op_pkg.sv)
@@ -363,4 +363,39 @@ bash scripts/run_mdu_synth.sh 125
 
 ### 当前状态
 
-Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 6181 项自检，包括 34 项定向、2048 项边界矩阵、4096 项确定种子随机测试和三项非法控制/恢复检查。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 独立综合通过，使用 1468 个逻辑 LUT、189 个 CARRY4、4 个 DSP48E1、0 个 FF、0 个 Latch、0 个 BRAM。RTL 组件统计及综合网表确认共享除法链。在原 20 ns 输入到输出组合最大延迟预算下，四种乘法的综合后路径估计为 12.269–13.369 ns，均满足预算；四种除法和取余的路径估计为 102.597–108.088 ns，均未满足预算。采用 125 ns（8 MHz）参考预算重新综合后全部已指定路径约束通过，WNS +16.912 ns、TNS 0，资源用量一致。完整 RV32IM 系统时序及物理实现仍待验证。
+Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 6181 项自检，包括 34 项定向、2048 项边界矩阵、4096 项确定种子随机测试和三项非法控制/恢复检查。已保存 VCD、WDB、WCFG 波形。Vivado 2024.1.1 面向 xc7z020clg400-1 独立综合通过，使用 1468 个逻辑 LUT、189 个 CARRY4、4 个 DSP48E1、0 个 FF、0 个 Latch、0 个 BRAM。RTL 组件统计及综合网表确认共享除法链。在原 20 ns 输入到输出组合最大延迟预算下，四种乘法的综合后路径估计为 12.269–13.369 ns，均满足预算；四种除法和取余的路径估计为 102.597–108.088 ns，均未满足预算。采用 125 ns（8 MHz）参考预算重新综合后全部已指定路径约束通过，WNS +16.912 ns、TNS 0，资源用量一致。整核综合结果见下方 RV32IM 集成章节，物理实现仍待验证。
+
+## RV32IM 整核集成
+
+新增独立的 rv32im_core 与 rv32im_system_top，在保留 RV32I 基准版本的基础上集成全部八条 M 指令。扩展译码器复用原译码逻辑，并通过 exec_sel 和 mdu_op 选择 MDU 执行结果。写回选择支持执行结果、Load Result 和 PC+4；LSU 和 JALR 继续使用原始 ALU Result，沿用统一执行门控、状态及寄存式 Commit Trace。除零和有符号除法溢出按架构定义正常提交。
+
+- [整核 RTL](rtl/core/rv32im_core.sv)
+- [扩展译码器 RTL](rtl/core/rv32im_instruction_decoder.sv)
+- [系统顶层 RTL](rtl/top/rv32im_system_top.sv)
+- [实际架构](docs/architecture/rv32im_core_integration.md)
+- [设计规范](docs/specifications/rv32im_core.md)
+- [扩展译码器自检式 Testbench](verification/tb/rv32im_instruction_decoder_tb.sv)
+- [整核自检式 Testbench](verification/tb/rv32im_system_top_tb.sv)
+- [混合测试程序](verification/programs/rv32im_core_test.S)
+- [实际验证记录及综合对比](docs/experiments/rv32im_core/verification.md)
+
+### 运行
+
+在 rv32im-single-cycle 目录下运行：
+
+```bash
+bash scripts/run_rv32im_decoder_tb.sh
+bash scripts/run_rv32im_tb.sh
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_rv32im_decoder_xsim.sh
+bash scripts/run_rv32im_xsim.sh
+bash scripts/run_rv32im_regression.sh
+bash scripts/run_rv32im_synth.sh 125 rv32i
+bash scripts/run_rv32im_synth.sh 125 rv32im
+```
+
+安装 RISC-V GNU 工具链和 Python 后，使用 `bash scripts/build_rv32im_core_test.sh` 重新生成指令镜像和独立参考 Trace。波形和构建产物存放在 `build/rv32im_core/`，精选日志、VCD 采样和综合报告保存在 `docs/experiments/rv32im_core/`。
+
+### 状态
+
+RV32IM 整核集成在两种仿真器上分别通过 2329 项扩展译码检查和 271 项系统检查，覆盖全部 48 条 RV32I/M 指令及 19 条 M 指令动态提交；原有 26 次独立模块和 RV32I 回归运行全部通过。Vivado 2024.1.1 面向 xc7z020clg400-1 在相同 125 ns（8 MHz）约束及指令镜像下分别综合 RV32I 和 RV32IM。RV32IM 使用 2896 个 Slice LUT（其中 176 个分布式 RAM LUT）、140 个 FF、253 个 CARRY4、4 个 DSP48E1、0 个 Latch 和 0 个 BRAM。综合后 WNS +12.339 ns，关键路径估计 112.349 ns，零组合环路。布局布线、上板及官方架构测试套件仍待验证。

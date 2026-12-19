@@ -8,7 +8,7 @@
 
 | 微架构 | 状态 |
 |---|---|
-| [RV32IM 单周期](rv32im-single-cycle/README.zh-CN.md) | 当前开发，指令存储器（IMEM）、程序计数器（PC）、取指集成、寄存器堆（RF）、立即数生成器（ImmGen）、算术逻辑单元（ALU）、指令译码与控制单元、分支比较单元、下一 PC 控制、数据存储器（DMEM）及访存单元（LSU）行为验证及综合通过，RV32I 整核集成、功能验证及系统综合完成，独立乘除法单元（MDU）行为验证及综合通过 |
+| [RV32IM 单周期](rv32im-single-cycle/README.zh-CN.md) | 当前开发，指令存储器（IMEM）、程序计数器（PC）、取指集成、寄存器堆（RF）、立即数生成器（ImmGen）、算术逻辑单元（ALU）、指令译码与控制单元、分支比较单元、下一 PC 控制、数据存储器（DMEM）及访存单元（LSU）行为验证及综合通过，RV32I 整核集成、功能验证及系统综合完成，独立乘除法单元（MDU）和 RV32IM 整核集成、功能验证及系统综合完成 |
 | RV32IM 多周期 | 规划中 |
 | RV32IM 流水线 | 规划中 |
 | RV64IM 流水线 | 规划中 |
@@ -46,8 +46,11 @@
 - [RV32I Core 集成验证记录](rv32im-single-cycle/docs/experiments/rv32i_core/verification.md)
 - [乘除法单元（MDU）设计规范](rv32im-single-cycle/docs/specifications/mdu.md)
 - [乘除法单元（MDU）验证记录](rv32im-single-cycle/docs/experiments/mdu/verification.md)
+- [RV32IM Core 实际集成架构](rv32im-single-cycle/docs/architecture/rv32im_core_integration.md)
+- [RV32IM Core 集成设计规范](rv32im-single-cycle/docs/specifications/rv32im_core.md)
+- [RV32IM Core 集成验证记录](rv32im-single-cycle/docs/experiments/rv32im_core/verification.md)
 
-指令存储器（IMEM）在两种仿真器上分别通过 40 项行为自检，Icarus 额外正确拒绝三种非法参数配置。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，IMEM 测试镜像使用 22 个逻辑 LUT、0 个 FF、0 个 BRAM。整核时序待验证。
+指令存储器（IMEM）在两种仿真器上分别通过 40 项行为自检，Icarus 额外正确拒绝三种非法参数配置。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，IMEM 测试镜像使用 22 个逻辑 LUT、0 个 FF、0 个 BRAM。整核时序见下方 RV32IM 集成结果。
 
 程序计数器（PC）在两种仿真器上分别通过两种复位向量配置下的 33 项自检。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，默认复位向量配置使用 32 个 FDRE 触发器、0 个 LUT、0 个 BRAM。
 
@@ -69,6 +72,8 @@
 
 集成 RV32I 系统在两种仿真器上分别通过 20 个程序、停止及故障场景下的 232 项自检，覆盖全部 40 条 RV32I 基础指令。此前模块 22 次回归全部通过。Vivado 2024.1.1 面向 xc7z020clg400-1 的实际填充指令镜像系统独立综合使用 1342 个 Slice LUT（1166 个逻辑 LUT、176 个分布式 RAM LUT）、139 个 FF、0 个 Latch、0 个 DSP、0 个 BRAM，组合环路为零。初次 10 ns 分析参考周期 WNS 为 -9.631 ns。采用 20 ns（50 MHz）时钟约束重新综合后满足已指定的综合后时序约束（WNS +0.369 ns，WHS +0.283 ns），资源用量一致。布局布线及时序和板级验证仍待执行。
 
-乘除法单元（MDU）在两种仿真器上分别通过 6181 项自检，覆盖全部八种 RV32M 运算、边界操作数及各运算的 512 组确定种子随机操作数。Vivado 2024.1.1 面向 xc7z020clg400-1 独立综合通过，使用 1468 个逻辑 LUT、189 个 CARRY4、4 个 DSP48E1、0 个 FF、0 个 Latch。四种乘法均满足原 20 ns 组合路径预算，除法及取余未满足，综合后最大路径估计为 108.088 ns。采用 125 ns（8 MHz）参考预算重新综合后全部已指定路径约束通过（WNS +16.912 ns、TNS 0）。RV32M 整核集成及时序仍待验证。
+乘除法单元（MDU）在两种仿真器上分别通过 6181 项自检，覆盖全部八种 RV32M 运算、边界操作数及各运算的 512 组确定种子随机操作数。Vivado 2024.1.1 面向 xc7z020clg400-1 独立综合通过，使用 1468 个逻辑 LUT、189 个 CARRY4、4 个 DSP48E1、0 个 FF、0 个 Latch。四种乘法均满足原 20 ns 组合路径预算，除法及取余未满足，综合后最大路径估计为 108.088 ns。采用 125 ns（8 MHz）参考预算重新综合后全部已指定路径约束通过（WNS +16.912 ns、TNS 0）。
+
+RV32IM 整核集成在两种仿真器上分别通过 2329 项扩展译码检查和 271 项系统检查，覆盖全部 48 条 RV32I/M 指令及 19 条 M 指令动态提交；原有 26 次独立模块和 RV32I 回归运行全部通过。Vivado 2024.1.1 面向 xc7z020clg400-1 在相同 125 ns（8 MHz）约束及指令镜像下分别综合 RV32I 和 RV32IM。RV32IM 使用 2896 个 Slice LUT（其中 176 个分布式 RAM LUT）、140 个 FF、253 个 CARRY4、4 个 DSP48E1、0 个 Latch 和 0 个 BRAM。综合后 WNS +12.339 ns，关键路径估计 112.349 ns，零组合环路。布局布线、上板及官方架构测试套件仍待验证。
 
 [指令存储器原始交接文档](docs/handoffs/instruction_memory_handoff.md)

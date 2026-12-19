@@ -1,0 +1,35 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 18 16:04:06 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_utilization -hierarchical -file hierarchical_utilization.rpt
+| Design       : rv32im_system_top
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------+---------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|      Instance     |        Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------+---------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| rv32im_system_top |               (top) |       2896 |       2720 |     176 |    0 | 140 |      0 |      0 |          4 |
+|   core            |         rv32im_core |       2747 |       2699 |      48 |    0 | 140 |      0 |      0 |          4 |
+|     (core)        |         rv32im_core |         18 |         18 |       0 |    0 | 108 |      0 |      0 |          0 |
+|     immgen        | immediate_generator |         24 |         24 |       0 |    0 |   0 |      0 |      0 |          0 |
+|     mdu_unit      |                 mdu |         51 |         51 |       0 |    0 |   0 |      0 |      0 |          4 |
+|     pc_reg        |     program_counter |       1315 |       1315 |       0 |    0 |  32 |      0 |      0 |          0 |
+|     rf            |       register_file |       1339 |       1291 |      48 |    0 |   0 |      0 |      0 |          0 |
+|   dmem            |         data_memory |        149 |         21 |     128 |    0 |   0 |      0 |      0 |          0 |
++-------------------+---------------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+

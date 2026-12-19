@@ -1,0 +1,34 @@
+imem tb exit=0 PASS: all 40 IMEM checks passed.
+PASS: invalid_depth rejected
+PASS: invalid_base rejected
+PASS: invalid_wrap rejected
+pc tb exit=0 PASS: all 33 program counter checks passed.
+fetch tb exit=0 PASS: all 314 instruction fetch checks passed.
+rf tb exit=0 PASS: all 1114 register file checks passed.
+immgen tb exit=0 PASS: all 205 immediate generator checks passed.
+alu tb exit=0 PASS: all 1534 ALU checks passed.
+decoder tb exit=0 PASS: all 2318 instruction decoder checks passed.
+branch tb exit=0 PASS: all 1040 branch unit checks passed.
+next_pc tb exit=0 PASS: all 45 next PC logic checks passed.
+dmem tb exit=0 PASS: all 2753 data memory checks passed.
+PASS: invalid_depth rejected
+PASS: invalid_negative_depth rejected
+PASS: invalid_base rejected
+PASS: invalid_wrap rejected
+lsu tb exit=0 PASS: all 950 load/store unit checks passed.
+mdu tb exit=0 PASS: all 6181 MDU checks passed.
+rv32i tb exit=0 PASS: all 232 RV32I system checks passed.
+imem xsim exit=0 PASS: all 40 IMEM checks passed.
+pc xsim exit=0 PASS: all 33 program counter checks passed.
+fetch xsim exit=0 PASS: all 314 instruction fetch checks passed.
+rf xsim exit=0 PASS: all 1114 register file checks passed.
+immgen xsim exit=0 PASS: all 205 immediate generator checks passed.
+alu xsim exit=0 PASS: all 1534 ALU checks passed.
+decoder xsim exit=0 PASS: all 2318 instruction decoder checks passed.
+branch xsim exit=0 PASS: all 1040 branch unit checks passed.
+next_pc xsim exit=0 PASS: all 45 next PC logic checks passed.
+dmem xsim exit=0 PASS: all 2753 data memory checks passed.
+lsu xsim exit=0 PASS: all 950 load/store unit checks passed.
+mdu xsim exit=0 PASS: all 6181 MDU checks passed.
+rv32i xsim exit=0 PASS: all 232 RV32I system checks passed.
+Regression failures: 0

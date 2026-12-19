@@ -1,0 +1,587 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 18 16:04:17 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -from [get_clocks core_clk] -to [get_clocks core_clk] -max_paths 5 -file critical_paths.rpt
+| Design       : rv32i_system_top
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             104.574ns  (required time - arrival time)
+  Source:                 core/pc_reg/pc_reg[28]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@62.500ns period=125.000ns})
+  Destination:            core/rf/regs_reg_r1_0_31_0_5/RAMB_D1/I
+                            (rising edge-triggered cell RAMD32 clocked by core_clk  {rise@0.000ns fall@62.500ns period=125.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            125.000ns  (core_clk rise@125.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        20.114ns  (logic 5.598ns (27.831%)  route 14.516ns (72.169%))
+  Logic Levels:           29  (CARRY4=8 LUT1=1 LUT3=1 LUT4=2 LUT5=4 LUT6=13)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 125.924 - 125.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=355, unset)          0.973     0.973    core/pc_reg/clk
+                         FDRE                                         r  core/pc_reg/pc_reg[28]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.518     1.491 f  core/pc_reg/pc_reg[28]/Q
+                         net (fo=6, unplaced)         0.773     2.264    core/pc_reg/Q[28]
+                         LUT4 (Prop_lut4_I1_O)        0.295     2.559 f  core/pc_reg/stop_reason[0]_i_11/O
+                         net (fo=1, unplaced)         1.111     3.670    core/pc_reg/stop_reason[0]_i_11_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     3.794 f  core/pc_reg/stop_reason[0]_i_5/O
+                         net (fo=49, unplaced)        0.984     4.778    core/pc_reg/imem_access_fault
+                         LUT6 (Prop_lut6_I2_O)        0.124     4.902 r  core/pc_reg/pc[31]_i_17/O
+                         net (fo=1, unplaced)         0.964     5.866    core/pc_reg/pc[31]_i_17_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     5.990 f  core/pc_reg/pc[31]_i_8/O
+                         net (fo=76, unplaced)        0.995     6.985    core/pc_reg/pc[31]_i_8_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124     7.109 r  core/pc_reg/i__carry_i_22/O
+                         net (fo=1, unplaced)         0.902     8.011    core/pc_reg/i__carry_i_22_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     8.135 r  core/pc_reg/i__carry_i_17/O
+                         net (fo=80, unplaced)        0.543     8.678    core/pc_reg/i__carry_i_17_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124     8.802 r  core/pc_reg/mem_reg_0_255_0_0_i_123/O
+                         net (fo=1, unplaced)         0.000     8.802    core/pc_reg/mem_reg_0_255_0_0_i_123_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     9.315 r  core/pc_reg/mem_reg_0_255_0_0_i_102/CO[3]
+                         net (fo=1, unplaced)         0.009     9.324    core/pc_reg/mem_reg_0_255_0_0_i_102_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.441 r  core/pc_reg/mem_reg_0_255_0_0_i_91/CO[3]
+                         net (fo=1, unplaced)         0.000     9.441    core/pc_reg/mem_reg_0_255_0_0_i_91_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.558 r  core/pc_reg/mem_reg_0_255_0_0_i_78/CO[3]
+                         net (fo=1, unplaced)         0.000     9.558    core/pc_reg/mem_reg_0_255_0_0_i_78_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     9.895 f  core/pc_reg/byte_offset_carry_i_43/O[1]
+                         net (fo=1, unplaced)         0.312    10.207    core/pc_reg/alu_unit/data0[13]
+                         LUT3 (Prop_lut3_I2_O)        0.298    10.505 f  core/pc_reg/byte_offset_carry_i_75/O
+                         net (fo=1, unplaced)         0.449    10.954    core/pc_reg/byte_offset_carry_i_75_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    11.078 f  core/pc_reg/byte_offset_carry_i_39/O
+                         net (fo=1, unplaced)         0.449    11.527    core/pc_reg/byte_offset_carry_i_39_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    11.651 f  core/pc_reg/byte_offset_carry_i_16/O
+                         net (fo=1, unplaced)         0.449    12.100    core/pc_reg/byte_offset_carry_i_16_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    12.224 f  core/pc_reg/byte_offset_carry_i_2/O
+                         net (fo=6, unplaced)         0.481    12.705    core/pc_reg/byte_offset_carry__3_i_11_0[10]
+                         LUT1 (Prop_lut1_I0_O)        0.124    12.829 r  core/pc_reg/byte_offset_carry_i_5/O
+                         net (fo=1, unplaced)         0.000    12.829    dmem/S[2]
+                         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380    13.209 r  dmem/byte_offset_carry/CO[3]
+                         net (fo=1, unplaced)         0.009    13.218    dmem/byte_offset_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    13.335 r  dmem/byte_offset_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000    13.335    dmem/byte_offset_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    13.452 r  dmem/byte_offset_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000    13.452    dmem/byte_offset_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    13.708 r  dmem/byte_offset_carry__2/O[2]
+                         net (fo=1, unplaced)         0.905    14.613    dmem/byte_offset[25]
+                         LUT4 (Prop_lut4_I1_O)        0.301    14.914 f  dmem/stop_reason[3]_i_30/O
+                         net (fo=1, unplaced)         0.449    15.363    dmem/stop_reason[3]_i_30_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    15.487 f  dmem/stop_reason[3]_i_26/O
+                         net (fo=1, unplaced)         0.449    15.936    dmem/stop_reason[3]_i_26_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    16.060 f  dmem/stop_reason[3]_i_10/O
+                         net (fo=6, unplaced)         0.481    16.541    core/pc_reg/stop_reason_reg[0]
+                         LUT6 (Prop_lut6_I5_O)        0.124    16.665 f  core/pc_reg/stop_reason[0]_i_3/O
+                         net (fo=1, unplaced)         0.449    17.114    core/pc_reg/stop_reason[0]_i_3_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    17.238 f  core/pc_reg/stop_reason[0]_i_1/O
+                         net (fo=2, unplaced)         0.913    18.151    core/pc_reg/D[0]
+                         LUT6 (Prop_lut6_I2_O)        0.124    18.275 r  core/pc_reg/pc[31]_i_1/O
+                         net (fo=149, unplaced)       0.559    18.834    dmem/pc_en
+                         LUT6 (Prop_lut6_I3_O)        0.124    18.958 f  dmem/commit_wdata[3]_i_5/O
+                         net (fo=1, unplaced)         1.111    20.069    core/pc_reg/commit_wdata_reg[3]
+                         LUT6 (Prop_lut6_I0_O)        0.124    20.193 f  core/pc_reg/commit_wdata[3]_i_2/O
+                         net (fo=1, unplaced)         0.419    20.612    core/pc_reg/commit_wdata[3]_i_2_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    20.736 r  core/pc_reg/commit_wdata[3]_i_1/O
+                         net (fo=3, unplaced)         0.351    21.087    core/rf/regs_reg_r1_0_31_0_5/DIB1
+                         RAMD32                                       r  core/rf/regs_reg_r1_0_31_0_5/RAMB_D1/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                    125.000   125.000 r  
+                                                      0.000   125.000 r  clk (IN)
+                         net (fo=355, unset)          0.924   125.924    core/rf/regs_reg_r1_0_31_0_5/WCLK
+                         RAMD32                                       r  core/rf/regs_reg_r1_0_31_0_5/RAMB_D1/CLK
+                         clock pessimism              0.000   125.924    
+                         clock uncertainty           -0.035   125.889    
+                         RAMD32 (Setup_ramd32_CLK_I)
+                                                     -0.228   125.661    core/rf/regs_reg_r1_0_31_0_5/RAMB_D1
+  -------------------------------------------------------------------
+                         required time                        125.661    
+                         arrival time                         -21.087    
+  -------------------------------------------------------------------
+                         slack                                104.574    
+
+Slack (MET) :             104.574ns  (required time - arrival time)
+  Source:                 core/pc_reg/pc_reg[28]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@62.500ns period=125.000ns})
+  Destination:            core/rf/regs_reg_r2_0_31_0_5/RAMB_D1/I
+                            (rising edge-triggered cell RAMD32 clocked by core_clk  {rise@0.000ns fall@62.500ns period=125.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            125.000ns  (core_clk rise@125.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        20.114ns  (logic 5.598ns (27.831%)  route 14.516ns (72.169%))
+  Logic Levels:           29  (CARRY4=8 LUT1=1 LUT3=1 LUT4=2 LUT5=4 LUT6=13)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 125.924 - 125.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=355, unset)          0.973     0.973    core/pc_reg/clk
+                         FDRE                                         r  core/pc_reg/pc_reg[28]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.518     1.491 f  core/pc_reg/pc_reg[28]/Q
+                         net (fo=6, unplaced)         0.773     2.264    core/pc_reg/Q[28]
+                         LUT4 (Prop_lut4_I1_O)        0.295     2.559 f  core/pc_reg/stop_reason[0]_i_11/O
+                         net (fo=1, unplaced)         1.111     3.670    core/pc_reg/stop_reason[0]_i_11_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     3.794 f  core/pc_reg/stop_reason[0]_i_5/O
+                         net (fo=49, unplaced)        0.984     4.778    core/pc_reg/imem_access_fault
+                         LUT6 (Prop_lut6_I2_O)        0.124     4.902 r  core/pc_reg/pc[31]_i_17/O
+                         net (fo=1, unplaced)         0.964     5.866    core/pc_reg/pc[31]_i_17_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     5.990 f  core/pc_reg/pc[31]_i_8/O
+                         net (fo=76, unplaced)        0.995     6.985    core/pc_reg/pc[31]_i_8_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124     7.109 r  core/pc_reg/i__carry_i_22/O
+                         net (fo=1, unplaced)         0.902     8.011    core/pc_reg/i__carry_i_22_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     8.135 r  core/pc_reg/i__carry_i_17/O
+                         net (fo=80, unplaced)        0.543     8.678    core/pc_reg/i__carry_i_17_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124     8.802 r  core/pc_reg/mem_reg_0_255_0_0_i_123/O
+                         net (fo=1, unplaced)         0.000     8.802    core/pc_reg/mem_reg_0_255_0_0_i_123_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     9.315 r  core/pc_reg/mem_reg_0_255_0_0_i_102/CO[3]
+                         net (fo=1, unplaced)         0.009     9.324    core/pc_reg/mem_reg_0_255_0_0_i_102_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.441 r  core/pc_reg/mem_reg_0_255_0_0_i_91/CO[3]
+                         net (fo=1, unplaced)         0.000     9.441    core/pc_reg/mem_reg_0_255_0_0_i_91_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.558 r  core/pc_reg/mem_reg_0_255_0_0_i_78/CO[3]
+                         net (fo=1, unplaced)         0.000     9.558    core/pc_reg/mem_reg_0_255_0_0_i_78_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     9.895 f  core/pc_reg/byte_offset_carry_i_43/O[1]
+                         net (fo=1, unplaced)         0.312    10.207    core/pc_reg/alu_unit/data0[13]
+                         LUT3 (Prop_lut3_I2_O)        0.298    10.505 f  core/pc_reg/byte_offset_carry_i_75/O
+                         net (fo=1, unplaced)         0.449    10.954    core/pc_reg/byte_offset_carry_i_75_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    11.078 f  core/pc_reg/byte_offset_carry_i_39/O
+                         net (fo=1, unplaced)         0.449    11.527    core/pc_reg/byte_offset_carry_i_39_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    11.651 f  core/pc_reg/byte_offset_carry_i_16/O
+                         net (fo=1, unplaced)         0.449    12.100    core/pc_reg/byte_offset_carry_i_16_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    12.224 f  core/pc_reg/byte_offset_carry_i_2/O
+                         net (fo=6, unplaced)         0.481    12.705    core/pc_reg/byte_offset_carry__3_i_11_0[10]
+                         LUT1 (Prop_lut1_I0_O)        0.124    12.829 r  core/pc_reg/byte_offset_carry_i_5/O
+                         net (fo=1, unplaced)         0.000    12.829    dmem/S[2]
+                         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380    13.209 r  dmem/byte_offset_carry/CO[3]
+                         net (fo=1, unplaced)         0.009    13.218    dmem/byte_offset_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    13.335 r  dmem/byte_offset_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000    13.335    dmem/byte_offset_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    13.452 r  dmem/byte_offset_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000    13.452    dmem/byte_offset_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    13.708 r  dmem/byte_offset_carry__2/O[2]
+                         net (fo=1, unplaced)         0.905    14.613    dmem/byte_offset[25]
+                         LUT4 (Prop_lut4_I1_O)        0.301    14.914 f  dmem/stop_reason[3]_i_30/O
+                         net (fo=1, unplaced)         0.449    15.363    dmem/stop_reason[3]_i_30_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    15.487 f  dmem/stop_reason[3]_i_26/O
+                         net (fo=1, unplaced)         0.449    15.936    dmem/stop_reason[3]_i_26_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    16.060 f  dmem/stop_reason[3]_i_10/O
+                         net (fo=6, unplaced)         0.481    16.541    core/pc_reg/stop_reason_reg[0]
+                         LUT6 (Prop_lut6_I5_O)        0.124    16.665 f  core/pc_reg/stop_reason[0]_i_3/O
+                         net (fo=1, unplaced)         0.449    17.114    core/pc_reg/stop_reason[0]_i_3_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    17.238 f  core/pc_reg/stop_reason[0]_i_1/O
+                         net (fo=2, unplaced)         0.913    18.151    core/pc_reg/D[0]
+                         LUT6 (Prop_lut6_I2_O)        0.124    18.275 r  core/pc_reg/pc[31]_i_1/O
+                         net (fo=149, unplaced)       0.559    18.834    dmem/pc_en
+                         LUT6 (Prop_lut6_I3_O)        0.124    18.958 f  dmem/commit_wdata[3]_i_5/O
+                         net (fo=1, unplaced)         1.111    20.069    core/pc_reg/commit_wdata_reg[3]
+                         LUT6 (Prop_lut6_I0_O)        0.124    20.193 f  core/pc_reg/commit_wdata[3]_i_2/O
+                         net (fo=1, unplaced)         0.419    20.612    core/pc_reg/commit_wdata[3]_i_2_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    20.736 r  core/pc_reg/commit_wdata[3]_i_1/O
+                         net (fo=3, unplaced)         0.351    21.087    core/rf/regs_reg_r2_0_31_0_5/DIB1
+                         RAMD32                                       r  core/rf/regs_reg_r2_0_31_0_5/RAMB_D1/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                    125.000   125.000 r  
+                                                      0.000   125.000 r  clk (IN)
+                         net (fo=355, unset)          0.924   125.924    core/rf/regs_reg_r2_0_31_0_5/WCLK
+                         RAMD32                                       r  core/rf/regs_reg_r2_0_31_0_5/RAMB_D1/CLK
+                         clock pessimism              0.000   125.924    
+                         clock uncertainty           -0.035   125.889    
+                         RAMD32 (Setup_ramd32_CLK_I)
+                                                     -0.228   125.661    core/rf/regs_reg_r2_0_31_0_5/RAMB_D1
+  -------------------------------------------------------------------
+                         required time                        125.661    
+                         arrival time                         -21.087    
+  -------------------------------------------------------------------
+                         slack                                104.574    
+
+Slack (MET) :             104.617ns  (required time - arrival time)
+  Source:                 core/pc_reg/pc_reg[28]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@62.500ns period=125.000ns})
+  Destination:            core/rf/regs_reg_r1_0_31_0_5/RAMB/I
+                            (rising edge-triggered cell RAMD32 clocked by core_clk  {rise@0.000ns fall@62.500ns period=125.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            125.000ns  (core_clk rise@125.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        20.114ns  (logic 5.598ns (27.831%)  route 14.516ns (72.169%))
+  Logic Levels:           29  (CARRY4=8 LUT1=1 LUT3=1 LUT4=2 LUT5=4 LUT6=13)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 125.924 - 125.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=355, unset)          0.973     0.973    core/pc_reg/clk
+                         FDRE                                         r  core/pc_reg/pc_reg[28]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.518     1.491 f  core/pc_reg/pc_reg[28]/Q
+                         net (fo=6, unplaced)         0.773     2.264    core/pc_reg/Q[28]
+                         LUT4 (Prop_lut4_I1_O)        0.295     2.559 f  core/pc_reg/stop_reason[0]_i_11/O
+                         net (fo=1, unplaced)         1.111     3.670    core/pc_reg/stop_reason[0]_i_11_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     3.794 f  core/pc_reg/stop_reason[0]_i_5/O
+                         net (fo=49, unplaced)        0.984     4.778    core/pc_reg/imem_access_fault
+                         LUT6 (Prop_lut6_I2_O)        0.124     4.902 r  core/pc_reg/pc[31]_i_17/O
+                         net (fo=1, unplaced)         0.964     5.866    core/pc_reg/pc[31]_i_17_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     5.990 f  core/pc_reg/pc[31]_i_8/O
+                         net (fo=76, unplaced)        0.995     6.985    core/pc_reg/pc[31]_i_8_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124     7.109 r  core/pc_reg/i__carry_i_22/O
+                         net (fo=1, unplaced)         0.902     8.011    core/pc_reg/i__carry_i_22_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     8.135 r  core/pc_reg/i__carry_i_17/O
+                         net (fo=80, unplaced)        0.543     8.678    core/pc_reg/i__carry_i_17_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124     8.802 r  core/pc_reg/mem_reg_0_255_0_0_i_123/O
+                         net (fo=1, unplaced)         0.000     8.802    core/pc_reg/mem_reg_0_255_0_0_i_123_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     9.315 r  core/pc_reg/mem_reg_0_255_0_0_i_102/CO[3]
+                         net (fo=1, unplaced)         0.009     9.324    core/pc_reg/mem_reg_0_255_0_0_i_102_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.441 r  core/pc_reg/mem_reg_0_255_0_0_i_91/CO[3]
+                         net (fo=1, unplaced)         0.000     9.441    core/pc_reg/mem_reg_0_255_0_0_i_91_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.558 r  core/pc_reg/mem_reg_0_255_0_0_i_78/CO[3]
+                         net (fo=1, unplaced)         0.000     9.558    core/pc_reg/mem_reg_0_255_0_0_i_78_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     9.895 f  core/pc_reg/byte_offset_carry_i_43/O[1]
+                         net (fo=1, unplaced)         0.312    10.207    core/pc_reg/alu_unit/data0[13]
+                         LUT3 (Prop_lut3_I2_O)        0.298    10.505 f  core/pc_reg/byte_offset_carry_i_75/O
+                         net (fo=1, unplaced)         0.449    10.954    core/pc_reg/byte_offset_carry_i_75_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    11.078 f  core/pc_reg/byte_offset_carry_i_39/O
+                         net (fo=1, unplaced)         0.449    11.527    core/pc_reg/byte_offset_carry_i_39_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    11.651 f  core/pc_reg/byte_offset_carry_i_16/O
+                         net (fo=1, unplaced)         0.449    12.100    core/pc_reg/byte_offset_carry_i_16_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    12.224 f  core/pc_reg/byte_offset_carry_i_2/O
+                         net (fo=6, unplaced)         0.481    12.705    core/pc_reg/byte_offset_carry__3_i_11_0[10]
+                         LUT1 (Prop_lut1_I0_O)        0.124    12.829 r  core/pc_reg/byte_offset_carry_i_5/O
+                         net (fo=1, unplaced)         0.000    12.829    dmem/S[2]
+                         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380    13.209 r  dmem/byte_offset_carry/CO[3]
+                         net (fo=1, unplaced)         0.009    13.218    dmem/byte_offset_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    13.335 r  dmem/byte_offset_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000    13.335    dmem/byte_offset_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    13.452 r  dmem/byte_offset_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000    13.452    dmem/byte_offset_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    13.708 r  dmem/byte_offset_carry__2/O[2]
+                         net (fo=1, unplaced)         0.905    14.613    dmem/byte_offset[25]
+                         LUT4 (Prop_lut4_I1_O)        0.301    14.914 f  dmem/stop_reason[3]_i_30/O
+                         net (fo=1, unplaced)         0.449    15.363    dmem/stop_reason[3]_i_30_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    15.487 f  dmem/stop_reason[3]_i_26/O
+                         net (fo=1, unplaced)         0.449    15.936    dmem/stop_reason[3]_i_26_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    16.060 f  dmem/stop_reason[3]_i_10/O
+                         net (fo=6, unplaced)         0.481    16.541    core/pc_reg/stop_reason_reg[0]
+                         LUT6 (Prop_lut6_I5_O)        0.124    16.665 f  core/pc_reg/stop_reason[0]_i_3/O
+                         net (fo=1, unplaced)         0.449    17.114    core/pc_reg/stop_reason[0]_i_3_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    17.238 f  core/pc_reg/stop_reason[0]_i_1/O
+                         net (fo=2, unplaced)         0.913    18.151    core/pc_reg/D[0]
+                         LUT6 (Prop_lut6_I2_O)        0.124    18.275 r  core/pc_reg/pc[31]_i_1/O
+                         net (fo=149, unplaced)       0.559    18.834    dmem/pc_en
+                         LUT6 (Prop_lut6_I3_O)        0.124    18.958 f  dmem/commit_wdata[2]_i_5/O
+                         net (fo=1, unplaced)         1.111    20.069    core/pc_reg/commit_wdata_reg[2]
+                         LUT6 (Prop_lut6_I0_O)        0.124    20.193 f  core/pc_reg/commit_wdata[2]_i_2/O
+                         net (fo=1, unplaced)         0.419    20.612    core/pc_reg/commit_wdata[2]_i_2_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    20.736 r  core/pc_reg/commit_wdata[2]_i_1/O
+                         net (fo=3, unplaced)         0.351    21.087    core/rf/regs_reg_r1_0_31_0_5/DIB0
+                         RAMD32                                       r  core/rf/regs_reg_r1_0_31_0_5/RAMB/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                    125.000   125.000 r  
+                                                      0.000   125.000 r  clk (IN)
+                         net (fo=355, unset)          0.924   125.924    core/rf/regs_reg_r1_0_31_0_5/WCLK
+                         RAMD32                                       r  core/rf/regs_reg_r1_0_31_0_5/RAMB/CLK
+                         clock pessimism              0.000   125.924    
+                         clock uncertainty           -0.035   125.889    
+                         RAMD32 (Setup_ramd32_CLK_I)
+                                                     -0.185   125.704    core/rf/regs_reg_r1_0_31_0_5/RAMB
+  -------------------------------------------------------------------
+                         required time                        125.704    
+                         arrival time                         -21.087    
+  -------------------------------------------------------------------
+                         slack                                104.617    
+
+Slack (MET) :             104.617ns  (required time - arrival time)
+  Source:                 core/pc_reg/pc_reg[28]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@62.500ns period=125.000ns})
+  Destination:            core/rf/regs_reg_r2_0_31_0_5/RAMB/I
+                            (rising edge-triggered cell RAMD32 clocked by core_clk  {rise@0.000ns fall@62.500ns period=125.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            125.000ns  (core_clk rise@125.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        20.114ns  (logic 5.598ns (27.831%)  route 14.516ns (72.169%))
+  Logic Levels:           29  (CARRY4=8 LUT1=1 LUT3=1 LUT4=2 LUT5=4 LUT6=13)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 125.924 - 125.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=355, unset)          0.973     0.973    core/pc_reg/clk
+                         FDRE                                         r  core/pc_reg/pc_reg[28]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.518     1.491 f  core/pc_reg/pc_reg[28]/Q
+                         net (fo=6, unplaced)         0.773     2.264    core/pc_reg/Q[28]
+                         LUT4 (Prop_lut4_I1_O)        0.295     2.559 f  core/pc_reg/stop_reason[0]_i_11/O
+                         net (fo=1, unplaced)         1.111     3.670    core/pc_reg/stop_reason[0]_i_11_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     3.794 f  core/pc_reg/stop_reason[0]_i_5/O
+                         net (fo=49, unplaced)        0.984     4.778    core/pc_reg/imem_access_fault
+                         LUT6 (Prop_lut6_I2_O)        0.124     4.902 r  core/pc_reg/pc[31]_i_17/O
+                         net (fo=1, unplaced)         0.964     5.866    core/pc_reg/pc[31]_i_17_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     5.990 f  core/pc_reg/pc[31]_i_8/O
+                         net (fo=76, unplaced)        0.995     6.985    core/pc_reg/pc[31]_i_8_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124     7.109 r  core/pc_reg/i__carry_i_22/O
+                         net (fo=1, unplaced)         0.902     8.011    core/pc_reg/i__carry_i_22_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     8.135 r  core/pc_reg/i__carry_i_17/O
+                         net (fo=80, unplaced)        0.543     8.678    core/pc_reg/i__carry_i_17_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124     8.802 r  core/pc_reg/mem_reg_0_255_0_0_i_123/O
+                         net (fo=1, unplaced)         0.000     8.802    core/pc_reg/mem_reg_0_255_0_0_i_123_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     9.315 r  core/pc_reg/mem_reg_0_255_0_0_i_102/CO[3]
+                         net (fo=1, unplaced)         0.009     9.324    core/pc_reg/mem_reg_0_255_0_0_i_102_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.441 r  core/pc_reg/mem_reg_0_255_0_0_i_91/CO[3]
+                         net (fo=1, unplaced)         0.000     9.441    core/pc_reg/mem_reg_0_255_0_0_i_91_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.558 r  core/pc_reg/mem_reg_0_255_0_0_i_78/CO[3]
+                         net (fo=1, unplaced)         0.000     9.558    core/pc_reg/mem_reg_0_255_0_0_i_78_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     9.895 f  core/pc_reg/byte_offset_carry_i_43/O[1]
+                         net (fo=1, unplaced)         0.312    10.207    core/pc_reg/alu_unit/data0[13]
+                         LUT3 (Prop_lut3_I2_O)        0.298    10.505 f  core/pc_reg/byte_offset_carry_i_75/O
+                         net (fo=1, unplaced)         0.449    10.954    core/pc_reg/byte_offset_carry_i_75_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    11.078 f  core/pc_reg/byte_offset_carry_i_39/O
+                         net (fo=1, unplaced)         0.449    11.527    core/pc_reg/byte_offset_carry_i_39_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    11.651 f  core/pc_reg/byte_offset_carry_i_16/O
+                         net (fo=1, unplaced)         0.449    12.100    core/pc_reg/byte_offset_carry_i_16_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    12.224 f  core/pc_reg/byte_offset_carry_i_2/O
+                         net (fo=6, unplaced)         0.481    12.705    core/pc_reg/byte_offset_carry__3_i_11_0[10]
+                         LUT1 (Prop_lut1_I0_O)        0.124    12.829 r  core/pc_reg/byte_offset_carry_i_5/O
+                         net (fo=1, unplaced)         0.000    12.829    dmem/S[2]
+                         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380    13.209 r  dmem/byte_offset_carry/CO[3]
+                         net (fo=1, unplaced)         0.009    13.218    dmem/byte_offset_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    13.335 r  dmem/byte_offset_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000    13.335    dmem/byte_offset_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    13.452 r  dmem/byte_offset_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000    13.452    dmem/byte_offset_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    13.708 r  dmem/byte_offset_carry__2/O[2]
+                         net (fo=1, unplaced)         0.905    14.613    dmem/byte_offset[25]
+                         LUT4 (Prop_lut4_I1_O)        0.301    14.914 f  dmem/stop_reason[3]_i_30/O
+                         net (fo=1, unplaced)         0.449    15.363    dmem/stop_reason[3]_i_30_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    15.487 f  dmem/stop_reason[3]_i_26/O
+                         net (fo=1, unplaced)         0.449    15.936    dmem/stop_reason[3]_i_26_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    16.060 f  dmem/stop_reason[3]_i_10/O
+                         net (fo=6, unplaced)         0.481    16.541    core/pc_reg/stop_reason_reg[0]
+                         LUT6 (Prop_lut6_I5_O)        0.124    16.665 f  core/pc_reg/stop_reason[0]_i_3/O
+                         net (fo=1, unplaced)         0.449    17.114    core/pc_reg/stop_reason[0]_i_3_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    17.238 f  core/pc_reg/stop_reason[0]_i_1/O
+                         net (fo=2, unplaced)         0.913    18.151    core/pc_reg/D[0]
+                         LUT6 (Prop_lut6_I2_O)        0.124    18.275 r  core/pc_reg/pc[31]_i_1/O
+                         net (fo=149, unplaced)       0.559    18.834    dmem/pc_en
+                         LUT6 (Prop_lut6_I3_O)        0.124    18.958 f  dmem/commit_wdata[2]_i_5/O
+                         net (fo=1, unplaced)         1.111    20.069    core/pc_reg/commit_wdata_reg[2]
+                         LUT6 (Prop_lut6_I0_O)        0.124    20.193 f  core/pc_reg/commit_wdata[2]_i_2/O
+                         net (fo=1, unplaced)         0.419    20.612    core/pc_reg/commit_wdata[2]_i_2_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    20.736 r  core/pc_reg/commit_wdata[2]_i_1/O
+                         net (fo=3, unplaced)         0.351    21.087    core/rf/regs_reg_r2_0_31_0_5/DIB0
+                         RAMD32                                       r  core/rf/regs_reg_r2_0_31_0_5/RAMB/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                    125.000   125.000 r  
+                                                      0.000   125.000 r  clk (IN)
+                         net (fo=355, unset)          0.924   125.924    core/rf/regs_reg_r2_0_31_0_5/WCLK
+                         RAMD32                                       r  core/rf/regs_reg_r2_0_31_0_5/RAMB/CLK
+                         clock pessimism              0.000   125.924    
+                         clock uncertainty           -0.035   125.889    
+                         RAMD32 (Setup_ramd32_CLK_I)
+                                                     -0.185   125.704    core/rf/regs_reg_r2_0_31_0_5/RAMB
+  -------------------------------------------------------------------
+                         required time                        125.704    
+                         arrival time                         -21.087    
+  -------------------------------------------------------------------
+                         slack                                104.617    
+
+Slack (MET) :             104.644ns  (required time - arrival time)
+  Source:                 core/pc_reg/pc_reg[28]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@62.500ns period=125.000ns})
+  Destination:            core/rf/regs_reg_r1_0_31_0_5/RAMA_D1/I
+                            (rising edge-triggered cell RAMD32 clocked by core_clk  {rise@0.000ns fall@62.500ns period=125.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            125.000ns  (core_clk rise@125.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        20.014ns  (logic 5.598ns (27.970%)  route 14.416ns (72.030%))
+  Logic Levels:           29  (CARRY4=8 LUT1=1 LUT3=2 LUT4=2 LUT5=4 LUT6=12)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 125.924 - 125.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=355, unset)          0.973     0.973    core/pc_reg/clk
+                         FDRE                                         r  core/pc_reg/pc_reg[28]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.518     1.491 f  core/pc_reg/pc_reg[28]/Q
+                         net (fo=6, unplaced)         0.773     2.264    core/pc_reg/Q[28]
+                         LUT4 (Prop_lut4_I1_O)        0.295     2.559 f  core/pc_reg/stop_reason[0]_i_11/O
+                         net (fo=1, unplaced)         1.111     3.670    core/pc_reg/stop_reason[0]_i_11_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     3.794 f  core/pc_reg/stop_reason[0]_i_5/O
+                         net (fo=49, unplaced)        0.984     4.778    core/pc_reg/imem_access_fault
+                         LUT6 (Prop_lut6_I2_O)        0.124     4.902 r  core/pc_reg/pc[31]_i_17/O
+                         net (fo=1, unplaced)         0.964     5.866    core/pc_reg/pc[31]_i_17_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     5.990 f  core/pc_reg/pc[31]_i_8/O
+                         net (fo=76, unplaced)        0.995     6.985    core/pc_reg/pc[31]_i_8_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124     7.109 r  core/pc_reg/i__carry_i_22/O
+                         net (fo=1, unplaced)         0.902     8.011    core/pc_reg/i__carry_i_22_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     8.135 r  core/pc_reg/i__carry_i_17/O
+                         net (fo=80, unplaced)        0.543     8.678    core/pc_reg/i__carry_i_17_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124     8.802 r  core/pc_reg/mem_reg_0_255_0_0_i_123/O
+                         net (fo=1, unplaced)         0.000     8.802    core/pc_reg/mem_reg_0_255_0_0_i_123_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     9.315 r  core/pc_reg/mem_reg_0_255_0_0_i_102/CO[3]
+                         net (fo=1, unplaced)         0.009     9.324    core/pc_reg/mem_reg_0_255_0_0_i_102_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.441 r  core/pc_reg/mem_reg_0_255_0_0_i_91/CO[3]
+                         net (fo=1, unplaced)         0.000     9.441    core/pc_reg/mem_reg_0_255_0_0_i_91_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.558 r  core/pc_reg/mem_reg_0_255_0_0_i_78/CO[3]
+                         net (fo=1, unplaced)         0.000     9.558    core/pc_reg/mem_reg_0_255_0_0_i_78_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     9.895 f  core/pc_reg/byte_offset_carry_i_43/O[1]
+                         net (fo=1, unplaced)         0.312    10.207    core/pc_reg/alu_unit/data0[13]
+                         LUT3 (Prop_lut3_I2_O)        0.298    10.505 f  core/pc_reg/byte_offset_carry_i_75/O
+                         net (fo=1, unplaced)         0.449    10.954    core/pc_reg/byte_offset_carry_i_75_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    11.078 f  core/pc_reg/byte_offset_carry_i_39/O
+                         net (fo=1, unplaced)         0.449    11.527    core/pc_reg/byte_offset_carry_i_39_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    11.651 f  core/pc_reg/byte_offset_carry_i_16/O
+                         net (fo=1, unplaced)         0.449    12.100    core/pc_reg/byte_offset_carry_i_16_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    12.224 f  core/pc_reg/byte_offset_carry_i_2/O
+                         net (fo=6, unplaced)         0.481    12.705    core/pc_reg/byte_offset_carry__3_i_11_0[10]
+                         LUT1 (Prop_lut1_I0_O)        0.124    12.829 r  core/pc_reg/byte_offset_carry_i_5/O
+                         net (fo=1, unplaced)         0.000    12.829    dmem/S[2]
+                         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380    13.209 r  dmem/byte_offset_carry/CO[3]
+                         net (fo=1, unplaced)         0.009    13.218    dmem/byte_offset_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    13.335 r  dmem/byte_offset_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000    13.335    dmem/byte_offset_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    13.452 r  dmem/byte_offset_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000    13.452    dmem/byte_offset_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    13.708 r  dmem/byte_offset_carry__2/O[2]
+                         net (fo=1, unplaced)         0.905    14.613    dmem/byte_offset[25]
+                         LUT4 (Prop_lut4_I1_O)        0.301    14.914 f  dmem/stop_reason[3]_i_30/O
+                         net (fo=1, unplaced)         0.449    15.363    dmem/stop_reason[3]_i_30_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    15.487 f  dmem/stop_reason[3]_i_26/O
+                         net (fo=1, unplaced)         0.449    15.936    dmem/stop_reason[3]_i_26_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    16.060 f  dmem/stop_reason[3]_i_10/O
+                         net (fo=6, unplaced)         0.481    16.541    core/pc_reg/stop_reason_reg[0]
+                         LUT6 (Prop_lut6_I5_O)        0.124    16.665 f  core/pc_reg/stop_reason[0]_i_3/O
+                         net (fo=1, unplaced)         0.449    17.114    core/pc_reg/stop_reason[0]_i_3_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    17.238 f  core/pc_reg/stop_reason[0]_i_1/O
+                         net (fo=2, unplaced)         0.913    18.151    core/pc_reg/D[0]
+                         LUT6 (Prop_lut6_I2_O)        0.124    18.275 r  core/pc_reg/pc[31]_i_1/O
+                         net (fo=149, unplaced)       0.559    18.834    core/pc_reg/rst_1[0]
+                         LUT3 (Prop_lut3_I0_O)        0.124    18.958 r  core/pc_reg/commit_wdata[31]_i_5/O
+                         net (fo=44, unplaced)        0.528    19.486    core/pc_reg/rst_0
+                         LUT5 (Prop_lut5_I3_O)        0.124    19.610 f  core/pc_reg/commit_wdata[1]_i_2/O
+                         net (fo=1, unplaced)         0.902    20.512    core/pc_reg/commit_wdata[1]_i_2_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    20.636 r  core/pc_reg/commit_wdata[1]_i_1/O
+                         net (fo=3, unplaced)         0.351    20.987    core/rf/regs_reg_r1_0_31_0_5/DIA1
+                         RAMD32                                       r  core/rf/regs_reg_r1_0_31_0_5/RAMA_D1/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                    125.000   125.000 r  
+                                                      0.000   125.000 r  clk (IN)
+                         net (fo=355, unset)          0.924   125.924    core/rf/regs_reg_r1_0_31_0_5/WCLK
+                         RAMD32                                       r  core/rf/regs_reg_r1_0_31_0_5/RAMA_D1/CLK
+                         clock pessimism              0.000   125.924    
+                         clock uncertainty           -0.035   125.889    
+                         RAMD32 (Setup_ramd32_CLK_I)
+                                                     -0.258   125.631    core/rf/regs_reg_r1_0_31_0_5/RAMA_D1
+  -------------------------------------------------------------------
+                         required time                        125.631    
+                         arrival time                         -20.987    
+  -------------------------------------------------------------------
+                         slack                                104.644    
+
+
+
+

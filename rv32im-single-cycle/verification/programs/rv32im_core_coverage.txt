@@ -1,0 +1,2 @@
+Executed/stopped RV32IM mnemonics: add, addi, and, andi, auipc, beq, bge, bgeu, blt, bltu, bne, div, divu, ebreak, ecall, fence, jal, jalr, lb, lbu, lh, lhu, lui, lw, mul, mulh, mulhsu, mulhu, or, ori, rem, remu, sb, sh, sll, slli, slt, slti, sltiu, sltu, sra, srai, srl, srli, sub, sw, xor, xori
+All six conditional branches exercised taken and untaken.
