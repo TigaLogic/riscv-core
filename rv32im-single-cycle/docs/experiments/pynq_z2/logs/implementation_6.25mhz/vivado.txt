@@ -1,0 +1,1462 @@
+#-----------------------------------------------------------
+# Vivado v2024.1.1 (64-bit)
+# SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+# IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+# SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+# Start of session at: Fri Dec 18 22:48:11 2026
+# Process ID: 202151
+# Current directory: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP
+# Command line: vivado -mode batch -source /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/scripts/implement_pynq_z2.tcl -log vivado.log -journal vivado.jou -tclargs 6.25
+# Log file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/vivado.log
+# Journal file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/vivado.jou
+# Running On        :shane-Alienware-16X-Aurora-AC16251
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.5 LTS
+# Processor Detail  :Intel(R) Core(TM) Ultra 9 275HX
+# CPU Frequency     :2700.032 MHz
+# CPU Physical cores:24
+# CPU Logical cores :24
+# Host memory       :33073 MB
+# Swap memory       :8192 MB
+# Total Virtual     :41266 MB
+# Available Virtual :30036 MB
+#-----------------------------------------------------------
+source /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/scripts/implement_pynq_z2.tcl
+# set arch_dir [file normalize [file join [file dirname [info script]] ..]]
+# set freq_mhz [lindex $argv 0]
+# if {![string is double -strict $freq_mhz] || $freq_mhz <= 0} {
+#     error "CPU frequency in MHz must be positive"
+# }
+# set image [file join $arch_dir verification programs pynq_z2_self_test.hex]
+# create_project pynq_z2 ./project -part xc7z020clg400-1
+# set_property target_language Verilog [current_project]
+# set_property simulator_language Mixed [current_project]
+# set_property source_mgmt_mode None [current_project]
+# add_files -norecurse [list \
+#     [file join $arch_dir rtl core alu_op_pkg.sv] \
+#     [file join $arch_dir rtl core mdu_op_pkg.sv] \
+#     [file join $arch_dir rtl core imm_sel_pkg.sv] \
+#     [file join $arch_dir rtl core decode_ctrl_pkg.sv] \
+#     [file join $arch_dir rtl core core_status_pkg.sv] \
+#     [file join $arch_dir rtl core program_counter.sv] \
+#     [file join $arch_dir rtl core instruction_decoder.sv] \
+#     [file join $arch_dir rtl core rv32im_instruction_decoder.sv] \
+#     [file join $arch_dir rtl core register_file.sv] \
+#     [file join $arch_dir rtl core immediate_generator.sv] \
+#     [file join $arch_dir rtl core alu.sv] \
+#     [file join $arch_dir rtl core mdu.sv] \
+#     [file join $arch_dir rtl core branch_unit.sv] \
+#     [file join $arch_dir rtl core next_pc_logic.sv] \
+#     [file join $arch_dir rtl core load_store_unit.sv] \
+#     [file join $arch_dir rtl core rv32im_core.sv] \
+#     [file join $arch_dir rtl memory instruction_memory.sv] \
+#     [file join $arch_dir rtl memory data_memory.sv] \
+#     [file join $arch_dir rtl top rv32im_system_top.sv] \
+#     [file join $arch_dir rtl top pynq_z2_top.sv] \
+#     $image]
+# set_property file_type {Memory Initialization Files} [get_files $image]
+# set_property top pynq_z2_top [current_fileset]
+# add_files -fileset constrs_1 -norecurse [file join $arch_dir constraints pynq_z2.xdc]
+# create_ip -name clk_wiz -vendor xilinx.com -library ip -module_name pynq_z2_clk_wiz
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/shane/tool/Xilinx/Vivado/2024.1/data/ip'.
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Device 21-9227] Part: xc7z020clg400-1 does not have CEAM library.
+create_ip: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1827.656 ; gain = 401.973 ; free physical = 13972 ; free virtual = 27933
+# set_property -dict [list \
+#     CONFIG.PRIM_IN_FREQ {125.000} \
+#     CONFIG.CLKOUT1_REQUESTED_OUT_FREQ $freq_mhz \
+#     CONFIG.USE_RESET {true} \
+#     CONFIG.RESET_TYPE {ACTIVE_HIGH} \
+#     CONFIG.USE_LOCKED {true}] [get_ips pynq_z2_clk_wiz]
+# generate_target all [get_ips pynq_z2_clk_wiz]
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'pynq_z2_clk_wiz'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'pynq_z2_clk_wiz'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'pynq_z2_clk_wiz'...
+INFO: [IP_Flow 19-1686] Generating 'Implementation' target for IP 'pynq_z2_clk_wiz'...
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'pynq_z2_clk_wiz'...
+# report_property [get_ips pynq_z2_clk_wiz] -file clock_wizard.rpt
+WARNING: [Vivado 12-3672] The is_managed property should only be queried on the file object representing this IP. Use the get_files command to access file objects.
+WARNING: [Vivado 12-3670] The generate_synth_checkpoint property should only be queried on the file object representing this IP. Use the get_files command to access file objects.
+# update_compile_order -fileset sources_1
+# launch_runs synth_1 -jobs 4
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: pynq_z2_clk_wiz
+WARNING: [Vivado 12-7122] Auto Incremental Compile:: No reference checkpoint was found in run synth_1. Auto-incremental flow will not be run, the standard flow will be run instead.
+[Fri Dec 18 22:48:26 2026] Launched pynq_z2_clk_wiz_synth_1...
+Run output will be captured here: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.runs/pynq_z2_clk_wiz_synth_1/runme.log
+[Fri Dec 18 22:48:26 2026] Launched synth_1...
+Run output will be captured here: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.runs/synth_1/runme.log
+# wait_on_run synth_1
+[Fri Dec 18 22:48:26 2026] Waiting for synth_1 to finish...
+
+*** Running vivado
+    with args -log pynq_z2_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source pynq_z2_top.tcl
+
+
+****** Vivado v2024.1.1 (64-bit)
+  **** SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+  **** IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+  **** SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+  **** Start of session at: Fri Dec 18 22:49:07 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source pynq_z2_top.tcl -notrace
+Command: synth_design -top pynq_z2_top -part xc7z020clg400-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Device 21-9227] Part: xc7z020clg400-1 does not have CEAM library.
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 206220
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2158.984 ; gain = 413.633 ; free physical = 12380 ; free virtual = 26345
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'pynq_z2_top' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/top/pynq_z2_top.sv:5]
+INFO: [Synth 8-6157] synthesizing module 'pynq_z2_clk_wiz' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.runs/synth_1/.Xil/Vivado-205894-shane-Alienware-16X-Aurora-AC16251/realtime/pynq_z2_clk_wiz_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'pynq_z2_clk_wiz' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.runs/synth_1/.Xil/Vivado-205894-shane-Alienware-16X-Aurora-AC16251/realtime/pynq_z2_clk_wiz_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'rv32im_system_top' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/top/rv32im_system_top.sv:4]
+	Parameter IMEM_INIT_FILE bound to: pynq_z2_self_test.hex - type: string 
+	Parameter DMEM_BASE_ADDR bound to: 4096 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'rv32im_core' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/rv32im_core.sv:4]
+	Parameter RESET_VECTOR bound to: 0 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'program_counter' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/program_counter.sv:4]
+	Parameter RESET_VECTOR bound to: 0 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'program_counter' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/program_counter.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'rv32im_instruction_decoder' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/rv32im_instruction_decoder.sv:5]
+INFO: [Synth 8-6157] synthesizing module 'instruction_decoder' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/instruction_decoder.sv:4]
+INFO: [Synth 8-226] default block is never used [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/instruction_decoder.sv:147]
+INFO: [Synth 8-6155] done synthesizing module 'instruction_decoder' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/instruction_decoder.sv:4]
+INFO: [Synth 8-226] default block is never used [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/rv32im_instruction_decoder.sv:47]
+INFO: [Synth 8-6155] done synthesizing module 'rv32im_instruction_decoder' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/rv32im_instruction_decoder.sv:5]
+INFO: [Synth 8-6157] synthesizing module 'register_file' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/register_file.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'register_file' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/register_file.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'immediate_generator' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/immediate_generator.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'immediate_generator' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/immediate_generator.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'alu' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/alu.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'alu' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/alu.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'mdu' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/mdu.sv:4]
+INFO: [Synth 8-226] default block is never used [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/mdu.sv:66]
+INFO: [Synth 8-6155] done synthesizing module 'mdu' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/mdu.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'branch_unit' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/branch_unit.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'branch_unit' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/branch_unit.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'next_pc_logic' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/next_pc_logic.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'next_pc_logic' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/next_pc_logic.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'load_store_unit' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/load_store_unit.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'load_store_unit' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/load_store_unit.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'rv32im_core' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/rv32im_core.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'instruction_memory' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/memory/instruction_memory.sv:5]
+	Parameter DEPTH_WORDS bound to: 256 - type: integer 
+	Parameter BASE_ADDR bound to: 0 - type: integer 
+	Parameter INIT_FILE bound to: pynq_z2_self_test.hex - type: string 
+INFO: [Synth 8-3876] $readmem data file 'pynq_z2_self_test.hex' is read successfully [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/memory/instruction_memory.sv:46]
+INFO: [Synth 8-6155] done synthesizing module 'instruction_memory' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/memory/instruction_memory.sv:5]
+INFO: [Synth 8-6157] synthesizing module 'data_memory' [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/memory/data_memory.sv:4]
+	Parameter DEPTH_WORDS bound to: 256 - type: integer 
+	Parameter BASE_ADDR bound to: 4096 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'data_memory' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/memory/data_memory.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'rv32im_system_top' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/top/rv32im_system_top.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'pynq_z2_top' (0#1) [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/top/pynq_z2_top.sv:5]
+WARNING: [Synth 8-7129] Port alu_result[0] in module next_pc_logic is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[6] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[5] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[4] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[3] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[2] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[1] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[0] in module immediate_generator is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2251.953 ; gain = 506.602 ; free physical = 12271 ; free virtual = 26239
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2266.797 ; gain = 521.445 ; free physical = 12271 ; free virtual = 26239
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2266.797 ; gain = 521.445 ; free physical = 12271 ; free virtual = 26239
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2270.797 ; gain = 0.000 ; free physical = 12275 ; free virtual = 26244
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz/pynq_z2_clk_wiz_in_context.xdc] for cell 'clocking_unit'
+Finished Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz/pynq_z2_clk_wiz_in_context.xdc] for cell 'clocking_unit'
+Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/constraints/pynq_z2.xdc]
+Finished Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/constraints/pynq_z2.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/constraints/pynq_z2.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/pynq_z2_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/pynq_z2_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2417.578 ; gain = 0.000 ; free physical = 12271 ; free virtual = 26237
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2417.578 ; gain = 0.000 ; free physical = 12271 ; free virtual = 26237
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2417.578 ; gain = 672.227 ; free physical = 12313 ; free virtual = 26277
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2425.582 ; gain = 680.230 ; free physical = 12313 ; free virtual = 26277
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property IO_BUFFER_TYPE = NONE for sysclk. (constraint file  /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz/pynq_z2_clk_wiz_in_context.xdc, line 3).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for sysclk. (constraint file  /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz/pynq_z2_clk_wiz_in_context.xdc, line 4).
+Applied set_property KEEP_HIERARCHY = SOFT for clocking_unit. (constraint file  auto generated constraint).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2425.582 ; gain = 680.230 ; free physical = 12316 ; free virtual = 26281
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 2425.582 ; gain = 680.230 ; free physical = 12319 ; free virtual = 26286
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   64 Bit       Adders := 1     
+	   3 Input   33 Bit       Adders := 1     
+	   2 Input   32 Bit       Adders := 8     
+	   3 Input   32 Bit       Adders := 2     
+	   3 Input   31 Bit       Adders := 1     
+	   3 Input   30 Bit       Adders := 1     
+	   3 Input   29 Bit       Adders := 1     
+	   3 Input   28 Bit       Adders := 1     
+	   3 Input   27 Bit       Adders := 1     
+	   3 Input   26 Bit       Adders := 1     
+	   3 Input   25 Bit       Adders := 1     
+	   3 Input   24 Bit       Adders := 1     
+	   3 Input   23 Bit       Adders := 1     
+	   3 Input   22 Bit       Adders := 1     
+	   3 Input   21 Bit       Adders := 1     
+	   3 Input   20 Bit       Adders := 1     
+	   3 Input   19 Bit       Adders := 1     
+	   3 Input   18 Bit       Adders := 1     
+	   3 Input   17 Bit       Adders := 1     
+	   3 Input   16 Bit       Adders := 1     
+	   3 Input   15 Bit       Adders := 1     
+	   3 Input   14 Bit       Adders := 1     
+	   3 Input   13 Bit       Adders := 1     
+	   3 Input   12 Bit       Adders := 1     
+	   3 Input   11 Bit       Adders := 1     
+	   3 Input   10 Bit       Adders := 1     
+	   3 Input    9 Bit       Adders := 1     
+	   3 Input    8 Bit       Adders := 1     
+	   3 Input    7 Bit       Adders := 1     
+	   3 Input    6 Bit       Adders := 1     
+	   3 Input    5 Bit       Adders := 1     
+	   3 Input    4 Bit       Adders := 1     
+	   3 Input    3 Bit       Adders := 1     
+	   3 Input    2 Bit       Adders := 1     
++---XORs : 
+	   2 Input     32 Bit         XORs := 1     
+	   2 Input      1 Bit         XORs := 2     
++---Registers : 
+	               32 Bit    Registers := 5     
+	                5 Bit    Registers := 1     
+	                4 Bit    Registers := 1     
+	                3 Bit    Registers := 2     
+	                1 Bit    Registers := 6     
++---RAMs : 
+	               8K Bit	(256 X 32 bit)          RAMs := 1     
+	             1024 Bit	(32 X 32 bit)          RAMs := 1     
++---Muxes : 
+	   2 Input   32 Bit        Muxes := 27    
+	   4 Input   32 Bit        Muxes := 3     
+	   2 Input   31 Bit        Muxes := 1     
+	   2 Input   30 Bit        Muxes := 1     
+	   2 Input   29 Bit        Muxes := 1     
+	   2 Input   28 Bit        Muxes := 1     
+	   2 Input   27 Bit        Muxes := 1     
+	   2 Input   26 Bit        Muxes := 1     
+	   2 Input   25 Bit        Muxes := 1     
+	   2 Input   24 Bit        Muxes := 1     
+	   2 Input   23 Bit        Muxes := 1     
+	   2 Input   22 Bit        Muxes := 1     
+	   2 Input   21 Bit        Muxes := 1     
+	   2 Input   20 Bit        Muxes := 1     
+	   2 Input   19 Bit        Muxes := 1     
+	   2 Input   18 Bit        Muxes := 1     
+	   2 Input   17 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 2     
+	   2 Input   15 Bit        Muxes := 1     
+	   2 Input   14 Bit        Muxes := 1     
+	   2 Input   13 Bit        Muxes := 1     
+	   2 Input   12 Bit        Muxes := 1     
+	   2 Input   11 Bit        Muxes := 1     
+	   2 Input   10 Bit        Muxes := 1     
+	   2 Input    9 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 2     
+	   4 Input    8 Bit        Muxes := 1     
+	   2 Input    7 Bit        Muxes := 1     
+	   2 Input    6 Bit        Muxes := 1     
+	   2 Input    5 Bit        Muxes := 2     
+	   2 Input    4 Bit        Muxes := 3     
+	   5 Input    4 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 2     
+	   2 Input    2 Bit        Muxes := 6     
+	   2 Input    1 Bit        Muxes := 18    
+	   3 Input    1 Bit        Muxes := 1     
+	   4 Input    1 Bit        Muxes := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+DSP Report: Generating DSP product, operation Mode is: A*B.
+DSP Report: operator product is absorbed into DSP product.
+DSP Report: operator product is absorbed into DSP product.
+DSP Report: Generating DSP product, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator product is absorbed into DSP product.
+DSP Report: operator product is absorbed into DSP product.
+DSP Report: Generating DSP product, operation Mode is: A*B.
+DSP Report: operator product is absorbed into DSP product.
+DSP Report: operator product is absorbed into DSP product.
+DSP Report: Generating DSP product, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator product is absorbed into DSP product.
+DSP Report: operator product is absorbed into DSP product.
+WARNING: [Synth 8-7129] Port alu_result[0] in module next_pc_logic is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[6] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[5] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[4] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[3] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[2] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[1] in module immediate_generator is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instr[0] in module immediate_generator is either unconnected or has no load
+INFO: [Synth 8-6851] RAM (system/dmem/mem_reg) has partial Byte Wide Write Enable pattern, however no output register found in fanout of RAM. Recommended to use supported Byte Wide Write Enable template. 
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:33 ; elapsed = 00:00:34 . Memory (MB): peak = 2425.582 ; gain = 680.230 ; free physical = 12278 ; free virtual = 26253
+---------------------------------------------------------------------------------
+ Sort Area is  product_0 : 0 0 : 2701 5008 : Used 1 time 0
+ Sort Area is  product_0 : 0 1 : 2307 5008 : Used 1 time 0
+ Sort Area is  product_3 : 0 0 : 2304 4330 : Used 1 time 0
+ Sort Area is  product_3 : 0 1 : 2026 4330 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++-------------------+------------+---------------+----------------+
+|Module Name        | RTL Object | Depth x Width | Implemented As | 
++-------------------+------------+---------------+----------------+
+|instruction_memory | rom        | 256x31        | LUT            | 
+|pynq_z2_top        | p_0_out    | 256x31        | LUT            | 
++-------------------+------------+---------------+----------------+
+
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++-----------------+---------------------+-----------+----------------------+-----------------+
+|Module Name      | RTL Object          | Inference | Size (Depth x Width) | Primitives      | 
++-----------------+---------------------+-----------+----------------------+-----------------+
+|\system/core /rf | regs_reg            | Implied   | 32 x 32              | RAM32M x 12     | 
+|pynq_z2_top      | system/dmem/mem_reg | Implied   | 256 x 32             | RAM256X1S x 32  | 
++-----------------+---------------------+-----------+----------------------+-----------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping    | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|mdu         | A*B            | 18     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|mdu         | (PCIN>>17)+A*B | 16     | 16     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|mdu         | A*B            | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|mdu         | (PCIN>>17)+A*B | 18     | 16     | -      | -      | 47     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:39 ; elapsed = 00:00:40 . Memory (MB): peak = 2425.582 ; gain = 680.230 ; free physical = 12282 ; free virtual = 26256
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:52 ; elapsed = 00:00:52 . Memory (MB): peak = 2527.598 ; gain = 782.246 ; free physical = 12169 ; free virtual = 26144
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++-----------------+---------------------+-----------+----------------------+-----------------+
+|Module Name      | RTL Object          | Inference | Size (Depth x Width) | Primitives      | 
++-----------------+---------------------+-----------+----------------------+-----------------+
+|\system/core /rf | regs_reg            | Implied   | 32 x 32              | RAM32M x 12     | 
+|pynq_z2_top      | system/dmem/mem_reg | Implied   | 256 x 32             | RAM256X1S x 32  | 
++-----------------+---------------------+-----------+----------------------+-----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:53 ; elapsed = 00:00:54 . Memory (MB): peak = 2576.605 ; gain = 831.254 ; free physical = 12112 ; free virtual = 26086
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:56 ; elapsed = 00:00:57 . Memory (MB): peak = 2588.480 ; gain = 843.129 ; free physical = 12093 ; free virtual = 26070
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:56 ; elapsed = 00:00:57 . Memory (MB): peak = 2588.480 ; gain = 843.129 ; free physical = 12093 ; free virtual = 26070
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:56 ; elapsed = 00:00:57 . Memory (MB): peak = 2588.480 ; gain = 843.129 ; free physical = 12097 ; free virtual = 26071
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:56 ; elapsed = 00:00:57 . Memory (MB): peak = 2588.480 ; gain = 843.129 ; free physical = 12097 ; free virtual = 26071
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:57 ; elapsed = 00:00:57 . Memory (MB): peak = 2588.480 ; gain = 843.129 ; free physical = 12097 ; free virtual = 26071
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:57 ; elapsed = 00:00:57 . Memory (MB): peak = 2588.480 ; gain = 843.129 ; free physical = 12097 ; free virtual = 26071
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping  | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|mdu         | A*B          | 17     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|mdu         | PCIN>>17+A*B | 30     | 18     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|mdu         | A*B          | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|mdu         | PCIN>>17+A*B | 17     | 18     | -      | -      | 47     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++------+----------------+----------+
+|      |BlackBox name   |Instances |
++------+----------------+----------+
+|1     |pynq_z2_clk_wiz |         1|
++------+----------------+----------+
+
+Report Cell Usage: 
++------+----------------+------+
+|      |Cell            |Count |
++------+----------------+------+
+|1     |pynq_z2_clk_wiz |     1|
+|2     |CARRY4          |   256|
+|3     |DSP48E1         |     4|
+|4     |LUT1            |   107|
+|5     |LUT2            |   529|
+|6     |LUT3            |   259|
+|7     |LUT4            |   510|
+|8     |LUT5            |   663|
+|9     |LUT6            |  1036|
+|10    |MUXF7           |    28|
+|11    |MUXF8           |     1|
+|12    |RAM256X1S       |    32|
+|13    |RAM32M          |    10|
+|14    |RAM32X1D        |     4|
+|15    |FDPE            |     6|
+|16    |FDRE            |    91|
+|17    |IBUF            |     1|
+|18    |OBUF            |     4|
++------+----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:57 ; elapsed = 00:00:57 . Memory (MB): peak = 2588.480 ; gain = 843.129 ; free physical = 12097 ; free virtual = 26071
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 9 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:55 ; elapsed = 00:00:56 . Memory (MB): peak = 2588.480 ; gain = 692.348 ; free physical = 12097 ; free virtual = 26070
+Synthesis Optimization Complete : Time (s): cpu = 00:00:57 ; elapsed = 00:00:58 . Memory (MB): peak = 2588.488 ; gain = 843.129 ; free physical = 12097 ; free virtual = 26070
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2588.488 ; gain = 0.000 ; free physical = 12396 ; free virtual = 26370
+INFO: [Netlist 29-17] Analyzing 335 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2644.508 ; gain = 0.000 ; free physical = 12403 ; free virtual = 26374
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 46 instances were transformed.
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 32 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 10 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
+
+Synth Design complete | Checksum: 46b67509
+INFO: [Common 17-83] Releasing license: Synthesis
+53 Infos, 17 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:05 ; elapsed = 00:01:04 . Memory (MB): peak = 2644.508 ; gain = 1218.762 ; free physical = 12398 ; free virtual = 26372
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1978.026; main = 1693.609; forked = 352.943
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3569.062; main = 2644.512; forked = 1041.461
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2668.520 ; gain = 0.000 ; free physical = 12398 ; free virtual = 26372
+INFO: [Common 17-1381] The checkpoint '/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.runs/synth_1/pynq_z2_top.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file pynq_z2_top_utilization_synth.rpt -pb pynq_z2_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Fri Dec 18 22:50:19 2026...
+[Fri Dec 18 22:50:23 2026] synth_1 finished
+wait_on_runs: Time (s): cpu = 00:01:54 ; elapsed = 00:01:57 . Memory (MB): peak = 1852.676 ; gain = 0.000 ; free physical = 13953 ; free virtual = 27920
+# if {[get_property PROGRESS [get_runs synth_1]] ne "100%"} {
+#     error "Synthesis did not complete"
+# }
+# open_run synth_1
+Design is defaulting to impl run constrset: constrs_1
+Design is defaulting to synth run part: xc7z020clg400-1
+INFO: [Project 1-454] Reading design checkpoint '/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz.dcp' for cell 'clocking_unit'
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 1884.406 ; gain = 0.000 ; free physical = 13941 ; free virtual = 27908
+INFO: [Netlist 29-17] Analyzing 336 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2024.1.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz_board.xdc] for cell 'clocking_unit/inst'
+Finished Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz_board.xdc] for cell 'clocking_unit/inst'
+Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz.xdc] for cell 'clocking_unit/inst'
+INFO: [Timing 38-35] Done setting XDC timing constraints. [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz.xdc:54]
+INFO: [Timing 38-2] Deriving generated clocks [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz.xdc:54]
+get_clocks: Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 2540.910 ; gain = 533.797 ; free physical = 13428 ; free virtual = 27394
+Finished Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz.xdc] for cell 'clocking_unit/inst'
+Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/constraints/pynq_z2.xdc]
+Finished Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/constraints/pynq_z2.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2540.910 ; gain = 0.000 ; free physical = 13428 ; free virtual = 27394
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 46 instances were transformed.
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 32 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 10 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
+
+open_run: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2540.910 ; gain = 688.234 ; free physical = 13428 ; free virtual = 27394
+# report_utilization -file synthesis_utilization.rpt
+# report_timing_summary -report_unconstrained -file synthesis_timing.rpt
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+# close_design
+# launch_runs impl_1 -to_step route_design -jobs 4
+[Fri Dec 18 22:50:31 2026] Launched impl_1...
+Run output will be captured here: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.runs/impl_1/runme.log
+# wait_on_run impl_1
+[Fri Dec 18 22:50:31 2026] Waiting for impl_1 to finish...
+
+*** Running vivado
+    with args -log pynq_z2_top.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source pynq_z2_top.tcl -notrace
+
+
+****** Vivado v2024.1.1 (64-bit)
+  **** SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+  **** IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+  **** SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+  **** Start of session at: Fri Dec 18 22:50:34 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source pynq_z2_top.tcl -notrace
+Command: link_design -top pynq_z2_top -part xc7z020clg400-1
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Device 21-9227] Part: xc7z020clg400-1 does not have CEAM library.
+INFO: [Project 1-454] Reading design checkpoint '/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz.dcp' for cell 'clocking_unit'
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 1765.422 ; gain = 0.000 ; free physical = 12617 ; free virtual = 26584
+INFO: [Netlist 29-17] Analyzing 336 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2024.1.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz_board.xdc] for cell 'clocking_unit/inst'
+Finished Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz_board.xdc] for cell 'clocking_unit/inst'
+Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz.xdc] for cell 'clocking_unit/inst'
+INFO: [Timing 38-35] Done setting XDC timing constraints. [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz.xdc:54]
+INFO: [Timing 38-2] Deriving generated clocks [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz.xdc:54]
+get_clocks: Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 2450.809 ; gain = 533.797 ; free physical = 12064 ; free virtual = 26031
+Finished Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz.xdc] for cell 'clocking_unit/inst'
+Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/constraints/pynq_z2.xdc]
+Finished Parsing XDC File [/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/constraints/pynq_z2.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2450.809 ; gain = 0.000 ; free physical = 12064 ; free virtual = 26031
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 46 instances were transformed.
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 32 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 10 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
+
+11 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 2450.809 ; gain = 1060.723 ; free physical = 12064 ; free virtual = 26031
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:00.99 ; elapsed = 00:00:00.61 . Memory (MB): peak = 2514.840 ; gain = 64.031 ; free physical = 12032 ; free virtual = 25999
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: dc121839
+
+Time (s): cpu = 00:00:00.21 ; elapsed = 00:00:00.12 . Memory (MB): peak = 2514.840 ; gain = 0.000 ; free physical = 12029 ; free virtual = 25999
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: dc121839
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11746 ; free virtual = 25713
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: dc121839
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11746 ; free virtual = 25713
+Phase 1 Initialization | Checksum: dc121839
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11746 ; free virtual = 25713
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Timer Update
+Phase 2.1 Timer Update | Checksum: dc121839
+
+Time (s): cpu = 00:00:00.17 ; elapsed = 00:00:00.11 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+
+Phase 2.2 Timing Data Collection
+Phase 2.2 Timing Data Collection | Checksum: dc121839
+
+Time (s): cpu = 00:00:00.18 ; elapsed = 00:00:00.12 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+Phase 2 Timer Update And Timing Data Collection | Checksum: dc121839
+
+Time (s): cpu = 00:00:00.18 ; elapsed = 00:00:00.12 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+
+Phase 3 Retarget
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-1566] Pulled 52 inverters resulting in an inversion of 1311 pins
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: bd77c31e
+
+Time (s): cpu = 00:00:00.35 ; elapsed = 00:00:00.22 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+Retarget | Checksum: bd77c31e
+INFO: [Opt 31-389] Phase Retarget created 0 cells and removed 52 cells
+INFO: [Opt 31-1021] In phase Retarget, 1 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: f3c17b02
+
+Time (s): cpu = 00:00:00.37 ; elapsed = 00:00:00.24 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+Constant propagation | Checksum: f3c17b02
+INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 0 cells
+
+Phase 5 Sweep
+Phase 5 Sweep | Checksum: 815e3be6
+
+Time (s): cpu = 00:00:00.4 ; elapsed = 00:00:00.26 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+Sweep | Checksum: 815e3be6
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 0 cells
+
+Phase 6 BUFG optimization
+Phase 6 BUFG optimization | Checksum: 815e3be6
+
+Time (s): cpu = 00:00:00.44 ; elapsed = 00:00:00.29 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+BUFG optimization | Checksum: 815e3be6
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 815e3be6
+
+Time (s): cpu = 00:00:00.45 ; elapsed = 00:00:00.29 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+Shift Register Optimization | Checksum: 815e3be6
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 815e3be6
+
+Time (s): cpu = 00:00:00.45 ; elapsed = 00:00:00.29 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+Post Processing Netlist | Checksum: 815e3be6
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 16b8ca0bd
+
+Time (s): cpu = 00:00:00.57 ; elapsed = 00:00:00.35 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 16b8ca0bd
+
+Time (s): cpu = 00:00:00.57 ; elapsed = 00:00:00.36 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+Phase 9 Finalization | Checksum: 16b8ca0bd
+
+Time (s): cpu = 00:00:00.57 ; elapsed = 00:00:00.36 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |               0  |              52  |                                              1  |
+|  Constant propagation         |               0  |               0  |                                              0  |
+|  Sweep                        |               0  |               0  |                                              0  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                              0  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 16b8ca0bd
+
+Time (s): cpu = 00:00:00.57 ; elapsed = 00:00:00.36 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+Ending Power Optimization Task | Checksum: 16b8ca0bd
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 16b8ca0bd
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+Ending Netlist Obfuscation Task | Checksum: 16b8ca0bd
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2807.535 ; gain = 0.000 ; free physical = 11740 ; free virtual = 25707
+INFO: [Common 17-83] Releasing license: Implementation
+31 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+INFO: [Vivado 12-24828] Executing command : report_drc -file pynq_z2_top_drc_opted.rpt -pb pynq_z2_top_drc_opted.pb -rpx pynq_z2_top_drc_opted.rpx
+Command: report_drc -file pynq_z2_top_drc_opted.rpt -pb pynq_z2_top_drc_opted.pb -rpx pynq_z2_top_drc_opted.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.runs/impl_1/pynq_z2_top_drc_opted.rpt.
+report_drc completed successfully
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2842.520 ; gain = 0.000 ; free physical = 11724 ; free virtual = 25691
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2842.520 ; gain = 0.000 ; free physical = 11724 ; free virtual = 25691
+Writing XDEF routing.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2842.520 ; gain = 0.000 ; free physical = 11723 ; free virtual = 25690
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.03 . Memory (MB): peak = 2842.520 ; gain = 0.000 ; free physical = 11723 ; free virtual = 25690
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2842.520 ; gain = 0.000 ; free physical = 11723 ; free virtual = 25690
+Wrote Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2842.520 ; gain = 0.000 ; free physical = 11722 ; free virtual = 25690
+Write Physdb Complete: Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.04 . Memory (MB): peak = 2842.520 ; gain = 0.000 ; free physical = 11722 ; free virtual = 25690
+INFO: [Common 17-1381] The checkpoint '/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.runs/impl_1/pynq_z2_top_opt.dcp' has been generated.
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 8 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2842.520 ; gain = 0.000 ; free physical = 11678 ; free virtual = 25646
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: c5e7c691
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2842.520 ; gain = 0.000 ; free physical = 11678 ; free virtual = 25646
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2842.520 ; gain = 0.000 ; free physical = 11678 ; free virtual = 25646
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 125a7274d
+
+Time (s): cpu = 00:00:00.52 ; elapsed = 00:00:00.26 . Memory (MB): peak = 2842.520 ; gain = 0.000 ; free physical = 11678 ; free virtual = 25648
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 1f74f1820
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.84 . Memory (MB): peak = 2849.547 ; gain = 7.027 ; free physical = 11677 ; free virtual = 25647
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 1f74f1820
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.84 . Memory (MB): peak = 2849.547 ; gain = 7.027 ; free physical = 11677 ; free virtual = 25647
+Phase 1 Placer Initialization | Checksum: 1f74f1820
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.85 . Memory (MB): peak = 2849.547 ; gain = 7.027 ; free physical = 11677 ; free virtual = 25647
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+Phase 2.1 Floorplanning | Checksum: 18dd0941d
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2849.547 ; gain = 7.027 ; free physical = 11707 ; free virtual = 25677
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: 1831a1f4a
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2849.547 ; gain = 7.027 ; free physical = 11718 ; free virtual = 25688
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: 1831a1f4a
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2849.547 ; gain = 7.027 ; free physical = 11718 ; free virtual = 25688
+
+Phase 2.4 Global Placement Core
+
+Phase 2.4.1 UpdateTiming Before Physical Synthesis
+Phase 2.4.1 UpdateTiming Before Physical Synthesis | Checksum: d2e2a769
+
+Time (s): cpu = 00:00:10 ; elapsed = 00:00:03 . Memory (MB): peak = 2849.547 ; gain = 7.027 ; free physical = 11745 ; free virtual = 25713
+
+Phase 2.4.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 0 LUTNM shape to break, 238 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 0, two critical 0, total 0, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 102 nets or LUTs. Breaked 0 LUT, combined 102 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-670] No setup violation found.  DSP Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register to Pipeline Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  BRAM Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  URAM Register Optimization was not performed.
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2849.547 ; gain = 0.000 ; free physical = 11742 ; free virtual = 25710
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |            0  |            102  |                   102  |           0  |           1  |  00:00:00  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |            0  |            102  |                   102  |           0  |           4  |  00:00:00  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.4.2 Physical Synthesis In Placer | Checksum: 15546e48d
+
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:04 . Memory (MB): peak = 2849.547 ; gain = 7.027 ; free physical = 11738 ; free virtual = 25707
+Phase 2.4 Global Placement Core | Checksum: 1292e9b9b
+
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:04 . Memory (MB): peak = 2849.547 ; gain = 7.027 ; free physical = 11739 ; free virtual = 25707
+Phase 2 Global Placement | Checksum: 1292e9b9b
+
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:04 . Memory (MB): peak = 2849.547 ; gain = 7.027 ; free physical = 11739 ; free virtual = 25707
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 7ae24a97
+
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:04 . Memory (MB): peak = 2849.547 ; gain = 7.027 ; free physical = 11739 ; free virtual = 25707
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 19d977b14
+
+Time (s): cpu = 00:00:13 ; elapsed = 00:00:05 . Memory (MB): peak = 2849.547 ; gain = 7.027 ; free physical = 11735 ; free virtual = 25703
+
+Phase 3.3 Area Swap Optimization
+Phase 3.3 Area Swap Optimization | Checksum: 170d81f65
+
+Time (s): cpu = 00:00:13 ; elapsed = 00:00:05 . Memory (MB): peak = 2849.547 ; gain = 7.027 ; free physical = 11735 ; free virtual = 25703
+
+Phase 3.4 Pipeline Register Optimization
+Phase 3.4 Pipeline Register Optimization | Checksum: 170d81f65
+
+Time (s): cpu = 00:00:13 ; elapsed = 00:00:05 . Memory (MB): peak = 2849.547 ; gain = 7.027 ; free physical = 11735 ; free virtual = 25703
+
+Phase 3.5 Small Shape Detail Placement
+Phase 3.5 Small Shape Detail Placement | Checksum: 17f65adf8
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:06 . Memory (MB): peak = 2857.551 ; gain = 15.031 ; free physical = 11719 ; free virtual = 25687
+
+Phase 3.6 Re-assign LUT pins
+Phase 3.6 Re-assign LUT pins | Checksum: cffea498
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:06 . Memory (MB): peak = 2857.551 ; gain = 15.031 ; free physical = 11717 ; free virtual = 25686
+
+Phase 3.7 Pipeline Register Optimization
+Phase 3.7 Pipeline Register Optimization | Checksum: cffea498
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:06 . Memory (MB): peak = 2857.551 ; gain = 15.031 ; free physical = 11717 ; free virtual = 25686
+Phase 3 Detail Placement | Checksum: cffea498
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:06 . Memory (MB): peak = 2857.551 ; gain = 15.031 ; free physical = 11717 ; free virtual = 25686
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 73d5bb5f
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=21.020 | TNS=0.000 |
+Phase 1 Physical Synthesis Initialization | Checksum: bedd7a6d
+
+Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.09 . Memory (MB): peak = 2857.551 ; gain = 0.000 ; free physical = 11714 ; free virtual = 25683
+INFO: [Place 46-56] BUFG insertion identified 0 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 0, Skipped due to Timing Degradation: 0, Skipped due to netlist editing failed: 0.
+Ending Physical Synthesis Task | Checksum: 1130d3372
+
+Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.11 . Memory (MB): peak = 2857.551 ; gain = 0.000 ; free physical = 11714 ; free virtual = 25683
+Phase 4.1.1.1 BUFG Insertion | Checksum: 73d5bb5f
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:06 . Memory (MB): peak = 2857.551 ; gain = 15.031 ; free physical = 11712 ; free virtual = 25680
+
+Phase 4.1.1.2 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=21.020. For the most accurate timing information please run report_timing.
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: d3566f1a
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:06 . Memory (MB): peak = 2857.551 ; gain = 15.031 ; free physical = 11712 ; free virtual = 25680
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:06 . Memory (MB): peak = 2857.551 ; gain = 15.031 ; free physical = 11712 ; free virtual = 25680
+Phase 4.1 Post Commit Optimization | Checksum: d3566f1a
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:06 . Memory (MB): peak = 2857.551 ; gain = 15.031 ; free physical = 11712 ; free virtual = 25680
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: d3566f1a
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:06 . Memory (MB): peak = 2857.551 ; gain = 15.031 ; free physical = 11712 ; free virtual = 25680
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ____________________________________________________
+|           | Global Congestion | Short Congestion  |
+| Direction | Region Size       | Region Size       |
+|___________|___________________|___________________|
+|      North|                1x1|                2x2|
+|___________|___________________|___________________|
+|      South|                1x1|                2x2|
+|___________|___________________|___________________|
+|       East|                1x1|                1x1|
+|___________|___________________|___________________|
+|       West|                1x1|                1x1|
+|___________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: d3566f1a
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:06 . Memory (MB): peak = 2857.551 ; gain = 15.031 ; free physical = 11712 ; free virtual = 25680
+Phase 4.3 Placer Reporting | Checksum: d3566f1a
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:06 . Memory (MB): peak = 2857.551 ; gain = 15.031 ; free physical = 11712 ; free virtual = 25680
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2857.551 ; gain = 0.000 ; free physical = 11712 ; free virtual = 25680
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:06 . Memory (MB): peak = 2857.551 ; gain = 15.031 ; free physical = 11712 ; free virtual = 25680
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: fff8c900
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:06 . Memory (MB): peak = 2857.551 ; gain = 15.031 ; free physical = 11712 ; free virtual = 25680
+Ending Placer Task | Checksum: 9a0ab32c
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:06 . Memory (MB): peak = 2857.551 ; gain = 15.031 ; free physical = 11712 ; free virtual = 25680
+66 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:00:17 ; elapsed = 00:00:08 . Memory (MB): peak = 2857.551 ; gain = 15.031 ; free physical = 11712 ; free virtual = 25680
+INFO: [Vivado 12-24838] Running report commands "report_control_sets, report_io, report_utilization" in parallel.
+Running report generation with 3 threads.
+INFO: [Vivado 12-24828] Executing command : report_control_sets -verbose -file pynq_z2_top_control_sets_placed.rpt
+report_control_sets: Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.11 . Memory (MB): peak = 2857.551 ; gain = 0.000 ; free physical = 11688 ; free virtual = 25656
+INFO: [Vivado 12-24828] Executing command : report_utilization -file pynq_z2_top_utilization_placed.rpt -pb pynq_z2_top_utilization_placed.pb
+INFO: [Vivado 12-24828] Executing command : report_io -file pynq_z2_top_io_placed.rpt
+report_io: Time (s): cpu = 00:00:00.23 ; elapsed = 00:00:00.22 . Memory (MB): peak = 2857.551 ; gain = 0.000 ; free physical = 11688 ; free virtual = 25656
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2857.551 ; gain = 0.000 ; free physical = 11687 ; free virtual = 25656
+Wrote PlaceDB: Time (s): cpu = 00:00:00.34 ; elapsed = 00:00:00.14 . Memory (MB): peak = 2857.551 ; gain = 0.000 ; free physical = 11670 ; free virtual = 25643
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2857.551 ; gain = 0.000 ; free physical = 11670 ; free virtual = 25643
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.03 . Memory (MB): peak = 2857.551 ; gain = 0.000 ; free physical = 11668 ; free virtual = 25641
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2857.551 ; gain = 0.000 ; free physical = 11668 ; free virtual = 25642
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2857.551 ; gain = 0.000 ; free physical = 11668 ; free virtual = 25642
+Write Physdb Complete: Time (s): cpu = 00:00:00.38 ; elapsed = 00:00:00.18 . Memory (MB): peak = 2857.551 ; gain = 0.000 ; free physical = 11668 ; free virtual = 25642
+INFO: [Common 17-1381] The checkpoint '/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.runs/impl_1/pynq_z2_top_placed.dcp' has been generated.
+Command: phys_opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+
+Starting Initial Update Timing Task
+
+Time (s): cpu = 00:00:00.59 ; elapsed = 00:00:00.26 . Memory (MB): peak = 2870.355 ; gain = 0.000 ; free physical = 11642 ; free virtual = 25611
+INFO: [Vivado_Tcl 4-2279] Estimated Timing Summary | WNS= 21.020 | TNS= 0.000 | 
+INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.000 ns. All physical synthesis setup optimizations will be skipped.
+INFO: [Vivado_Tcl 4-232] No setup violation found. The netlist was not modified.
+INFO: [Common 17-83] Releasing license: Implementation
+77 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00 . Memory (MB): peak = 2870.355 ; gain = 0.000 ; free physical = 11642 ; free virtual = 25612
+Wrote PlaceDB: Time (s): cpu = 00:00:00.34 ; elapsed = 00:00:00.13 . Memory (MB): peak = 2870.355 ; gain = 0.000 ; free physical = 11631 ; free virtual = 25605
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2870.355 ; gain = 0.000 ; free physical = 11631 ; free virtual = 25605
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2870.355 ; gain = 0.000 ; free physical = 11629 ; free virtual = 25603
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2870.355 ; gain = 0.000 ; free physical = 11629 ; free virtual = 25604
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2870.355 ; gain = 0.000 ; free physical = 11625 ; free virtual = 25600
+Write Physdb Complete: Time (s): cpu = 00:00:00.38 ; elapsed = 00:00:00.16 . Memory (MB): peak = 2870.355 ; gain = 0.000 ; free physical = 11625 ; free virtual = 25600
+INFO: [Common 17-1381] The checkpoint '/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.runs/impl_1/pynq_z2_top_physopt.dcp' has been generated.
+Command: route_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command route_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: 44a3a82e ConstDB: 0 ShapeSum: 3f6d980e RouteDB: 15f972f0
+Post Restoration Checksum: NetGraph: 8bfc7438 | NumContArr: e88e6147 | Constraints: c2a8fa9d | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 2f9dccab9
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:12 . Memory (MB): peak = 2989.484 ; gain = 64.656 ; free physical = 11507 ; free virtual = 25479
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 2f9dccab9
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:12 . Memory (MB): peak = 2989.484 ; gain = 64.656 ; free physical = 11507 ; free virtual = 25479
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 2f9dccab9
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:12 . Memory (MB): peak = 2989.484 ; gain = 64.656 ; free physical = 11507 ; free virtual = 25479
+ Number of Nodes with overlaps = 0
+
+Phase 2.3 Update Timing
+Phase 2.3 Update Timing | Checksum: 2ee0f8a3c
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:12 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11481 ; free virtual = 25452
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=24.449 | TNS=0.000  | WHS=-0.140 | THS=-0.420 |
+
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0 %
+  Global Horizontal Routing Utilization  = 0 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 3426
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 3426
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 2 Router Initialization | Checksum: 2736c06ac
+
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:13 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11476 ; free virtual = 25447
+
+Phase 3 Global Routing
+Phase 3 Global Routing | Checksum: 2736c06ac
+
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:13 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11476 ; free virtual = 25447
+
+Phase 4 Initial Routing
+
+Phase 4.1 Initial Net Routing Pass
+Phase 4.1 Initial Net Routing Pass | Checksum: 1d3d0011e
+
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:13 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11476 ; free virtual = 25447
+Phase 4 Initial Routing | Checksum: 1d3d0011e
+
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:13 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11476 ; free virtual = 25447
+
+Phase 5 Rip-up And Reroute
+
+Phase 5.1 Global Iteration 0
+ Number of Nodes with overlaps = 1324
+ Number of Nodes with overlaps = 464
+ Number of Nodes with overlaps = 230
+ Number of Nodes with overlaps = 112
+ Number of Nodes with overlaps = 34
+ Number of Nodes with overlaps = 18
+ Number of Nodes with overlaps = 6
+ Number of Nodes with overlaps = 6
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=14.336 | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 5.1 Global Iteration 0 | Checksum: 34f30fc65
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:19 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11517 ; free virtual = 25491
+Phase 5 Rip-up And Reroute | Checksum: 34f30fc65
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:19 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11517 ; free virtual = 25491
+
+Phase 6 Delay and Skew Optimization
+
+Phase 6.1 Delay CleanUp
+Phase 6.1 Delay CleanUp | Checksum: 34f30fc65
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:19 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11517 ; free virtual = 25491
+
+Phase 6.2 Clock Skew Optimization
+Phase 6.2 Clock Skew Optimization | Checksum: 34f30fc65
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:19 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11517 ; free virtual = 25491
+Phase 6 Delay and Skew Optimization | Checksum: 34f30fc65
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:19 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11517 ; free virtual = 25491
+
+Phase 7 Post Hold Fix
+
+Phase 7.1 Hold Fix Iter
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=14.451 | TNS=0.000  | WHS=0.104  | THS=0.000  |
+
+Phase 7.1 Hold Fix Iter | Checksum: 305b24e00
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:19 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11528 ; free virtual = 25501
+Phase 7 Post Hold Fix | Checksum: 305b24e00
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:19 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11528 ; free virtual = 25501
+
+Phase 8 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 1.02454 %
+  Global Horizontal Routing Utilization  = 1.26048 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 8 Route finalize | Checksum: 305b24e00
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:19 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11527 ; free virtual = 25500
+
+Phase 9 Verifying routed nets
+
+ Verification completed successfully
+Phase 9 Verifying routed nets | Checksum: 305b24e00
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:19 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11526 ; free virtual = 25499
+
+Phase 10 Depositing Routes
+Phase 10 Depositing Routes | Checksum: 289320430
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:19 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11525 ; free virtual = 25498
+
+Phase 11 Post Process Routing
+Phase 11 Post Process Routing | Checksum: 289320430
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:20 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11521 ; free virtual = 25495
+
+Phase 12 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=14.451 | TNS=0.000  | WHS=0.104  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 12 Post Router Timing | Checksum: 289320430
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:20 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11520 ; free virtual = 25494
+Total Elapsed time in route_design: 19.51 secs
+
+Phase 13 Post-Route Event Processing
+Phase 13 Post-Route Event Processing | Checksum: 11baff90d
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:20 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11514 ; free virtual = 25488
+INFO: [Route 35-16] Router Completed Successfully
+Ending Routing Task | Checksum: 11baff90d
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:20 . Memory (MB): peak = 3025.500 ; gain = 100.672 ; free physical = 11514 ; free virtual = 25488
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+91 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:00:28 ; elapsed = 00:00:20 . Memory (MB): peak = 3025.500 ; gain = 155.145 ; free physical = 11514 ; free virtual = 25487
+INFO: [Vivado 12-24828] Executing command : report_drc -file pynq_z2_top_drc_routed.rpt -pb pynq_z2_top_drc_routed.pb -rpx pynq_z2_top_drc_routed.rpx
+Command: report_drc -file pynq_z2_top_drc_routed.rpt -pb pynq_z2_top_drc_routed.pb -rpx pynq_z2_top_drc_routed.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.runs/impl_1/pynq_z2_top_drc_routed.rpt.
+report_drc completed successfully
+INFO: [Vivado 12-24828] Executing command : report_methodology -file pynq_z2_top_methodology_drc_routed.rpt -pb pynq_z2_top_methodology_drc_routed.pb -rpx pynq_z2_top_methodology_drc_routed.rpx
+Command: report_methodology -file pynq_z2_top_methodology_drc_routed.rpt -pb pynq_z2_top_methodology_drc_routed.pb -rpx pynq_z2_top_methodology_drc_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 8 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.runs/impl_1/pynq_z2_top_methodology_drc_routed.rpt.
+report_methodology completed successfully
+INFO: [Vivado 12-24828] Executing command : report_timing_summary -max_paths 10 -report_unconstrained -file pynq_z2_top_timing_summary_routed.rpt -pb pynq_z2_top_timing_summary_routed.pb -rpx pynq_z2_top_timing_summary_routed.rpx -warn_on_violation 
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Vivado 12-24838] Running report commands "report_bus_skew, report_incremental_reuse, report_route_status" in parallel.
+Running report generation with 3 threads.
+INFO: [Vivado 12-24828] Executing command : report_incremental_reuse -file pynq_z2_top_incremental_reuse_routed.rpt
+INFO: [Vivado_Tcl 4-1062] Incremental flow is disabled. No incremental reuse Info to report.
+INFO: [Vivado 12-24828] Executing command : report_route_status -file pynq_z2_top_route_status.rpt -pb pynq_z2_top_route_status.pb
+INFO: [Vivado 12-24828] Executing command : report_bus_skew -warn_on_violation -file pynq_z2_top_bus_skew_routed.rpt -pb pynq_z2_top_bus_skew_routed.pb -rpx pynq_z2_top_bus_skew_routed.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Vivado 12-24828] Executing command : report_power -file pynq_z2_top_power_routed.rpt -pb pynq_z2_top_power_summary_routed.pb -rpx pynq_z2_top_power_routed.rpx
+Command: report_power -file pynq_z2_top_power_routed.rpt -pb pynq_z2_top_power_summary_routed.pb -rpx pynq_z2_top_power_routed.rpx
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+111 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+INFO: [Vivado 12-24828] Executing command : report_clock_utilization -file pynq_z2_top_clock_utilization_routed.rpt
+WARNING: [Device 21-9320] Failed to find the Oracle tile group with name 'HSR_BOUNDARY_TOP'. This is required for Clock regions and Virtual grid.
+WARNING: [Device 21-2174] Failed to initialize Virtual grid.
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3128.418 ; gain = 0.000 ; free physical = 11483 ; free virtual = 25459
+Wrote PlaceDB: Time (s): cpu = 00:00:00.33 ; elapsed = 00:00:00.14 . Memory (MB): peak = 3128.418 ; gain = 0.000 ; free physical = 11459 ; free virtual = 25439
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3128.418 ; gain = 0.000 ; free physical = 11459 ; free virtual = 25439
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3128.418 ; gain = 0.000 ; free physical = 11457 ; free virtual = 25438
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3128.418 ; gain = 0.000 ; free physical = 11457 ; free virtual = 25438
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3128.418 ; gain = 0.000 ; free physical = 11457 ; free virtual = 25439
+Write Physdb Complete: Time (s): cpu = 00:00:00.4 ; elapsed = 00:00:00.2 . Memory (MB): peak = 3128.418 ; gain = 0.000 ; free physical = 11457 ; free virtual = 25439
+INFO: [Common 17-1381] The checkpoint '/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.runs/impl_1/pynq_z2_top_routed.dcp' has been generated.
+INFO: [Common 17-206] Exiting Vivado at Fri Dec 18 22:51:31 2026...
+[Fri Dec 18 22:51:36 2026] impl_1 finished
+wait_on_runs: Time (s): cpu = 00:00:01 ; elapsed = 00:01:05 . Memory (MB): peak = 2563.855 ; gain = 0.000 ; free physical = 13412 ; free virtual = 27390
+# if {[get_property PROGRESS [get_runs impl_1]] ne "100%"} {
+#     error "Implementation did not complete"
+# }
+# open_run impl_1
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2563.855 ; gain = 0.000 ; free physical = 13409 ; free virtual = 27387
+INFO: [Netlist 29-17] Analyzing 336 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2024.1.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2563.855 ; gain = 0.000 ; free physical = 13410 ; free virtual = 27387
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2563.855 ; gain = 0.000 ; free physical = 13329 ; free virtual = 27306
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2563.855 ; gain = 0.000 ; free physical = 13328 ; free virtual = 27306
+Read PlaceDB: Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.11 . Memory (MB): peak = 2563.855 ; gain = 0.000 ; free physical = 13321 ; free virtual = 27298
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2563.855 ; gain = 0.000 ; free physical = 13321 ; free virtual = 27298
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.03 . Memory (MB): peak = 2563.855 ; gain = 0.000 ; free physical = 13321 ; free virtual = 27298
+Read Physdb Files: Time (s): cpu = 00:00:00.17 ; elapsed = 00:00:00.15 . Memory (MB): peak = 2563.855 ; gain = 0.000 ; free physical = 13321 ; free virtual = 27298
+Restored from archive | CPU: 0.180000 secs | Memory: 4.860527 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.17 ; elapsed = 00:00:00.15 . Memory (MB): peak = 2563.855 ; gain = 0.000 ; free physical = 13321 ; free virtual = 27298
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2563.855 ; gain = 0.000 ; free physical = 13321 ; free virtual = 27298
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 46 instances were transformed.
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 32 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 10 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
+
+# report_utilization -file utilization.rpt
+# report_utilization -hierarchical -file hierarchical_utilization.rpt
+# report_timing_summary -report_unconstrained -max_paths 5 -file timing_summary.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+# report_timing -delay_type max -max_paths 5 -file setup_paths.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 5 -nworst 1 -delay_type max -sort_by slack.
+# report_timing -delay_type min -max_paths 5 -file hold_paths.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 5 -nworst 1 -delay_type min -sort_by slack.
+# check_timing -verbose -file check_timing.rpt
+# report_drc -file drc.rpt
+Command: report_drc -file drc.rpt
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/drc.rpt.
+report_drc completed successfully
+# report_methodology -file methodology.rpt
+Command: report_methodology -file methodology.rpt
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 8 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/methodology.rpt.
+report_methodology completed successfully
+# report_route_status -file route_status.rpt
+# report_clocks -file clocks.rpt
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+# report_clock_utilization -file clock_utilization.rpt
+WARNING: [Device 21-9320] Failed to find the Oracle tile group with name 'HSR_BOUNDARY_TOP'. This is required for Clock regions and Virtual grid.
+WARNING: [Device 21-2174] Failed to initialize Virtual grid.
+# report_io -file io.rpt
+report_io: Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.15 . Memory (MB): peak = 2762.094 ; gain = 0.000 ; free physical = 13205 ; free virtual = 27185
+# report_exceptions -file exceptions.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+# report_cdc -details -file cdc.rpt
+INFO: [Timing 38-91] UpdateTimingParams: No interconnect No Cell Dly, Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-314] The report_cdc command only analyzes and reports clock domain crossing paths where clocks have been defined on both source and destination sides. Ports with no input delay constraint are skipped. Please run check_timing to verify there are no missing clock definitions in your design, nor any unconstrained input port.
+# write_checkpoint -force routed.dcp
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2762.094 ; gain = 0.000 ; free physical = 13200 ; free virtual = 27180
+Wrote PlaceDB: Time (s): cpu = 00:00:00.35 ; elapsed = 00:00:00.16 . Memory (MB): peak = 2762.094 ; gain = 0.000 ; free physical = 13194 ; free virtual = 27176
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2762.094 ; gain = 0.000 ; free physical = 13194 ; free virtual = 27177
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 2762.094 ; gain = 0.000 ; free physical = 13201 ; free virtual = 27185
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2762.094 ; gain = 0.000 ; free physical = 13201 ; free virtual = 27185
+Wrote Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2762.094 ; gain = 0.000 ; free physical = 13201 ; free virtual = 27185
+Write Physdb Complete: Time (s): cpu = 00:00:00.4 ; elapsed = 00:00:00.21 . Memory (MB): peak = 2762.094 ; gain = 0.000 ; free physical = 13201 ; free virtual = 27185
+INFO: [Common 17-1381] The checkpoint '/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/routed.dcp' has been generated.
+# set setup [get_property SLACK [get_timing_paths -delay_type max -max_paths 1]]
+# set hold [get_property SLACK [get_timing_paths -delay_type min -max_paths 1]]
+# set violations [get_drc_violations -quiet -filter {SEVERITY == Error || SEVERITY == {Critical Warning}}]
+# set result [open implementation_result.txt w]
+# puts $result "Requested CPU frequency (MHz): $freq_mhz"
+# puts $result "Worst setup slack (ns): $setup"
+# puts $result "Worst hold slack (ns): $hold"
+# puts $result "DRC errors or critical warnings: [llength $violations]"
+# close $result
+# if {$setup < 0 || $hold < 0 || [llength $violations] != 0} {
+#     puts "IMPLEMENTATION TIMING OR DRC FAILED; see reports"
+#     exit 3
+# }
+# set timing_check [open check_timing.rpt r]
+# set checks [read $timing_check]
+# close $timing_check
+# if {![regexp {checking unconstrained_internal_endpoints \(0\)} $checks]} {
+#     error "Unconstrained internal timing endpoints"
+# }
+# write_bitstream -force pynq_z2_top.bit
+Command: write_bitstream -force pynq_z2_top.bit
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+WARNING: [DRC DPIP-1] Input pipelining: DSP system/core/mdu_unit/product input system/core/mdu_unit/product/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP system/core/mdu_unit/product input system/core/mdu_unit/product/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP system/core/mdu_unit/product__0 input system/core/mdu_unit/product__0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP system/core/mdu_unit/product__0 input system/core/mdu_unit/product__0/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP system/core/mdu_unit/product__1 input system/core/mdu_unit/product__1/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP system/core/mdu_unit/product__1 input system/core/mdu_unit/product__1/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP system/core/mdu_unit/product__2 input system/core/mdu_unit/product__2/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP system/core/mdu_unit/product__2 input system/core/mdu_unit/product__2/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP system/core/mdu_unit/product output system/core/mdu_unit/product/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP system/core/mdu_unit/product__0 output system/core/mdu_unit/product__0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP system/core/mdu_unit/product__1 output system/core/mdu_unit/product__1/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP system/core/mdu_unit/product__2 output system/core/mdu_unit/product__2/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP system/core/mdu_unit/product multiplier stage system/core/mdu_unit/product/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP system/core/mdu_unit/product__0 multiplier stage system/core/mdu_unit/product__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP system/core/mdu_unit/product__1 multiplier stage system/core/mdu_unit/product__1/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP system/core/mdu_unit/product__2 multiplier stage system/core/mdu_unit/product__2/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC ZPS7-1] PS7 block required: The PS7 cell must be used in this Zynq design in order to enable correct default configuration.
+INFO: [Vivado 12-3199] DRC finished with 0 Errors, 17 Warnings
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+INFO: [Designutils 20-2272] Running write_bitstream with 8 threads.
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream ./pynq_z2_top.bit...
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Common 17-83] Releasing license: Implementation
+8 Infos, 17 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 3025.457 ; gain = 263.363 ; free physical = 12768 ; free virtual = 26754
+# set result [open implementation_result.txt a]
+# puts $result "Bitstream generated: pynq_z2_top.bit"
+# close $result
+INFO: [Common 17-206] Exiting Vivado at Fri Dec 18 22:51:57 2026...

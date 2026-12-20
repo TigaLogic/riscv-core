@@ -71,6 +71,6 @@ The RV32IM decoder extends the existing RV32I decoder with OP / funct7=0000001 r
 
 Each enabled instruction completes on a single rising edge. The same guard qualifies PC, RF and DMEM updates, and the registered trace records the selected write-back value. ECALL, EBREAK and faults stop the Core with sticky status until synchronous reset. Division by zero and signed division overflow produce the MDU architectural results and commit normally.
 
-The full system with the populated 256-word IMEM and 256-word DMEM was synthesized for xc7z020clg400-1 with a 125 ns (8 MHz) clock constraint. The critical data path estimate is 112.349 ns, through the combinational division chain to RF write-back. Implementation and board timing remain pending.
+The full system with the populated 256-word IMEM and 256-word DMEM was synthesized for xc7z020clg400-1 with a 125 ns (8 MHz) clock constraint. The critical data path estimate is 112.349 ns, through the combinational division chain to RF write-back. See the [PYNQ-Z2 FPGA implementation](pynq_z2_implementation.md) for the board wrapper, generated-clock implementation and board verification procedure.
 
 [Core interface and control specification](../specifications/rv32im_core.md) · [Verification and synthesis results](../experiments/rv32im_core/verification.md)

@@ -398,4 +398,41 @@ With the RISC-V GNU toolchain and Python installed, use `bash scripts/build_rv32
 
 ### Status
 
-RV32IM Core integration passed 2329 extended-decoder checks and 271 system checks in each simulator, covering all 48 RV32I/M instructions and 19 dynamic M commits. All 26 prior-module and RV32I regression runs passed. Vivado 2024.1.1 synthesized RV32I and RV32IM on xc7z020clg400-1 with the same 125 ns (8 MHz) constraint and instruction image. RV32IM uses 2896 Slice LUTs (including 176 distributed RAM LUTs), 140 FFs, 253 CARRY4 primitives, 4 DSP48E1s, 0 latches and 0 BRAMs. Post-synthesis WNS is +12.339 ns, critical path estimate is 112.349 ns, and zero combinational loops were reported. Placement and routing, board validation and the official architectural test suite remain pending.
+RV32IM Core integration passed 2329 extended-decoder checks and 271 system checks in each simulator, covering all 48 RV32I/M instructions and 19 dynamic M commits. All 26 prior-module and RV32I regression runs passed. Vivado 2024.1.1 synthesized RV32I and RV32IM on xc7z020clg400-1 with the same 125 ns (8 MHz) constraint and instruction image. RV32IM uses 2896 Slice LUTs (including 176 distributed RAM LUTs), 140 FFs, 253 CARRY4 primitives, 4 DSP48E1s, 0 latches and 0 BRAMs. Post-synthesis WNS is +12.339 ns, critical path estimate is 112.349 ns, and zero combinational loops were reported. See the FPGA implementation section below for PYNQ-Z2 placement, routing and bitstream generation.
+
+
+## System Verification and PYNQ-Z2 FPGA Implementation
+
+The independent FPGA Top reuses the RV32IM Core, IMEM and DMEM, with the board's 125 MHz PHY reference clock on H16 and a Clocking Wizard. BTN0 and LOCKED each pass through a three-stage reset synchronizer. LED0/LED1/LED2/LED3 indicate running, PASS, FAIL and clock ready. The bare-metal program checks arithmetic, branches, calls, memory accesses and M-extension special cases, then loads the signature from DMEM 0x1028 into x31 and executes EBREAK.
+
+- [FPGA Top RTL](rtl/top/pynq_z2_top.sv)
+- [Board XDC](constraints/pynq_z2.xdc)
+- [Bare-metal self-test](verification/programs/pynq_z2_self_test.S)
+- [Board self-checking testbench](verification/tb/pynq_z2_top_tb.sv)
+- [Implemented PYNQ-Z2 FPGA architecture](docs/architecture/pynq_z2_implementation.md)
+- [PYNQ-Z2 top specification](docs/specifications/pynq_z2_top.md)
+- [Final RV32IM control signal table](docs/specifications/rv32im_instruction_decoder_control_table.md)
+- [System verification and FPGA implementation record](docs/experiments/pynq_z2/verification.md)
+- [PYNQ-Z2 board programming guide](docs/experiments/pynq_z2/board_programming.md)
+- [Lab 01 physical board validation record](docs/experiments/pynq_z2/board_validation.md)
+
+### Run
+
+From the rv32im-single-cycle directory. Regenerating the checked-in instruction image requires a RISC-V GNU toolchain and Python.
+
+```bash
+bash scripts/build_pynq_z2_self_test.sh
+bash scripts/run_pynq_z2_tb.sh iverilog
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_pynq_z2_regression.sh
+bash scripts/run_pynq_z2_impl.sh 10
+bash scripts/run_pynq_z2_impl.sh 6.25
+```
+
+The implementation script prints its unique run directory. To simulate the actual generated Clocking Wizard IP, pass its `project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz` directory and corresponding CPU clock period (ns) to `bash scripts/run_pynq_z2_tb.sh xsim <IP_DIRECTORY> <PERIOD_NS>`. The bitstream and generated outputs reside in the Git-ignored `build/pynq_z2/` directory.
+
+### Status
+
+All 30 prior-module and core regression runs passed, with 19359 self-checks in each simulator. The board testbench passed 27 status checks and 392 reference trace observations, verifying the actual Clocking Wizard 100 ns and 160 ns clocks, PASS/FAIL signature, reset, exceptions and timeout.
+
+The initial 10 MHz routed design had setup WNS -12.234 ns and failed timing. The final 6.25 MHz (160 ns) fully routed design has setup WNS +14.480 ns, hold WHS +0.122 ns, zero TNS/THS, zero unconstrained internal endpoints, and zero DRC errors or critical warnings. It uses 2760 Slice LUTs (including 172 LUTRAM LUTs), 97 FFs, 256 CARRY4 primitives, 4 DSP48E1s, 0 BRAMs and 1 MMCM. Final bitstream generation completed. On 2026-12-20, USB-JTAG programming and configuration readback passed. The user confirmed LED1 and LED3 on, all four LEDs off while BTN0 was held, and PASS restored after release. Lab 01 physical board validation passed.

@@ -8,7 +8,7 @@
 
 | 微架构 | 状态 |
 |---|---|
-| [RV32IM 单周期](rv32im-single-cycle/README.zh-CN.md) | 当前开发，指令存储器（IMEM）、程序计数器（PC）、取指集成、寄存器堆（RF）、立即数生成器（ImmGen）、算术逻辑单元（ALU）、指令译码与控制单元、分支比较单元、下一 PC 控制、数据存储器（DMEM）及访存单元（LSU）行为验证及综合通过，RV32I 整核集成、功能验证及系统综合完成，独立乘除法单元（MDU）和 RV32IM 整核集成、功能验证及系统综合完成 |
+| [RV32IM 单周期](rv32im-single-cycle/README.zh-CN.md) | 当前开发，指令存储器（IMEM）、程序计数器（PC）、取指集成、寄存器堆（RF）、立即数生成器（ImmGen）、算术逻辑单元（ALU）、指令译码与控制单元、分支比较单元、下一 PC 控制、数据存储器（DMEM）及访存单元（LSU）行为验证及综合通过，RV32I 整核集成、功能验证及系统综合完成，独立乘除法单元（MDU）和 RV32IM 整核集成、功能验证及系统综合完成，PYNQ-Z2 FPGA 实现、Bitstream 生成及上板验证完成 |
 | RV32IM 多周期 | 规划中 |
 | RV32IM 流水线 | 规划中 |
 | RV64IM 流水线 | 规划中 |
@@ -49,6 +49,12 @@
 - [RV32IM Core 实际集成架构](rv32im-single-cycle/docs/architecture/rv32im_core_integration.md)
 - [RV32IM Core 集成设计规范](rv32im-single-cycle/docs/specifications/rv32im_core.md)
 - [RV32IM Core 集成验证记录](rv32im-single-cycle/docs/experiments/rv32im_core/verification.md)
+- [PYNQ-Z2 FPGA 实际架构](rv32im-single-cycle/docs/architecture/pynq_z2_implementation.md)
+- [PYNQ-Z2 顶层规范](rv32im-single-cycle/docs/specifications/pynq_z2_top.md)
+- [RV32IM 最终控制信号表](rv32im-single-cycle/docs/specifications/rv32im_instruction_decoder_control_table.md)
+- [系统验证与 FPGA 实现记录](rv32im-single-cycle/docs/experiments/pynq_z2/verification.md)
+- [PYNQ-Z2 上板操作说明](rv32im-single-cycle/docs/experiments/pynq_z2/board_programming.md)
+- [Lab 01 实际上板验证记录](rv32im-single-cycle/docs/experiments/pynq_z2/board_validation.md)
 
 指令存储器（IMEM）在两种仿真器上分别通过 40 项行为自检，Icarus 额外正确拒绝三种非法参数配置。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，IMEM 测试镜像使用 22 个逻辑 LUT、0 个 FF、0 个 BRAM。整核时序见下方 RV32IM 集成结果。
 
@@ -74,6 +80,8 @@
 
 乘除法单元（MDU）在两种仿真器上分别通过 6181 项自检，覆盖全部八种 RV32M 运算、边界操作数及各运算的 512 组确定种子随机操作数。Vivado 2024.1.1 面向 xc7z020clg400-1 独立综合通过，使用 1468 个逻辑 LUT、189 个 CARRY4、4 个 DSP48E1、0 个 FF、0 个 Latch。四种乘法均满足原 20 ns 组合路径预算，除法及取余未满足，综合后最大路径估计为 108.088 ns。采用 125 ns（8 MHz）参考预算重新综合后全部已指定路径约束通过（WNS +16.912 ns、TNS 0）。
 
-RV32IM 整核集成在两种仿真器上分别通过 2329 项扩展译码检查和 271 项系统检查，覆盖全部 48 条 RV32I/M 指令及 19 条 M 指令动态提交；原有 26 次独立模块和 RV32I 回归运行全部通过。Vivado 2024.1.1 面向 xc7z020clg400-1 在相同 125 ns（8 MHz）约束及指令镜像下分别综合 RV32I 和 RV32IM。RV32IM 使用 2896 个 Slice LUT（其中 176 个分布式 RAM LUT）、140 个 FF、253 个 CARRY4、4 个 DSP48E1、0 个 Latch 和 0 个 BRAM。综合后 WNS +12.339 ns，关键路径估计 112.349 ns，零组合环路。布局布线、上板及官方架构测试套件仍待验证。
+RV32IM 整核集成在两种仿真器上分别通过 2329 项扩展译码检查和 271 项系统检查，覆盖全部 48 条 RV32I/M 指令及 19 条 M 指令动态提交；原有 26 次独立模块和 RV32I 回归运行全部通过。Vivado 2024.1.1 面向 xc7z020clg400-1 在相同 125 ns（8 MHz）约束及指令镜像下分别综合 RV32I 和 RV32IM。RV32IM 使用 2896 个 Slice LUT（其中 176 个分布式 RAM LUT）、140 个 FF、253 个 CARRY4、4 个 DSP48E1、0 个 Latch 和 0 个 BRAM。综合后 WNS +12.339 ns，关键路径估计 112.349 ns，零组合环路。PYNQ-Z2 布局布线及 Bitstream 生成结果见下方系统验证与 FPGA 实现。
+
+PYNQ-Z2 系统验证与 FPGA 实现使用 Vivado 2024.1.1 完成。全部 30 次回归通过，两种仿真器分别通过 19359 项自检；板级自检验证完整 Trace、复位、故障及 PASS/FAIL 签名。初始 10 MHz 完全布线后的 WNS 为 -12.234 ns，采用 6.25 MHz（160 ns）降低时钟频率并改进复位同步后，最终 WNS +14.480 ns、WHS +0.122 ns，TNS/THS 均为零，内部未约束端点及 DRC 错误为零。最终使用 2760 个 Slice LUT、97 个 FF、4 个 DSP48E1、0 个 BRAM 和 1 个 MMCM，Bitstream 已生成。2026-12-20 完成 USB-JTAG 下载和配置回读验证，用户确认 LD1、LD3 点亮及 BTN0 复位恢复，Lab 01 上板验证通过。官方架构测试套件尚未执行。
 
 [指令存储器原始交接文档](docs/handoffs/instruction_memory_handoff.md)

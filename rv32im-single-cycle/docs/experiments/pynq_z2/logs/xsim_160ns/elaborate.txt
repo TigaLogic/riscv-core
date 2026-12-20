@@ -1,0 +1,39 @@
+Vivado Simulator v2024.1.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/shane/tool/Xilinx/Vivado/2024.1/bin/unwrapped/lnx64.o/xelab work.pynq_z2_top_tb work.glbl -L unisims_ver -L unimacro_ver -L secureip -debug typical -s pynq_z2_top_tb_sim -log elaborate.log 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.core_status_pkg
+Compiling package work.decode_ctrl_pkg
+Compiling package work.mdu_op_pkg
+Compiling package work.alu_op_pkg
+Compiling package work.imm_sel_pkg
+Compiling module unisims_ver.IBUF
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=23.37...
+Compiling module unisims_ver.BUFG
+Compiling module work.pynq_z2_clk_wiz_clk_wiz
+Compiling module work.pynq_z2_clk_wiz
+Compiling module work.program_counter
+Compiling module work.instruction_decoder
+Compiling module work.rv32im_instruction_decoder
+Compiling module work.register_file
+Compiling module work.immediate_generator
+Compiling module work.alu_default
+Compiling module work.mdu
+Compiling module work.branch_unit
+Compiling module work.next_pc_logic
+Compiling module work.load_store_unit
+Compiling module work.rv32im_core
+Compiling module work.instruction_memory(INIT_FILE="py...
+Compiling module work.data_memory(BASE_ADDR=32'b010000...
+Compiling module work.rv32im_system_top(IMEM_INIT_FILE...
+Compiling module work.pynq_z2_top
+Compiling module work.pynq_z2_top_tb
+Compiling module work.glbl
+Built simulation snapshot pynq_z2_top_tb_sim

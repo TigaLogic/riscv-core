@@ -1,0 +1,6 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz.v" into library work
+INFO: [VRFC 10-311] analyzing module pynq_z2_clk_wiz
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz_clk_wiz.v" into library work
+INFO: [VRFC 10-311] analyzing module pynq_z2_clk_wiz_clk_wiz
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/shane/tool/Xilinx/Vivado/2024.1/data/verilog/src/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl

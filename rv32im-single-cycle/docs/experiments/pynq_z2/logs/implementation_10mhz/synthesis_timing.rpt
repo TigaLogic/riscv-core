@@ -1,0 +1,1361 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 18 22:42:18 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing_summary -report_unconstrained -file synthesis_timing.rpt
+| Design       : pynq_z2_top
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (1)
+6. checking no_output_delay (4)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (1)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There is 1 input port with no input delay but user has a false path constraint. (MEDIUM)
+
+
+6. checking no_output_delay (4)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 4 ports with no output delay but user has a false path constraint (MEDIUM)
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+    -12.839    -1178.445                    100                 2144        0.045        0.000                      0                 2144        2.000        0.000                       0                   316  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock                       Waveform(ns)         Period(ns)      Frequency(MHz)
+-----                       ------------         ----------      --------------
+sysclk                      {0.000 4.000}        8.000           125.000         
+  clk_out1_pynq_z2_clk_wiz  {0.000 50.000}       100.000         10.000          
+  clkfbout_pynq_z2_clk_wiz  {0.000 4.000}        8.000           125.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock                           WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----                           -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+sysclk                                                                                                                                                                        2.000        0.000                       0                     1  
+  clk_out1_pynq_z2_clk_wiz      -12.839    -1178.445                    100                 2144        0.045        0.000                      0                 2144       48.750        0.000                       0                   312  
+  clkfbout_pynq_z2_clk_wiz                                                                                                                                                    5.845        0.000                       0                     3  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group                From Clock                To Clock                
+----------                ----------                --------                
+(none)                    clk_out1_pynq_z2_clk_wiz                            
+(none)                                              clk_out1_pynq_z2_clk_wiz  
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group                From Clock                To Clock                
+----------                ----------                --------                
+(none)                    clkfbout_pynq_z2_clk_wiz                            
+(none)                                              clk_out1_pynq_z2_clk_wiz  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  sysclk
+  To Clock:  sysclk
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        2.000ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         sysclk
+Waveform(ns):       { 0.000 4.000 }
+Period(ns):         8.000
+Sources:            { sysclk }
+
+Check Type        Corner  Lib Pin            Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     MMCME2_ADV/CLKIN1  n/a            1.249         8.000       6.751                clocking_unit/inst/mmcm_adv_inst/CLKIN1
+Max Period        n/a     MMCME2_ADV/CLKIN1  n/a            100.000       8.000       92.000               clocking_unit/inst/mmcm_adv_inst/CLKIN1
+Low Pulse Width   Slow    MMCME2_ADV/CLKIN1  n/a            2.000         4.000       2.000                clocking_unit/inst/mmcm_adv_inst/CLKIN1
+High Pulse Width  Slow    MMCME2_ADV/CLKIN1  n/a            2.000         4.000       2.000                clocking_unit/inst/mmcm_adv_inst/CLKIN1
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_out1_pynq_z2_clk_wiz
+  To Clock:  clk_out1_pynq_z2_clk_wiz
+
+Setup :          100  Failing Endpoints,  Worst Slack      -12.839ns,  Total Violation    -1178.445ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.045ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack       48.750ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -12.839ns  (required time - arrival time)
+  Source:                 system/core/pc_reg/pc_reg[28]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_clk_wiz  {rise@0.000ns fall@50.000ns period=100.000ns})
+  Destination:            system/core/rf/regs_reg_r1_0_31_18_23/RAMC_D1/I
+                            (rising edge-triggered cell RAMD32 clocked by clk_out1_pynq_z2_clk_wiz  {rise@0.000ns fall@50.000ns period=100.000ns})
+  Path Group:             clk_out1_pynq_z2_clk_wiz
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            100.000ns  (clk_out1_pynq_z2_clk_wiz rise@100.000ns - clk_out1_pynq_z2_clk_wiz rise@0.000ns)
+  Data Path Delay:        112.340ns  (logic 45.805ns (40.774%)  route 66.535ns (59.227%))
+  Logic Levels:           217  (CARRY4=127 LUT1=2 LUT2=17 LUT3=5 LUT4=9 LUT5=16 LUT6=40 RAMD32=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -2.269ns = ( 97.731 - 100.000 ) 
+    Source Clock Delay      (SCD):    -1.593ns
+    Clock Pessimism Removal (CPR):    0.530ns
+  Clock Uncertainty:      0.105ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.198ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                  IBUF (Prop_ibuf_I_O)         1.451     1.451 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, unplaced)         0.584     2.035    clocking_unit/inst/clk_in1_pynq_z2_clk_wiz
+                         MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -5.113    -3.078 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.800    -2.278    clocking_unit/inst/clk_out1_pynq_z2_clk_wiz
+                         BUFG (Prop_bufg_I_O)         0.101    -2.177 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=310, unplaced)       0.584    -1.593    system/core/pc_reg/clk_out1
+                         FDRE                                         r  system/core/pc_reg/pc_reg[28]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.478    -1.115 f  system/core/pc_reg/pc_reg[28]/Q
+                         net (fo=5, unplaced)         0.769    -0.346    system/core/pc_reg/imem_addr[28]
+                         LUT4 (Prop_lut4_I1_O)        0.295    -0.051 f  system/core/pc_reg/regs_reg_r1_0_31_0_5_i_96/O
+                         net (fo=1, unplaced)         1.111     1.060    system/core/pc_reg/regs_reg_r1_0_31_0_5_i_96_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     1.184 f  system/core/pc_reg/regs_reg_r1_0_31_0_5_i_35/O
+                         net (fo=42, unplaced)        0.527     1.711    system/core/pc_reg/imem_access_fault
+                         LUT6 (Prop_lut6_I5_O)        0.124     1.835 r  system/core/pc_reg/regs_reg_r2_0_31_0_5_i_4/O
+                         net (fo=36, unplaced)        1.185     3.020    system/core/rf/regs_reg_r2_0_31_0_5/ADDRA1
+                         RAMD32 (Prop_ramd32_RADR1_O)
+                                                      0.146     3.166 f  system/core/rf/regs_reg_r2_0_31_0_5/RAMA/O
+                         net (fo=1, unplaced)         0.419     3.585    system/core/rf/rs2_data0[0]
+                         LUT2 (Prop_lut2_I0_O)        0.124     3.709 f  system/core/rf/product_i_33/O
+                         net (fo=65, unplaced)        0.538     4.247    system/core/rf/b[0]
+                         LUT1 (Prop_lut1_I0_O)        0.124     4.371 r  system/core/rf/regs_reg_r1_0_31_24_29_i_304/O
+                         net (fo=1, unplaced)         0.333     4.704    system/core/rf/mdu_unit/p_0_in[0]
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     5.299 r  system/core/rf/regs_reg_r1_0_31_24_29_i_218/CO[3]
+                         net (fo=1, unplaced)         0.009     5.308    system/core/rf/regs_reg_r1_0_31_24_29_i_218_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.425 r  system/core/rf/regs_reg_r1_0_31_6_11_i_151/CO[3]
+                         net (fo=1, unplaced)         0.000     5.425    system/core/rf/regs_reg_r1_0_31_6_11_i_151_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.542 r  system/core/rf/regs_reg_r1_0_31_12_17_i_131/CO[3]
+                         net (fo=1, unplaced)         0.000     5.542    system/core/rf/regs_reg_r1_0_31_12_17_i_131_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.659 r  system/core/rf/regs_reg_r1_0_31_18_23_i_139/CO[3]
+                         net (fo=1, unplaced)         0.000     5.659    system/core/rf/regs_reg_r1_0_31_18_23_i_139_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.776 r  system/core/rf/regs_reg_r1_0_31_12_17_i_129/CO[3]
+                         net (fo=1, unplaced)         0.000     5.776    system/core/rf/regs_reg_r1_0_31_12_17_i_129_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.893 r  system/core/rf/regs_reg_r1_0_31_0_5_i_251/CO[3]
+                         net (fo=1, unplaced)         0.000     5.893    system/core/rf/regs_reg_r1_0_31_0_5_i_251_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     6.230 r  system/core/rf/regs_reg_r1_0_31_0_5_i_184/O[1]
+                         net (fo=7, unplaced)         0.646     6.876    system/core/rf/mdu_unit/divisor_mag0[26]
+                         LUT6 (Prop_lut6_I1_O)        0.306     7.182 r  system/core/rf/regs_reg_r1_0_31_24_29_i_280/O
+                         net (fo=2, unplaced)         0.913     8.095    system/core/rf/regs_reg_r1_0_31_24_29_i_280_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124     8.219 r  system/core/rf/regs_reg_r1_0_31_24_29_i_247/O
+                         net (fo=3, unplaced)         0.467     8.686    system/core/rf/regs_reg_r1_0_31_24_29_i_247_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124     8.810 f  system/core/rf/regs_reg_r1_0_31_24_29_i_137/O
+                         net (fo=4, unplaced)         0.473     9.283    system/core/rf/regs_reg_r1_0_31_24_29_i_137_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124     9.407 r  system/core/rf/regs_reg_r1_0_31_24_29_i_136/O
+                         net (fo=2, unplaced)         0.460     9.867    system/core/rf/mdu_unit/partial_remainder[2]_30[1]
+                         LUT6 (Prop_lut6_I4_O)        0.124     9.991 r  system/core/rf/regs_reg_r1_0_31_24_29_i_65/O
+                         net (fo=6, unplaced)         0.481    10.472    system/core/rf/regs_reg_r1_0_31_24_29_i_137_0[16]
+                         LUT6 (Prop_lut6_I2_O)        0.124    10.596 r  system/core/rf/regs_reg_r1_0_31_24_29_i_154/O
+                         net (fo=3, unplaced)         0.920    11.516    system/core/rf/mdu_unit/partial_remainder[3]_29[1]
+                         LUT6 (Prop_lut6_I1_O)        0.124    11.640 r  system/core/rf/regs_reg_r1_0_31_24_29_i_72/O
+                         net (fo=7, unplaced)         0.484    12.124    system/core/rf/regs_reg_r1_0_31_24_29_i_137_0[15]
+                         LUT4 (Prop_lut4_I2_O)        0.124    12.248 r  system/core/rf/regs_reg_r1_0_31_24_29_i_215/O
+                         net (fo=2, unplaced)         0.913    13.161    system/core/rf/mdu_unit/partial_remainder[4]_7[2]
+                         LUT5 (Prop_lut5_I0_O)        0.124    13.285 r  system/core/rf/regs_reg_r1_0_31_24_29_i_108/O
+                         net (fo=7, unplaced)         0.484    13.769    system/core/rf/regs_reg_r1_0_31_24_29_i_108_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    13.893 r  system/core/rf/regs_reg_r1_0_31_24_29_i_354/O
+                         net (fo=3, unplaced)         0.657    14.550    system/core/rf/mdu_unit/partial_remainder[5]_28[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    15.070 r  system/core/rf/regs_reg_r1_0_31_24_29_i_278/CO[3]
+                         net (fo=1, unplaced)         0.009    15.079    system/core/rf/regs_reg_r1_0_31_24_29_i_278_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252    15.331 r  system/core/rf/regs_reg_r1_0_31_24_29_i_276/CO[2]
+                         net (fo=1, unplaced)         0.452    15.783    system/core/rf/regs_reg_r1_0_31_24_29_i_276_n_1
+                         LUT3 (Prop_lut3_I1_O)        0.310    16.093 r  system/core/rf/regs_reg_r1_0_31_24_29_i_237/O
+                         net (fo=1, unplaced)         0.449    16.542    system/core/rf/regs_reg_r1_0_31_24_29_i_237_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    16.666 r  system/core/rf/regs_reg_r1_0_31_24_29_i_118/O
+                         net (fo=16, unplaced)        0.503    17.169    system/core/rf/mdu_unit/quotient_mag[26]
+                         LUT6 (Prop_lut6_I1_O)        0.124    17.293 r  system/core/rf/regs_reg_r1_0_31_24_29_i_270/O
+                         net (fo=4, unplaced)         0.663    17.956    system/core/rf/mdu_unit/partial_remainder[6]_27[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    18.476 r  system/core/rf/regs_reg_r1_0_31_24_29_i_162/CO[3]
+                         net (fo=1, unplaced)         0.009    18.485    system/core/rf/regs_reg_r1_0_31_24_29_i_162_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    18.602 r  system/core/rf/regs_reg_r1_0_31_24_29_i_78/CO[3]
+                         net (fo=1, unplaced)         0.918    19.520    system/core/rf/regs_reg_r1_0_31_24_29_i_78_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    19.644 r  system/core/rf/regs_reg_r1_0_31_24_29_i_40/O
+                         net (fo=24, unplaced)        0.513    20.157    system/core/rf/regs_reg_r1_0_31_24_29_i_137_0[13]
+                         LUT6 (Prop_lut6_I1_O)        0.124    20.281 r  system/core/rf/regs_reg_r1_0_31_24_29_i_427/O
+                         net (fo=5, unplaced)         0.667    20.948    system/core/rf/mdu_unit/partial_remainder[7]_26[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    21.468 r  system/core/rf/regs_reg_r1_0_31_24_29_i_366/CO[3]
+                         net (fo=1, unplaced)         0.009    21.477    system/core/rf/regs_reg_r1_0_31_24_29_i_366_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    21.594 r  system/core/rf/regs_reg_r1_0_31_24_29_i_293/CO[3]
+                         net (fo=1, unplaced)         0.000    21.594    system/core/rf/regs_reg_r1_0_31_24_29_i_293_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    21.875 r  system/core/rf/regs_reg_r1_0_31_24_29_i_209/CO[0]
+                         net (fo=1, unplaced)         0.311    22.186    system/core/rf/regs_reg_r1_0_31_24_29_i_209_n_3
+                         LUT5 (Prop_lut5_I4_O)        0.359    22.545 r  system/core/rf/regs_reg_r1_0_31_24_29_i_98/O
+                         net (fo=27, unplaced)        0.516    23.061    system/core/rf/mdu_unit/quotient_mag[24]
+                         LUT6 (Prop_lut6_I1_O)        0.124    23.185 r  system/core/rf/regs_reg_r1_0_31_18_23_i_349/O
+                         net (fo=4, unplaced)         0.663    23.848    system/core/rf/mdu_unit/partial_remainder[8]_24[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    24.368 r  system/core/rf/regs_reg_r1_0_31_18_23_i_274/CO[3]
+                         net (fo=1, unplaced)         0.009    24.377    system/core/rf/regs_reg_r1_0_31_18_23_i_274_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    24.494 r  system/core/rf/regs_reg_r1_0_31_18_23_i_205/CO[3]
+                         net (fo=1, unplaced)         0.000    24.494    system/core/rf/regs_reg_r1_0_31_18_23_i_205_n_0
+                         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    24.673 f  system/core/rf/regs_reg_r1_0_31_18_23_i_149/CO[1]
+                         net (fo=1, unplaced)         0.312    24.985    system/core/rf/regs_reg_r1_0_31_18_23_i_149_n_2
+                         LUT4 (Prop_lut4_I2_O)        0.332    25.317 f  system/core/rf/regs_reg_r1_0_31_18_23_i_101/O
+                         net (fo=16, unplaced)        0.503    25.820    system/core/rf/regs_reg_r1_0_31_24_29_i_137_0[12]
+                         LUT2 (Prop_lut2_I0_O)        0.124    25.944 r  system/core/rf/regs_reg_r1_0_31_18_23_i_293/O
+                         net (fo=12, unplaced)        0.497    26.441    system/core/rf/regs_reg_r1_0_31_18_23_i_293_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    26.565 r  system/core/rf/regs_reg_r1_0_31_18_23_i_285/O
+                         net (fo=5, unplaced)         0.477    27.042    system/core/rf/mdu_unit/partial_remainder[9]_5[5]
+                         LUT2 (Prop_lut2_I0_O)        0.124    27.166 r  system/core/rf/regs_reg_r1_0_31_18_23_i_289/O
+                         net (fo=1, unplaced)         0.000    27.166    system/core/rf/regs_reg_r1_0_31_18_23_i_289_n_0
+                         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380    27.546 r  system/core/rf/regs_reg_r1_0_31_18_23_i_214/CO[3]
+                         net (fo=1, unplaced)         0.000    27.546    system/core/rf/regs_reg_r1_0_31_18_23_i_214_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252    27.798 r  system/core/rf/regs_reg_r1_0_31_18_23_i_152/CO[2]
+                         net (fo=1, unplaced)         0.452    28.250    system/core/rf/regs_reg_r1_0_31_18_23_i_152_n_1
+                         LUT3 (Prop_lut3_I1_O)        0.310    28.560 r  system/core/rf/regs_reg_r1_0_31_18_23_i_105/O
+                         net (fo=37, unplaced)        0.524    29.084    system/core/rf/mdu_unit/quotient_mag[22]
+                         LUT6 (Prop_lut6_I1_O)        0.124    29.208 r  system/core/rf/regs_reg_r1_0_31_18_23_i_319/O
+                         net (fo=5, unplaced)         0.667    29.875    system/core/rf/mdu_unit/partial_remainder[10]_25[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    30.395 r  system/core/rf/regs_reg_r1_0_31_18_23_i_242/CO[3]
+                         net (fo=1, unplaced)         0.009    30.404    system/core/rf/regs_reg_r1_0_31_18_23_i_242_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    30.521 r  system/core/rf/regs_reg_r1_0_31_18_23_i_170/CO[3]
+                         net (fo=1, unplaced)         0.000    30.521    system/core/rf/regs_reg_r1_0_31_18_23_i_170_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    30.638 f  system/core/rf/regs_reg_r1_0_31_18_23_i_135/CO[3]
+                         net (fo=1, unplaced)         0.918    31.556    system/core/rf/regs_reg_r1_0_31_18_23_i_135_n_0
+                         LUT4 (Prop_lut4_I1_O)        0.124    31.680 f  system/core/rf/regs_reg_r1_0_31_18_23_i_73/O
+                         net (fo=24, unplaced)        0.513    32.193    system/core/rf/regs_reg_r1_0_31_24_29_i_137_0[11]
+                         LUT2 (Prop_lut2_I0_O)        0.124    32.317 r  system/core/rf/regs_reg_r1_0_31_12_17_i_249/O
+                         net (fo=10, unplaced)        0.492    32.809    system/core/rf/regs_reg_r1_0_31_12_17_i_249_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    32.933 r  system/core/rf/regs_reg_r1_0_31_18_23_i_254/O
+                         net (fo=5, unplaced)         0.667    33.600    system/core/rf/mdu_unit/partial_remainder[11]_4[8]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    34.120 r  system/core/rf/regs_reg_r1_0_31_18_23_i_181/CO[3]
+                         net (fo=1, unplaced)         0.000    34.120    system/core/rf/regs_reg_r1_0_31_18_23_i_181_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    34.401 r  system/core/rf/regs_reg_r1_0_31_18_23_i_138/CO[0]
+                         net (fo=1, unplaced)         0.311    34.712    system/core/rf/regs_reg_r1_0_31_18_23_i_138_n_3
+                         LUT3 (Prop_lut3_I1_O)        0.367    35.079 r  system/core/rf/regs_reg_r1_0_31_18_23_i_79/O
+                         net (fo=40, unplaced)        0.526    35.605    system/core/rf/mdu_unit/quotient_mag[20]
+                         LUT6 (Prop_lut6_I1_O)        0.124    35.729 r  system/core/rf/regs_reg_r1_0_31_18_23_i_375/O
+                         net (fo=5, unplaced)         0.667    36.396    system/core/rf/mdu_unit/partial_remainder[12]_6[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    36.916 r  system/core/rf/regs_reg_r1_0_31_18_23_i_297/CO[3]
+                         net (fo=1, unplaced)         0.009    36.925    system/core/rf/regs_reg_r1_0_31_18_23_i_297_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    37.042 r  system/core/rf/regs_reg_r1_0_31_18_23_i_223/CO[3]
+                         net (fo=1, unplaced)         0.000    37.042    system/core/rf/regs_reg_r1_0_31_18_23_i_223_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    37.159 r  system/core/rf/regs_reg_r1_0_31_18_23_i_158/CO[3]
+                         net (fo=1, unplaced)         0.000    37.159    system/core/rf/regs_reg_r1_0_31_18_23_i_158_n_0
+                         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    37.338 f  system/core/rf/regs_reg_r1_0_31_18_23_i_124/CO[1]
+                         net (fo=1, unplaced)         0.312    37.650    system/core/rf/regs_reg_r1_0_31_18_23_i_124_n_2
+                         LUT5 (Prop_lut5_I3_O)        0.332    37.982 f  system/core/rf/regs_reg_r1_0_31_18_23_i_59/O
+                         net (fo=28, unplaced)        0.517    38.499    system/core/rf/regs_reg_r1_0_31_24_29_i_137_0[10]
+                         LUT2 (Prop_lut2_I0_O)        0.124    38.623 r  system/core/rf/regs_reg_r1_0_31_12_17_i_250/O
+                         net (fo=9, unplaced)         0.490    39.113    system/core/rf/regs_reg_r1_0_31_12_17_i_250_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    39.237 r  system/core/rf/regs_reg_r1_0_31_24_29_i_312/O
+                         net (fo=6, unplaced)         0.671    39.908    system/core/rf/mdu_unit/partial_remainder[13]_3[8]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    40.428 r  system/core/rf/regs_reg_r1_0_31_18_23_i_166/CO[3]
+                         net (fo=1, unplaced)         0.000    40.428    system/core/rf/regs_reg_r1_0_31_18_23_i_166_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252    40.680 r  system/core/rf/regs_reg_r1_0_31_18_23_i_132/CO[2]
+                         net (fo=1, unplaced)         0.452    41.132    system/core/rf/regs_reg_r1_0_31_18_23_i_132_n_1
+                         LUT4 (Prop_lut4_I2_O)        0.310    41.442 r  system/core/rf/regs_reg_r1_0_31_18_23_i_62/O
+                         net (fo=45, unplaced)        0.529    41.971    system/core/rf/mdu_unit/quotient_mag[18]
+                         LUT6 (Prop_lut6_I1_O)        0.124    42.095 r  system/core/rf/regs_reg_r1_0_31_12_17_i_388/O
+                         net (fo=5, unplaced)         0.667    42.762    system/core/rf/mdu_unit/partial_remainder[14]_1[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    43.282 r  system/core/rf/regs_reg_r1_0_31_12_17_i_338/CO[3]
+                         net (fo=1, unplaced)         0.009    43.291    system/core/rf/regs_reg_r1_0_31_12_17_i_338_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    43.408 r  system/core/rf/regs_reg_r1_0_31_12_17_i_280/CO[3]
+                         net (fo=1, unplaced)         0.000    43.408    system/core/rf/regs_reg_r1_0_31_12_17_i_280_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    43.525 r  system/core/rf/regs_reg_r1_0_31_12_17_i_217/CO[3]
+                         net (fo=1, unplaced)         0.000    43.525    system/core/rf/regs_reg_r1_0_31_12_17_i_217_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    43.642 f  system/core/rf/regs_reg_r1_0_31_12_17_i_159/CO[3]
+                         net (fo=1, unplaced)         0.918    44.560    system/core/rf/regs_reg_r1_0_31_12_17_i_159_n_0
+                         LUT3 (Prop_lut3_I1_O)        0.124    44.684 f  system/core/rf/regs_reg_r1_0_31_12_17_i_111/O
+                         net (fo=33, unplaced)        0.521    45.205    system/core/rf/regs_reg_r1_0_31_24_29_i_137_0[9]
+                         LUT2 (Prop_lut2_I0_O)        0.124    45.329 r  system/core/rf/regs_reg_r1_0_31_12_17_i_178/O
+                         net (fo=10, unplaced)        0.492    45.821    system/core/rf/regs_reg_r1_0_31_12_17_i_178_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    45.945 r  system/core/rf/regs_reg_r1_0_31_12_17_i_244/O
+                         net (fo=5, unplaced)         0.667    46.612    system/core/rf/mdu_unit/partial_remainder[15]_2[12]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    47.132 r  system/core/rf/regs_reg_r1_0_31_12_17_i_181/CO[3]
+                         net (fo=1, unplaced)         0.000    47.132    system/core/rf/regs_reg_r1_0_31_12_17_i_181_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    47.413 r  system/core/rf/regs_reg_r1_0_31_12_17_i_165/CO[0]
+                         net (fo=1, unplaced)         0.311    47.724    system/core/rf/regs_reg_r1_0_31_12_17_i_165_n_3
+                         LUT2 (Prop_lut2_I0_O)        0.367    48.091 r  system/core/rf/regs_reg_r1_0_31_12_17_i_116/O
+                         net (fo=49, unplaced)        0.531    48.622    system/core/rf/mdu_unit/quotient_mag[16]
+                         LUT6 (Prop_lut6_I1_O)        0.124    48.746 r  system/core/rf/regs_reg_r1_0_31_12_17_i_353/O
+                         net (fo=5, unplaced)         0.667    49.413    system/core/rf/mdu_unit/partial_remainder[16]_0[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    49.933 r  system/core/rf/regs_reg_r1_0_31_12_17_i_295/CO[3]
+                         net (fo=1, unplaced)         0.009    49.942    system/core/rf/regs_reg_r1_0_31_12_17_i_295_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    50.059 r  system/core/rf/regs_reg_r1_0_31_12_17_i_235/CO[3]
+                         net (fo=1, unplaced)         0.000    50.059    system/core/rf/regs_reg_r1_0_31_12_17_i_235_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    50.176 r  system/core/rf/regs_reg_r1_0_31_12_17_i_171/CO[3]
+                         net (fo=1, unplaced)         0.000    50.176    system/core/rf/regs_reg_r1_0_31_12_17_i_171_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    50.293 r  system/core/rf/regs_reg_r1_0_31_12_17_i_127/CO[3]
+                         net (fo=1, unplaced)         0.000    50.293    system/core/rf/regs_reg_r1_0_31_12_17_i_127_n_0
+                         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    50.472 f  system/core/rf/regs_reg_r1_0_31_12_17_i_75/CO[1]
+                         net (fo=1, unplaced)         0.312    50.784    system/core/rf/regs_reg_r1_0_31_12_17_i_75_n_2
+                         LUT3 (Prop_lut3_I0_O)        0.332    51.116 f  system/core/rf/regs_reg_r1_0_31_12_17_i_46/O
+                         net (fo=38, unplaced)        0.524    51.640    system/core/rf/regs_reg_r1_0_31_24_29_i_137_0[8]
+                         LUT2 (Prop_lut2_I0_O)        0.124    51.764 r  system/core/rf/regs_reg_r1_0_31_24_29_i_311/O
+                         net (fo=11, unplaced)        0.495    52.259    system/core/rf/regs_reg_r1_0_31_24_29_i_311_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    52.383 r  system/core/rf/regs_reg_r1_0_31_12_17_i_275/O
+                         net (fo=5, unplaced)         0.667    53.050    system/core/rf/mdu_unit/partial_remainder[17]_23[12]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    53.570 r  system/core/rf/regs_reg_r1_0_31_12_17_i_212/CO[3]
+                         net (fo=1, unplaced)         0.000    53.570    system/core/rf/regs_reg_r1_0_31_12_17_i_212_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252    53.822 f  system/core/rf/regs_reg_r1_0_31_12_17_i_157/CO[2]
+                         net (fo=1, unplaced)         0.452    54.274    system/core/rf/regs_reg_r1_0_31_12_17_i_157_n_1
+                         LUT2 (Prop_lut2_I0_O)        0.310    54.584 f  system/core/rf/regs_reg_r1_0_31_12_17_i_101/O
+                         net (fo=47, unplaced)        0.530    55.114    system/core/rf/mdu_unit/quotient_mag[14]
+                         LUT2 (Prop_lut2_I0_O)        0.124    55.238 r  system/core/rf/regs_reg_r1_0_31_24_29_i_297/O
+                         net (fo=4, unplaced)         0.473    55.711    system/core/rf/regs_reg_r1_0_31_24_29_i_297_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    55.835 r  system/core/rf/regs_reg_r1_0_31_6_11_i_266/O
+                         net (fo=5, unplaced)         0.667    56.502    system/core/rf/mdu_unit/partial_remainder[18]_22[12]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    57.022 r  system/core/rf/regs_reg_r1_0_31_24_29_i_310/CO[3]
+                         net (fo=1, unplaced)         0.000    57.022    system/core/rf/regs_reg_r1_0_31_24_29_i_310_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    57.139 r  system/core/rf/regs_reg_r1_0_31_12_17_i_166/CO[3]
+                         net (fo=1, unplaced)         0.918    58.057    system/core/rf/regs_reg_r1_0_31_12_17_i_166_n_0
+                         LUT2 (Prop_lut2_I0_O)        0.124    58.181 r  system/core/rf/regs_reg_r1_0_31_12_17_i_122/O
+                         net (fo=1, unplaced)         0.449    58.630    system/core/rf/regs_reg_r1_0_31_12_17_i_122_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    58.754 r  system/core/rf/regs_reg_r1_0_31_12_17_i_66/O
+                         net (fo=43, unplaced)        0.528    59.282    system/core/rf/regs_reg_r1_0_31_24_29_i_137_0[7]
+                         LUT6 (Prop_lut6_I1_O)        0.124    59.406 r  system/core/rf/regs_reg_r1_0_31_12_17_i_349/O
+                         net (fo=5, unplaced)         0.667    60.073    system/core/rf/mdu_unit/partial_remainder[19]_21[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    60.593 r  system/core/rf/regs_reg_r1_0_31_12_17_i_327/CO[3]
+                         net (fo=1, unplaced)         0.009    60.602    system/core/rf/regs_reg_r1_0_31_12_17_i_327_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    60.719 r  system/core/rf/regs_reg_r1_0_31_18_23_i_365/CO[3]
+                         net (fo=1, unplaced)         0.000    60.719    system/core/rf/regs_reg_r1_0_31_18_23_i_365_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    60.836 r  system/core/rf/regs_reg_r1_0_31_18_23_i_295/CO[3]
+                         net (fo=1, unplaced)         0.000    60.836    system/core/rf/regs_reg_r1_0_31_18_23_i_295_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    60.953 r  system/core/rf/regs_reg_r1_0_31_24_29_i_295/CO[3]
+                         net (fo=1, unplaced)         0.000    60.953    system/core/rf/regs_reg_r1_0_31_24_29_i_295_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    61.070 r  system/core/rf/regs_reg_r1_0_31_12_17_i_169/CO[3]
+                         net (fo=1, unplaced)         0.000    61.070    system/core/rf/regs_reg_r1_0_31_12_17_i_169_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    61.351 r  system/core/rf/regs_reg_r1_0_31_12_17_i_125/CO[0]
+                         net (fo=1, unplaced)         0.311    61.662    system/core/rf/regs_reg_r1_0_31_12_17_i_125_n_3
+                         LUT6 (Prop_lut6_I0_O)        0.367    62.029 r  system/core/rf/regs_reg_r1_0_31_12_17_i_68/O
+                         net (fo=51, unplaced)        0.532    62.561    system/core/rf/mdu_unit/quotient_mag[12]
+                         LUT6 (Prop_lut6_I1_O)        0.124    62.685 r  system/core/rf/regs_reg_r1_0_31_12_17_i_350/O
+                         net (fo=5, unplaced)         0.667    63.352    system/core/rf/mdu_unit/partial_remainder[20]_20[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    63.872 r  system/core/rf/regs_reg_r1_0_31_6_11_i_319/CO[3]
+                         net (fo=1, unplaced)         0.009    63.881    system/core/rf/regs_reg_r1_0_31_6_11_i_319_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    63.998 r  system/core/rf/regs_reg_r1_0_31_12_17_i_328/CO[3]
+                         net (fo=1, unplaced)         0.000    63.998    system/core/rf/regs_reg_r1_0_31_12_17_i_328_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    64.115 r  system/core/rf/regs_reg_r1_0_31_18_23_i_271/CO[3]
+                         net (fo=1, unplaced)         0.000    64.115    system/core/rf/regs_reg_r1_0_31_18_23_i_271_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    64.232 r  system/core/rf/regs_reg_r1_0_31_24_29_i_294/CO[3]
+                         net (fo=1, unplaced)         0.000    64.232    system/core/rf/regs_reg_r1_0_31_24_29_i_294_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    64.349 r  system/core/rf/regs_reg_r1_0_31_24_29_i_309/CO[3]
+                         net (fo=1, unplaced)         0.000    64.349    system/core/rf/regs_reg_r1_0_31_24_29_i_309_n_0
+                         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    64.528 f  system/core/rf/regs_reg_r1_0_31_6_11_i_227/CO[1]
+                         net (fo=1, unplaced)         0.312    64.840    system/core/rf/regs_reg_r1_0_31_6_11_i_227_n_2
+                         LUT4 (Prop_lut4_I3_O)        0.332    65.172 f  system/core/rf/regs_reg_r1_0_31_6_11_i_166/O
+                         net (fo=1, unplaced)         0.449    65.621    system/core/rf/regs_reg_r1_0_31_6_11_i_166_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    65.745 f  system/core/rf/regs_reg_r1_0_31_6_11_i_109/O
+                         net (fo=46, unplaced)        0.529    66.274    system/core/rf/regs_reg_r1_0_31_24_29_i_137_0[6]
+                         LUT2 (Prop_lut2_I0_O)        0.124    66.398 r  system/core/rf/regs_reg_r1_0_31_24_29_i_235/O
+                         net (fo=18, unplaced)        0.506    66.904    system/core/rf/regs_reg_r1_0_31_24_29_i_235_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    67.028 r  system/core/rf/regs_reg_r1_0_31_12_17_i_273/O
+                         net (fo=5, unplaced)         0.667    67.695    system/core/rf/mdu_unit/partial_remainder[21]_8[4]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    68.215 r  system/core/rf/regs_reg_r1_0_31_12_17_i_271/CO[3]
+                         net (fo=1, unplaced)         0.000    68.215    system/core/rf/regs_reg_r1_0_31_12_17_i_271_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    68.332 r  system/core/rf/regs_reg_r1_0_31_18_23_i_272/CO[3]
+                         net (fo=1, unplaced)         0.000    68.332    system/core/rf/regs_reg_r1_0_31_18_23_i_272_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    68.449 r  system/core/rf/regs_reg_r1_0_31_24_29_i_291/CO[3]
+                         net (fo=1, unplaced)         0.000    68.449    system/core/rf/regs_reg_r1_0_31_24_29_i_291_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    68.566 r  system/core/rf/regs_reg_r1_0_31_24_29_i_256/CO[3]
+                         net (fo=1, unplaced)         0.000    68.566    system/core/rf/regs_reg_r1_0_31_24_29_i_256_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252    68.818 f  system/core/rf/regs_reg_r1_0_31_6_11_i_181/CO[2]
+                         net (fo=1, unplaced)         0.452    69.270    system/core/rf/regs_reg_r1_0_31_6_11_i_181_n_1
+                         LUT6 (Prop_lut6_I0_O)        0.310    69.580 f  system/core/rf/regs_reg_r1_0_31_6_11_i_121/O
+                         net (fo=55, unplaced)        0.534    70.114    system/core/rf/mdu_unit/quotient_mag[10]
+                         LUT2 (Prop_lut2_I0_O)        0.116    70.230 r  system/core/rf/regs_reg_r1_0_31_24_29_i_214/O
+                         net (fo=5, unplaced)         0.477    70.707    system/core/rf/regs_reg_r1_0_31_24_29_i_214_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    70.831 r  system/core/rf/regs_reg_r1_0_31_18_23_i_156/O
+                         net (fo=5, unplaced)         0.667    71.498    system/core/rf/mdu_unit/partial_remainder[22]_19[12]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    72.018 r  system/core/rf/regs_reg_r1_0_31_6_11_i_216/CO[3]
+                         net (fo=1, unplaced)         0.000    72.018    system/core/rf/regs_reg_r1_0_31_6_11_i_216_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    72.135 r  system/core/rf/regs_reg_r1_0_31_6_11_i_154/CO[3]
+                         net (fo=1, unplaced)         0.000    72.135    system/core/rf/regs_reg_r1_0_31_6_11_i_154_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    72.252 r  system/core/rf/regs_reg_r1_0_31_6_11_i_101/CO[3]
+                         net (fo=1, unplaced)         0.918    73.170    system/core/rf/regs_reg_r1_0_31_6_11_i_101_n_0
+                         LUT5 (Prop_lut5_I1_O)        0.124    73.294 r  system/core/rf/regs_reg_r1_0_31_6_11_i_63/O
+                         net (fo=50, unplaced)        0.531    73.825    system/core/rf/mdu_unit/quotient_mag[9]
+                         LUT6 (Prop_lut6_I1_O)        0.124    73.949 r  system/core/rf/regs_reg_r1_0_31_6_11_i_286/O
+                         net (fo=5, unplaced)         0.667    74.616    system/core/rf/mdu_unit/partial_remainder[23]_18[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    75.136 r  system/core/rf/regs_reg_r1_0_31_6_11_i_281/CO[3]
+                         net (fo=1, unplaced)         0.009    75.145    system/core/rf/regs_reg_r1_0_31_6_11_i_281_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    75.262 r  system/core/rf/regs_reg_r1_0_31_12_17_i_209/CO[3]
+                         net (fo=1, unplaced)         0.000    75.262    system/core/rf/regs_reg_r1_0_31_12_17_i_209_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    75.379 r  system/core/rf/regs_reg_r1_0_31_12_17_i_255/CO[3]
+                         net (fo=1, unplaced)         0.000    75.379    system/core/rf/regs_reg_r1_0_31_12_17_i_255_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    75.496 r  system/core/rf/regs_reg_r1_0_31_18_23_i_203/CO[3]
+                         net (fo=1, unplaced)         0.000    75.496    system/core/rf/regs_reg_r1_0_31_18_23_i_203_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    75.613 r  system/core/rf/regs_reg_r1_0_31_24_29_i_206/CO[3]
+                         net (fo=1, unplaced)         0.000    75.613    system/core/rf/regs_reg_r1_0_31_24_29_i_206_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    75.730 r  system/core/rf/regs_reg_r1_0_31_24_29_i_255/CO[3]
+                         net (fo=1, unplaced)         0.000    75.730    system/core/rf/regs_reg_r1_0_31_24_29_i_255_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    76.011 f  system/core/rf/regs_reg_r1_0_31_6_11_i_160/CO[0]
+                         net (fo=1, unplaced)         0.311    76.322    system/core/rf/regs_reg_r1_0_31_6_11_i_160_n_3
+                         LUT6 (Prop_lut6_I0_O)        0.367    76.689 f  system/core/rf/regs_reg_r1_0_31_6_11_i_105/O
+                         net (fo=57, unplaced)        0.535    77.224    system/core/rf/mdu_unit/quotient_mag[8]
+                         LUT2 (Prop_lut2_I0_O)        0.124    77.348 r  system/core/rf/regs_reg_r1_0_31_18_23_i_157/O
+                         net (fo=3, unplaced)         0.467    77.815    system/core/rf/regs_reg_r1_0_31_18_23_i_157_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    77.939 r  system/core/rf/regs_reg_r1_0_31_24_29_i_101/O
+                         net (fo=5, unplaced)         0.667    78.606    system/core/rf/regs_reg_r1_0_31_18_23_i_157_0[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    79.126 r  system/core/rf/regs_reg_r1_0_31_24_29_i_207/CO[3]
+                         net (fo=1, unplaced)         0.000    79.126    system/core/rf/regs_reg_r1_0_31_24_29_i_207_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    79.243 r  system/core/rf/regs_reg_r1_0_31_6_11_i_123/CO[3]
+                         net (fo=1, unplaced)         0.000    79.243    system/core/rf/regs_reg_r1_0_31_6_11_i_123_n_0
+                         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    79.422 r  system/core/rf/regs_reg_r1_0_31_6_11_i_78/CO[1]
+                         net (fo=1, unplaced)         0.312    79.734    system/core/rf/regs_reg_r1_0_31_6_11_i_78_n_2
+                         LUT5 (Prop_lut5_I0_O)        0.332    80.066 r  system/core/rf/regs_reg_r1_0_31_6_11_i_54/O
+                         net (fo=56, unplaced)        0.534    80.600    system/core/rf/regs_reg_r1_0_31_24_29_i_137_0[5]
+                         LUT6 (Prop_lut6_I1_O)        0.124    80.724 r  system/core/rf/regs_reg_r1_0_31_6_11_i_204/O
+                         net (fo=4, unplaced)         0.663    81.387    system/core/pc_reg/partial_remainder[25]_16[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    81.907 r  system/core/pc_reg/regs_reg_r1_0_31_6_11_i_203/CO[3]
+                         net (fo=1, unplaced)         0.009    81.916    system/core/pc_reg/regs_reg_r1_0_31_6_11_i_203_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    82.033 r  system/core/pc_reg/regs_reg_r1_0_31_6_11_i_239/CO[3]
+                         net (fo=1, unplaced)         0.000    82.033    system/core/pc_reg/regs_reg_r1_0_31_6_11_i_239_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    82.150 r  system/core/pc_reg/regs_reg_r1_0_31_12_17_i_150/CO[3]
+                         net (fo=1, unplaced)         0.000    82.150    system/core/pc_reg/regs_reg_r1_0_31_12_17_i_150_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    82.267 r  system/core/pc_reg/regs_reg_r1_0_31_18_23_i_146/CO[3]
+                         net (fo=1, unplaced)         0.000    82.267    system/core/pc_reg/regs_reg_r1_0_31_18_23_i_146_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    82.384 r  system/core/pc_reg/regs_reg_r1_0_31_24_29_i_91/CO[3]
+                         net (fo=1, unplaced)         0.000    82.384    system/core/pc_reg/regs_reg_r1_0_31_24_29_i_91_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    82.501 r  system/core/pc_reg/regs_reg_r1_0_31_6_11_i_146/CO[3]
+                         net (fo=1, unplaced)         0.000    82.501    system/core/pc_reg/regs_reg_r1_0_31_6_11_i_146_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252    82.753 r  system/core/pc_reg/regs_reg_r1_0_31_6_11_i_91/CO[2]
+                         net (fo=1, unplaced)         0.452    83.205    system/core/pc_reg/regs_reg_r1_0_31_6_11_i_91_n_1
+                         LUT2 (Prop_lut2_I0_O)        0.310    83.515 r  system/core/pc_reg/regs_reg_r1_0_31_6_11_i_59/O
+                         net (fo=64, unplaced)        0.537    84.052    system/core/pc_reg/regs_reg_r1_0_31_6_11_i_79[0]
+                         LUT4 (Prop_lut4_I3_O)        0.124    84.176 r  system/core/pc_reg/regs_reg_r1_0_31_18_23_i_154/O
+                         net (fo=1, unplaced)         0.449    84.625    system/core/rf/regs_reg_r1_0_31_18_23_i_150_1
+                         LUT6 (Prop_lut6_I2_O)        0.124    84.749 r  system/core/rf/regs_reg_r1_0_31_18_23_i_122/O
+                         net (fo=5, unplaced)         0.667    85.416    system/core/rf/mdu_unit/partial_remainder[26]_9[16]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    85.936 r  system/core/rf/regs_reg_r1_0_31_18_23_i_150/CO[3]
+                         net (fo=1, unplaced)         0.000    85.936    system/core/rf/regs_reg_r1_0_31_18_23_i_150_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    86.053 r  system/core/rf/regs_reg_r1_0_31_24_29_i_92/CO[3]
+                         net (fo=1, unplaced)         0.000    86.053    system/core/rf/regs_reg_r1_0_31_24_29_i_92_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    86.170 r  system/core/rf/regs_reg_r1_0_31_0_5_i_185/CO[3]
+                         net (fo=1, unplaced)         0.918    87.088    system/core/rf/regs_reg_r1_0_31_0_5_i_185_n_0
+                         LUT5 (Prop_lut5_I3_O)        0.124    87.212 r  system/core/rf/regs_reg_r1_0_31_0_5_i_141/O
+                         net (fo=59, unplaced)        0.535    87.747    system/core/pc_reg/quotient_mag[4]
+                         LUT6 (Prop_lut6_I1_O)        0.124    87.871 r  system/core/pc_reg/regs_reg_r1_0_31_0_5_i_302/O
+                         net (fo=4, unplaced)         0.663    88.534    system/core/pc_reg/mdu_unit/partial_remainder[27]_15[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    89.054 r  system/core/pc_reg/regs_reg_r1_0_31_6_11_i_143/CO[3]
+                         net (fo=1, unplaced)         0.009    89.063    system/core/rf/regs_reg_r1_0_31_6_11_i_188_0[0]
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    89.180 r  system/core/rf/regs_reg_r1_0_31_6_11_i_178/CO[3]
+                         net (fo=1, unplaced)         0.000    89.180    system/core/rf/regs_reg_r1_0_31_6_11_i_178_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    89.297 r  system/core/rf/regs_reg_r1_0_31_12_17_i_97/CO[3]
+                         net (fo=1, unplaced)         0.000    89.297    system/core/rf/regs_reg_r1_0_31_12_17_i_97_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    89.414 r  system/core/rf/regs_reg_r1_0_31_12_17_i_135/CO[3]
+                         net (fo=1, unplaced)         0.000    89.414    system/core/rf/regs_reg_r1_0_31_12_17_i_135_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    89.531 r  system/core/rf/regs_reg_r1_0_31_18_23_i_136/CO[3]
+                         net (fo=1, unplaced)         0.000    89.531    system/core/rf/regs_reg_r1_0_31_18_23_i_136_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    89.648 r  system/core/rf/regs_reg_r1_0_31_24_29_i_90/CO[3]
+                         net (fo=1, unplaced)         0.000    89.648    system/core/rf/regs_reg_r1_0_31_24_29_i_90_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    89.765 r  system/core/rf/regs_reg_r1_0_31_24_29_i_143/CO[3]
+                         net (fo=1, unplaced)         0.000    89.765    system/core/rf/regs_reg_r1_0_31_24_29_i_143_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    90.046 f  system/core/rf/regs_reg_r1_0_31_0_5_i_195/CO[0]
+                         net (fo=1, unplaced)         0.311    90.357    system/core/rf/regs_reg_r1_0_31_0_5_i_195_n_3
+                         LUT2 (Prop_lut2_I0_O)        0.367    90.724 f  system/core/rf/regs_reg_r1_0_31_0_5_i_145/O
+                         net (fo=73, unplaced)        0.541    91.265    system/core/rf/regs_reg_r1_0_31_24_29_i_137_0[3]
+                         LUT2 (Prop_lut2_I0_O)        0.124    91.389 r  system/core/rf/regs_reg_r1_0_31_18_23_i_95/O
+                         net (fo=4, unplaced)         0.473    91.862    system/core/pc_reg/regs_reg_r1_0_31_24_29_i_179_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    91.986 r  system/core/pc_reg/regs_reg_r1_0_31_24_29_i_50/O
+                         net (fo=5, unplaced)         0.667    92.653    system/core/rf/regs_reg_r1_0_31_24_29_i_88_0[2]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    93.173 r  system/core/rf/regs_reg_r1_0_31_24_29_i_89/CO[3]
+                         net (fo=1, unplaced)         0.000    93.173    system/core/rf/regs_reg_r1_0_31_24_29_i_89_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    93.290 r  system/core/rf/regs_reg_r1_0_31_24_29_i_112/CO[3]
+                         net (fo=1, unplaced)         0.000    93.290    system/core/rf/regs_reg_r1_0_31_24_29_i_112_n_0
+                         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    93.469 r  system/core/rf/regs_reg_r1_0_31_0_5_i_240/CO[1]
+                         net (fo=1, unplaced)         0.312    93.781    system/core/rf/regs_reg_r1_0_31_0_5_i_240_n_2
+                         LUT4 (Prop_lut4_I3_O)        0.332    94.113 r  system/core/rf/regs_reg_r1_0_31_0_5_i_172/O
+                         net (fo=1, unplaced)         0.449    94.562    system/core/rf/regs_reg_r1_0_31_0_5_i_172_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    94.686 r  system/core/rf/regs_reg_r1_0_31_0_5_i_132/O
+                         net (fo=69, unplaced)        0.539    95.225    system/core/pc_reg/quotient_mag[2]
+                         LUT6 (Prop_lut6_I1_O)        0.124    95.349 r  system/core/pc_reg/regs_reg_r1_0_31_0_5_i_212/O
+                         net (fo=4, unplaced)         0.663    96.012    system/core/pc_reg/mdu_unit/partial_remainder[29]_11[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    96.532 r  system/core/pc_reg/regs_reg_r1_0_31_0_5_i_211/CO[3]
+                         net (fo=1, unplaced)         0.009    96.541    system/core/rf/regs_reg_r1_0_31_0_5_i_261_1[0]
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    96.658 r  system/core/rf/regs_reg_r1_0_31_6_11_i_88/CO[3]
+                         net (fo=1, unplaced)         0.000    96.658    system/core/rf/regs_reg_r1_0_31_6_11_i_88_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    96.775 r  system/core/rf/regs_reg_r1_0_31_6_11_i_110/CO[3]
+                         net (fo=1, unplaced)         0.000    96.775    system/core/rf/regs_reg_r1_0_31_6_11_i_110_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    96.892 r  system/core/rf/regs_reg_r1_0_31_12_17_i_49/CO[3]
+                         net (fo=1, unplaced)         0.000    96.892    system/core/rf/regs_reg_r1_0_31_12_17_i_49_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    97.009 r  system/core/rf/regs_reg_r1_0_31_18_23_i_60/CO[3]
+                         net (fo=1, unplaced)         0.000    97.009    system/core/rf/regs_reg_r1_0_31_18_23_i_60_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    97.126 r  system/core/rf/regs_reg_r1_0_31_24_29_i_88/CO[3]
+                         net (fo=1, unplaced)         0.000    97.126    system/core/rf/regs_reg_r1_0_31_24_29_i_88_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    97.243 r  system/core/rf/regs_reg_r1_0_31_24_29_i_111/CO[3]
+                         net (fo=1, unplaced)         0.000    97.243    system/core/rf/regs_reg_r1_0_31_24_29_i_111_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252    97.495 r  system/core/rf/regs_reg_r1_0_31_0_5_i_176/CO[2]
+                         net (fo=1, unplaced)         0.452    97.947    system/core/rf/regs_reg_r1_0_31_0_5_i_176_n_1
+                         LUT6 (Prop_lut6_I0_O)        0.310    98.257 r  system/core/rf/regs_reg_r1_0_31_0_5_i_136/O
+                         net (fo=71, unplaced)        0.540    98.797    system/core/pc_reg/quotient_mag[1]
+                         LUT6 (Prop_lut6_I1_O)        0.124    98.921 r  system/core/pc_reg/regs_reg_r1_0_31_0_5_i_200/O
+                         net (fo=5, unplaced)         0.667    99.588    system/core/pc_reg/mdu_unit/partial_remainder[30]_14[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520   100.108 r  system/core/pc_reg/regs_reg_r1_0_31_0_5_i_150/CO[3]
+                         net (fo=1, unplaced)         0.009   100.117    system/core/rf/regs_reg_r1_0_31_0_5_i_188_1[0]
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   100.234 r  system/core/rf/regs_reg_r1_0_31_6_11_i_89/CO[3]
+                         net (fo=1, unplaced)         0.000   100.234    system/core/rf/regs_reg_r1_0_31_6_11_i_89_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   100.351 r  system/core/rf/regs_reg_r1_0_31_6_11_i_111/CO[3]
+                         net (fo=1, unplaced)         0.000   100.351    system/core/rf/regs_reg_r1_0_31_6_11_i_111_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   100.468 r  system/core/rf/regs_reg_r1_0_31_12_17_i_50/CO[3]
+                         net (fo=1, unplaced)         0.000   100.468    system/core/rf/regs_reg_r1_0_31_12_17_i_50_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   100.585 r  system/core/rf/regs_reg_r1_0_31_18_23_i_46/CO[3]
+                         net (fo=1, unplaced)         0.000   100.585    system/core/rf/regs_reg_r1_0_31_18_23_i_46_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   100.702 r  system/core/rf/regs_reg_r1_0_31_18_23_i_56/CO[3]
+                         net (fo=1, unplaced)         0.000   100.702    system/core/rf/regs_reg_r1_0_31_18_23_i_56_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   100.819 r  system/core/rf/regs_reg_r1_0_31_24_29_i_87/CO[3]
+                         net (fo=1, unplaced)         0.000   100.819    system/core/rf/regs_reg_r1_0_31_24_29_i_87_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   100.936 r  system/core/rf/regs_reg_r1_0_31_12_17_i_100/CO[3]
+                         net (fo=1, unplaced)         0.918   101.854    system/core/rf/regs_reg_r1_0_31_12_17_i_100_n_0
+                         LUT4 (Prop_lut4_I0_O)        0.124   101.978 r  system/core/rf/regs_reg_r1_0_31_12_17_i_52/O
+                         net (fo=75, unplaced)        0.541   102.519    system/core/pc_reg/quotient_mag[0]
+                         LUT6 (Prop_lut6_I1_O)        0.124   102.643 r  system/core/pc_reg/regs_reg_r1_0_31_0_5_i_118/O
+                         net (fo=3, unplaced)         0.657   103.299    system/core/pc_reg/mdu_unit/partial_remainder[31]_12[0]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520   103.819 r  system/core/pc_reg/regs_reg_r1_0_31_0_5_i_119/CO[3]
+                         net (fo=1, unplaced)         0.009   103.828    system/core/rf/regs_reg_r1_0_31_0_5_i_215_0[0]
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   103.945 r  system/core/rf/regs_reg_r1_0_31_0_5_i_142/CO[3]
+                         net (fo=1, unplaced)         0.000   103.945    system/core/rf/regs_reg_r1_0_31_0_5_i_142_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   104.062 r  system/core/rf/regs_reg_r1_0_31_6_11_i_62/CO[3]
+                         net (fo=1, unplaced)         0.000   104.062    system/core/rf/regs_reg_r1_0_31_6_11_i_62_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   104.179 r  system/core/rf/regs_reg_r1_0_31_12_17_i_47/CO[3]
+                         net (fo=1, unplaced)         0.000   104.179    system/core/rf/regs_reg_r1_0_31_12_17_i_47_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   104.296 r  system/core/rf/regs_reg_r1_0_31_12_17_i_112/CO[3]
+                         net (fo=1, unplaced)         0.000   104.296    system/core/rf/regs_reg_r1_0_31_12_17_i_112_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   104.413 r  system/core/rf/regs_reg_r1_0_31_18_23_i_47/CO[3]
+                         net (fo=1, unplaced)         0.000   104.413    system/core/rf/regs_reg_r1_0_31_18_23_i_47_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   104.530 r  system/core/rf/regs_reg_r1_0_31_24_29_i_41/CO[3]
+                         net (fo=1, unplaced)         0.000   104.530    system/core/rf/regs_reg_r1_0_31_24_29_i_41_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   104.647 r  system/core/rf/regs_reg_r1_0_31_24_29_i_66/CO[3]
+                         net (fo=1, unplaced)         0.000   104.647    system/core/rf/regs_reg_r1_0_31_24_29_i_66_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281   104.928 f  system/core/rf/regs_reg_r1_0_31_12_17_i_48/CO[0]
+                         net (fo=51, unplaced)        0.394   105.322    system/core/rf/regs_reg_r1_0_31_24_29_i_66_0[0]
+                         LUT1 (Prop_lut1_I0_O)        0.367   105.689 r  system/core/rf/regs_reg_r1_0_31_0_5_i_177/O
+                         net (fo=1, unplaced)         0.333   106.022    system/core/rf/regs_reg_r1_0_31_0_5_i_177_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595   106.617 r  system/core/rf/regs_reg_r1_0_31_0_5_i_137/CO[3]
+                         net (fo=1, unplaced)         0.009   106.626    system/core/rf/regs_reg_r1_0_31_0_5_i_137_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   106.743 r  system/core/rf/regs_reg_r1_0_31_6_11_i_57/CO[3]
+                         net (fo=1, unplaced)         0.000   106.743    system/core/rf/regs_reg_r1_0_31_6_11_i_57_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   106.860 r  system/core/rf/regs_reg_r1_0_31_6_11_i_71/CO[3]
+                         net (fo=1, unplaced)         0.000   106.860    system/core/rf/regs_reg_r1_0_31_6_11_i_71_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   106.977 r  system/core/rf/regs_reg_r1_0_31_12_17_i_54/CO[3]
+                         net (fo=1, unplaced)         0.000   106.977    system/core/rf/regs_reg_r1_0_31_12_17_i_54_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117   107.094 r  system/core/rf/regs_reg_r1_0_31_18_23_i_36/CO[3]
+                         net (fo=1, unplaced)         0.000   107.094    system/core/rf/regs_reg_r1_0_31_18_23_i_36_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256   107.350 r  system/core/rf/regs_reg_r1_0_31_18_23_i_54/O[2]
+                         net (fo=1, unplaced)         0.452   107.802    system/core/pc_reg/quotient0[14]
+                         LUT5 (Prop_lut5_I3_O)        0.301   108.103 r  system/core/pc_reg/regs_reg_r1_0_31_18_23_i_100/O
+                         net (fo=1, unplaced)         0.449   108.552    system/core/pc_reg/regs_reg_r1_0_31_18_23_i_100_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124   108.676 r  system/core/pc_reg/regs_reg_r1_0_31_18_23_i_51/O
+                         net (fo=1, unplaced)         0.449   109.125    system/core/mdu_unit/regs_reg_r1_0_31_18_23_i_17
+                         LUT6 (Prop_lut6_I0_O)        0.124   109.249 r  system/core/mdu_unit/regs_reg_r1_0_31_18_23_i_29/O
+                         net (fo=1, unplaced)         0.449   109.698    system/core/pc_reg/commit_wdata_reg[23][4]
+                         LUT5 (Prop_lut5_I2_O)        0.124   109.822 r  system/core/pc_reg/regs_reg_r1_0_31_18_23_i_17/O
+                         net (fo=1, unplaced)         0.449   110.271    system/core/pc_reg/regs_reg_r1_0_31_18_23_i_17_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124   110.395 r  system/core/pc_reg/regs_reg_r1_0_31_18_23_i_5/O
+                         net (fo=3, unplaced)         0.351   110.746    system/core/rf/regs_reg_r1_0_31_18_23/DIC1
+                         RAMD32                                       r  system/core/rf/regs_reg_r1_0_31_18_23/RAMC_D1/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_clk_wiz rise edge)
+                                                    100.000   100.000 r  
+    H16                                               0.000   100.000 r  sysclk (IN)
+                         net (fo=0)                   0.000   100.000    clocking_unit/inst/clk_in1
+    H16                  IBUF (Prop_ibuf_I_O)         1.380   101.380 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, unplaced)         0.439   101.819    clocking_unit/inst/clk_in1_pynq_z2_clk_wiz
+                         MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -5.378    96.442 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.760    97.201    clocking_unit/inst/clk_out1_pynq_z2_clk_wiz
+                         BUFG (Prop_bufg_I_O)         0.091    97.292 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=310, unplaced)       0.439    97.731    system/core/rf/regs_reg_r1_0_31_18_23/WCLK
+                         RAMD32                                       r  system/core/rf/regs_reg_r1_0_31_18_23/RAMC_D1/CLK
+                         clock pessimism              0.530    98.262    
+                         clock uncertainty           -0.105    98.157    
+                         RAMD32 (Setup_ramd32_CLK_I)
+                                                     -0.249    97.908    system/core/rf/regs_reg_r1_0_31_18_23/RAMC_D1
+  -------------------------------------------------------------------
+                         required time                         97.908    
+                         arrival time                        -110.746    
+  -------------------------------------------------------------------
+                         slack                                -12.839    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.045ns  (arrival time - required time)
+  Source:                 reset_pipe_reg[0]/C
+                            (rising edge-triggered cell FDPE clocked by clk_out1_pynq_z2_clk_wiz  {rise@0.000ns fall@50.000ns period=100.000ns})
+  Destination:            reset_pipe_reg[1]/D
+                            (rising edge-triggered cell FDPE clocked by clk_out1_pynq_z2_clk_wiz  {rise@0.000ns fall@50.000ns period=100.000ns})
+  Path Group:             clk_out1_pynq_z2_clk_wiz
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_pynq_z2_clk_wiz rise@0.000ns - clk_out1_pynq_z2_clk_wiz rise@0.000ns)
+  Data Path Delay:        0.228ns  (logic 0.147ns (64.493%)  route 0.081ns (35.507%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.145ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -1.102ns
+    Source Clock Delay      (SCD):    -0.966ns
+    Clock Pessimism Removal (CPR):    -0.280ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                  IBUF (Prop_ibuf_I_O)         0.219     0.219 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, unplaced)         0.114     0.333    clocking_unit/inst/clk_in1_pynq_z2_clk_wiz
+                         MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.776    -1.443 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.337    -1.106    clocking_unit/inst/clk_out1_pynq_z2_clk_wiz
+                         BUFG (Prop_bufg_I_O)         0.026    -1.080 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=310, unplaced)       0.114    -0.966    cpu_clk
+                         FDPE                                         r  reset_pipe_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDPE (Prop_fdpe_C_Q)         0.147    -0.819 r  reset_pipe_reg[0]/Q
+                         net (fo=1, unplaced)         0.081    -0.738    reset_pipe[0]
+                         FDPE                                         r  reset_pipe_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                  IBUF (Prop_ibuf_I_O)         0.406     0.406 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, unplaced)         0.259     0.665    clocking_unit/inst/clk_in1_pynq_z2_clk_wiz
+                         MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.410    -1.744 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.355    -1.390    clocking_unit/inst/clk_out1_pynq_z2_clk_wiz
+                         BUFG (Prop_bufg_I_O)         0.029    -1.361 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=310, unplaced)       0.259    -1.102    cpu_clk
+                         FDPE                                         r  reset_pipe_reg[1]/C
+                         clock pessimism              0.280    -0.821    
+                         FDPE (Hold_fdpe_C_D)         0.038    -0.783    reset_pipe_reg[1]
+  -------------------------------------------------------------------
+                         required time                          0.783    
+                         arrival time                          -0.738    
+  -------------------------------------------------------------------
+                         slack                                  0.045    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_out1_pynq_z2_clk_wiz
+Waveform(ns):       { 0.000 50.000 }
+Period(ns):         100.000
+Sources:            { clocking_unit/inst/mmcm_adv_inst/CLKOUT0 }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     BUFG/I              n/a            2.155         100.000     97.845               clocking_unit/inst/clkout1_buf/I
+Max Period        n/a     MMCME2_ADV/CLKOUT0  n/a            213.360       100.000     113.360              clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+Low Pulse Width   Slow    RAMD32/CLK          n/a            1.250         50.000      48.750               system/core/rf/regs_reg_r1_0_31_0_5/RAMA/CLK
+High Pulse Width  Slow    RAMD32/CLK          n/a            1.250         50.000      48.750               system/core/rf/regs_reg_r1_0_31_0_5/RAMA/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clkfbout_pynq_z2_clk_wiz
+  To Clock:  clkfbout_pynq_z2_clk_wiz
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        5.845ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clkfbout_pynq_z2_clk_wiz
+Waveform(ns):       { 0.000 4.000 }
+Period(ns):         8.000
+Sources:            { clocking_unit/inst/mmcm_adv_inst/CLKFBOUT }
+
+Check Type  Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period  n/a     BUFG/I              n/a            2.155         8.000       5.845                clocking_unit/inst/clkf_buf/I
+Max Period  n/a     MMCME2_ADV/CLKFBIN  n/a            100.000       8.000       92.000               clocking_unit/inst/mmcm_adv_inst/CLKFBIN
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  clk_out1_pynq_z2_clk_wiz
+  To Clock:  
+
+Max Delay             4 Endpoints
+Min Delay             4 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 system/core/stop_reason_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_clk_wiz  {rise@0.000ns fall@50.000ns period=100.000ns})
+  Destination:            led[2]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        7.123ns  (logic 4.898ns (68.768%)  route 2.225ns (31.232%))
+  Logic Levels:           3  (LUT4=1 LUT6=1 OBUF=1)
+  Clock Uncertainty:      0.199ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.198ns
+    Phase Error              (PE):    0.097ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                  IBUF (Prop_ibuf_I_O)         1.451     1.451 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, unplaced)         0.584     2.035    clocking_unit/inst/clk_in1_pynq_z2_clk_wiz
+                         MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -5.113    -3.078 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.800    -2.278    clocking_unit/inst/clk_out1_pynq_z2_clk_wiz
+                         BUFG (Prop_bufg_I_O)         0.101    -2.177 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=310, unplaced)       0.584    -1.593    system/core/clk_out1
+                         FDRE                                         r  system/core/stop_reason_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.478    -1.115 r  system/core/stop_reason_reg[2]/Q
+                         net (fo=1, unplaced)         0.965    -0.150    system/core/stop_reason[2]
+                         LUT6 (Prop_lut6_I0_O)        0.295     0.145 r  system/core/led_OBUF[2]_inst_i_2/O
+                         net (fo=2, unplaced)         0.460     0.605    system/core/led_OBUF[2]_inst_i_2_n_0
+                         LUT4 (Prop_lut4_I3_O)        0.116     0.721 r  system/core/led_OBUF[2]_inst_i_1/O
+                         net (fo=1, unplaced)         0.800     1.520    led_OBUF[2]
+    N16                  OBUF (Prop_obuf_I_O)         4.009     5.530 r  led_OBUF[2]_inst/O
+                         net (fo=0)                   0.000     5.530    led[2]
+    N16                                                               r  led[2] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 timed_out_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_clk_wiz  {rise@0.000ns fall@50.000ns period=100.000ns})
+  Destination:            led[0]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        2.695ns  (logic 2.215ns (82.188%)  route 0.480ns (17.812%))
+  Logic Levels:           2  (LUT3=1 OBUF=1)
+  Clock Uncertainty:      0.199ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.198ns
+    Phase Error              (PE):    0.097ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                  IBUF (Prop_ibuf_I_O)         0.219     0.219 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, unplaced)         0.114     0.333    clocking_unit/inst/clk_in1_pynq_z2_clk_wiz
+                         MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.776    -1.443 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.337    -1.106    clocking_unit/inst/clk_out1_pynq_z2_clk_wiz
+                         BUFG (Prop_bufg_I_O)         0.026    -1.080 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=310, unplaced)       0.114    -0.966    cpu_clk
+                         FDRE                                         r  timed_out_reg/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.147    -0.819 f  timed_out_reg/Q
+                         net (fo=5, unplaced)         0.143    -0.676    system/core/watchdog_reg_0_sn_1
+                         LUT3 (Prop_lut3_I2_O)        0.098    -0.578 r  system/core/led_OBUF[0]_inst_i_1/O
+                         net (fo=1, unplaced)         0.337    -0.241    led_OBUF[0]
+    R14                  OBUF (Prop_obuf_I_O)         1.970     1.728 r  led_OBUF[0]_inst/O
+                         net (fo=0)                   0.000     1.728    led[0]
+    R14                                                               r  led[0] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  clk_out1_pynq_z2_clk_wiz
+
+Max Delay             3 Endpoints
+Min Delay             3 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 btn_reset
+                            (input port)
+  Destination:            reset_pipe_reg[0]/PRE
+                            (recovery check against rising-edge clock clk_out1_pynq_z2_clk_wiz  {rise@0.000ns fall@50.000ns period=100.000ns})
+  Path Group:             (none)
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Data Path Delay:        3.181ns  (logic 1.587ns (49.901%)  route 1.594ns (50.099%))
+  Logic Levels:           2  (IBUF=1 LUT2=1)
+  Clock Path Skew:        -2.269ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -2.269ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.199ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.198ns
+    Phase Error              (PE):    0.097ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    D19                                               0.000     0.000 f  btn_reset (IN)
+                         net (fo=0)                   0.000     0.000    btn_reset
+    D19                  IBUF (Prop_ibuf_I_O)         1.463     1.463 f  btn_reset_IBUF_inst/O
+                         net (fo=2, unplaced)         0.800     2.263    btn_reset_IBUF
+                         LUT2 (Prop_lut2_I0_O)        0.124     2.387 f  reset_pipe[2]_i_1/O
+                         net (fo=3, unplaced)         0.794     3.181    reset_request
+                         FDPE                                         f  reset_pipe_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                  IBUF (Prop_ibuf_I_O)         1.380     1.380 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, unplaced)         0.439     1.819    clocking_unit/inst/clk_in1_pynq_z2_clk_wiz
+                         MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -5.378    -3.558 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.760    -2.799    clocking_unit/inst/clk_out1_pynq_z2_clk_wiz
+                         BUFG (Prop_bufg_I_O)         0.091    -2.708 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=310, unplaced)       0.439    -2.269    cpu_clk
+                         FDPE                                         r  reset_pipe_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 btn_reset
+                            (input port)
+  Destination:            reset_pipe_reg[0]/PRE
+                            (removal check against rising-edge clock clk_out1_pynq_z2_clk_wiz  {rise@0.000ns fall@50.000ns period=100.000ns})
+  Path Group:             (none)
+  Path Type:              Removal (Min at Fast Process Corner)
+  Data Path Delay:        0.948ns  (logic 0.276ns (29.150%)  route 0.672ns (70.850%))
+  Logic Levels:           2  (IBUF=1 LUT2=1)
+  Clock Path Skew:        -1.102ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -1.102ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    D19                                               0.000     0.000 f  btn_reset (IN)
+                         net (fo=0)                   0.000     0.000    btn_reset
+    D19                  IBUF (Prop_ibuf_I_O)         0.231     0.231 f  btn_reset_IBUF_inst/O
+                         net (fo=2, unplaced)         0.337     0.568    btn_reset_IBUF
+                         LUT2 (Prop_lut2_I0_O)        0.045     0.613 f  reset_pipe[2]_i_1/O
+                         net (fo=3, unplaced)         0.335     0.948    reset_request
+                         FDPE                                         f  reset_pipe_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                  IBUF (Prop_ibuf_I_O)         0.406     0.406 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, unplaced)         0.259     0.665    clocking_unit/inst/clk_in1_pynq_z2_clk_wiz
+                         MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.410    -1.744 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.355    -1.390    clocking_unit/inst/clk_out1_pynq_z2_clk_wiz
+                         BUFG (Prop_bufg_I_O)         0.029    -1.361 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=310, unplaced)       0.259    -1.102    cpu_clk
+                         FDPE                                         r  reset_pipe_reg[0]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  clkfbout_pynq_z2_clk_wiz
+  To Clock:  
+
+Max Delay             1 Endpoint
+Min Delay             1 Endpoint
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 clocking_unit/inst/mmcm_adv_inst/CLKFBOUT
+                            (clock source 'clkfbout_pynq_z2_clk_wiz'  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            clocking_unit/inst/mmcm_adv_inst/CLKFBIN
+  Path Group:             (none)
+  Path Type:              Max at Fast Process Corner
+  Data Path Delay:        0.643ns  (logic 0.029ns (4.511%)  route 0.614ns (95.489%))
+  Logic Levels:           1  (BUFG=1)
+  Clock Uncertainty:      0.145ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.081ns
+    Phase Error              (PE):    0.097ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkfbout_pynq_z2_clk_wiz fall edge)
+                                                      4.000     4.000 f  
+    H16                                               0.000     4.000 f  sysclk (IN)
+                         net (fo=0)                   0.000     4.000    clocking_unit/inst/clk_in1
+    H16                  IBUF (Prop_ibuf_I_O)         0.406     4.406 f  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, unplaced)         0.259     4.665    clocking_unit/inst/clk_in1_pynq_z2_clk_wiz
+  -------------------------------------------------------------------    -------------------
+                         MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKFBOUT)
+                                                     -2.410     2.256 f  clocking_unit/inst/mmcm_adv_inst/CLKFBOUT
+                         net (fo=1, unplaced)         0.355     2.610    clocking_unit/inst/clkfbout_pynq_z2_clk_wiz
+                         BUFG (Prop_bufg_I_O)         0.029     2.639 f  clocking_unit/inst/clkf_buf/O
+                         net (fo=1, unplaced)         0.259     2.898    clocking_unit/inst/clkfbout_buf_pynq_z2_clk_wiz
+                         MMCME2_ADV                                   f  clocking_unit/inst/mmcm_adv_inst/CLKFBIN
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 clocking_unit/inst/mmcm_adv_inst/CLKFBOUT
+                            (clock source 'clkfbout_pynq_z2_clk_wiz'  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            clocking_unit/inst/mmcm_adv_inst/CLKFBIN
+  Path Group:             (none)
+  Path Type:              Min at Slow Process Corner
+  Data Path Delay:        1.290ns  (logic 0.091ns (7.056%)  route 1.199ns (92.944%))
+  Logic Levels:           1  (BUFG=1)
+  Clock Uncertainty:      0.145ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.081ns
+    Phase Error              (PE):    0.097ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkfbout_pynq_z2_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                  IBUF (Prop_ibuf_I_O)         1.380     1.380 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, unplaced)         0.439     1.819    clocking_unit/inst/clk_in1_pynq_z2_clk_wiz
+  -------------------------------------------------------------------    -------------------
+                         MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKFBOUT)
+                                                     -5.378    -3.558 r  clocking_unit/inst/mmcm_adv_inst/CLKFBOUT
+                         net (fo=1, unplaced)         0.760    -2.799    clocking_unit/inst/clkfbout_pynq_z2_clk_wiz
+                         BUFG (Prop_bufg_I_O)         0.091    -2.708 r  clocking_unit/inst/clkf_buf/O
+                         net (fo=1, unplaced)         0.439    -2.269    clocking_unit/inst/clkfbout_buf_pynq_z2_clk_wiz
+                         MMCME2_ADV                                   r  clocking_unit/inst/mmcm_adv_inst/CLKFBIN
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  clk_out1_pynq_z2_clk_wiz
+
+Max Delay             3 Endpoints
+Min Delay             3 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 clocking_unit/inst/mmcm_adv_inst/LOCKED
+                            (internal pin)
+  Destination:            reset_pipe_reg[0]/PRE
+                            (recovery check against rising-edge clock clk_out1_pynq_z2_clk_wiz  {rise@0.000ns fall@50.000ns period=100.000ns})
+  Path Group:             (none)
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Data Path Delay:        1.718ns  (logic 0.124ns (7.219%)  route 1.594ns (92.781%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Uncertainty:      0.199ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.198ns
+    Phase Error              (PE):    0.097ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         MMCME2_ADV                   0.000     0.000 r  clocking_unit/inst/mmcm_adv_inst/LOCKED
+                         net (fo=1, unplaced)         0.800     0.800    locked
+                         LUT2 (Prop_lut2_I1_O)        0.124     0.924 f  reset_pipe[2]_i_1/O
+                         net (fo=3, unplaced)         0.794     1.718    reset_request
+                         FDPE                                         f  reset_pipe_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                  IBUF (Prop_ibuf_I_O)         1.380     1.380 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, unplaced)         0.439     1.819    clocking_unit/inst/clk_in1_pynq_z2_clk_wiz
+                         MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -5.378    -3.558 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.760    -2.799    clocking_unit/inst/clk_out1_pynq_z2_clk_wiz
+                         BUFG (Prop_bufg_I_O)         0.091    -2.708 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=310, unplaced)       0.439    -2.269    cpu_clk
+                         FDPE                                         r  reset_pipe_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 clocking_unit/inst/mmcm_adv_inst/LOCKED
+                            (internal pin)
+  Destination:            reset_pipe_reg[0]/PRE
+                            (removal check against rising-edge clock clk_out1_pynq_z2_clk_wiz  {rise@0.000ns fall@50.000ns period=100.000ns})
+  Path Group:             (none)
+  Path Type:              Removal (Min at Fast Process Corner)
+  Data Path Delay:        0.717ns  (logic 0.045ns (6.278%)  route 0.672ns (93.722%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Uncertainty:      0.199ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.198ns
+    Phase Error              (PE):    0.097ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         MMCME2_ADV                   0.000     0.000 r  clocking_unit/inst/mmcm_adv_inst/LOCKED
+                         net (fo=1, unplaced)         0.337     0.337    locked
+                         LUT2 (Prop_lut2_I1_O)        0.045     0.382 f  reset_pipe[2]_i_1/O
+                         net (fo=3, unplaced)         0.335     0.717    reset_request
+                         FDPE                                         f  reset_pipe_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                  IBUF (Prop_ibuf_I_O)         0.406     0.406 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, unplaced)         0.259     0.665    clocking_unit/inst/clk_in1_pynq_z2_clk_wiz
+                         MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.410    -1.744 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.355    -1.390    clocking_unit/inst/clk_out1_pynq_z2_clk_wiz
+                         BUFG (Prop_bufg_I_O)         0.029    -1.361 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=310, unplaced)       0.259    -1.102    cpu_clk
+                         FDPE                                         r  reset_pipe_reg[0]/C
+
+
+
+
+

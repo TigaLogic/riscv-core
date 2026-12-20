@@ -1,0 +1,4 @@
+Requested CPU frequency (MHz): 10
+Worst setup slack (ns): -12.234
+Worst hold slack (ns): 0.122
+DRC errors or critical warnings: 0

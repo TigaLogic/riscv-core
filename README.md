@@ -8,7 +8,7 @@ Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020)
 
 | Architecture | Status |
 |---|---|
-| [RV32IM single-cycle](rv32im-single-cycle/README.md) | Active, Instruction Memory (IMEM), Program Counter (PC), Instruction Fetch Integration, Register File (RF), Immediate Generator (ImmGen), Arithmetic Logic Unit (ALU), Instruction Decoder & Control Unit, Branch Unit, Next-PC Logic, Data Memory (DMEM) and Load/Store Unit (LSU) verified and synthesized; RV32I core integrated, functionally verified and system synthesis complete; standalone MDU and RV32IM core integration functionally verified and synthesized |
+| [RV32IM single-cycle](rv32im-single-cycle/README.md) | Active, Instruction Memory (IMEM), Program Counter (PC), Instruction Fetch Integration, Register File (RF), Immediate Generator (ImmGen), Arithmetic Logic Unit (ALU), Instruction Decoder & Control Unit, Branch Unit, Next-PC Logic, Data Memory (DMEM) and Load/Store Unit (LSU) verified and synthesized; RV32I core integrated, functionally verified and system synthesis complete; standalone MDU and RV32IM core integration functionally verified and synthesized; PYNQ-Z2 FPGA implementation, bitstream generation and physical board validation complete |
 | RV32IM multi-cycle | Planned |
 | RV32IM pipeline | Planned |
 | RV64IM pipeline | Planned |
@@ -49,6 +49,12 @@ Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020)
 - [Implemented RV32IM Core architecture](rv32im-single-cycle/docs/architecture/rv32im_core_integration.md)
 - [RV32IM Core integration specification](rv32im-single-cycle/docs/specifications/rv32im_core.md)
 - [RV32IM Core integration verification record](rv32im-single-cycle/docs/experiments/rv32im_core/verification.md)
+- [Implemented PYNQ-Z2 FPGA architecture](rv32im-single-cycle/docs/architecture/pynq_z2_implementation.md)
+- [PYNQ-Z2 top specification](rv32im-single-cycle/docs/specifications/pynq_z2_top.md)
+- [Final RV32IM control signal table](rv32im-single-cycle/docs/specifications/rv32im_instruction_decoder_control_table.md)
+- [System verification and FPGA implementation record](rv32im-single-cycle/docs/experiments/pynq_z2/verification.md)
+- [PYNQ-Z2 board programming guide](rv32im-single-cycle/docs/experiments/pynq_z2/board_programming.md)
+- [Lab 01 physical board validation record](rv32im-single-cycle/docs/experiments/pynq_z2/board_validation.md)
 
 Instruction Memory (IMEM) passed 40 behavioral checks in each simulator and three Icarus parameter rejection checks. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 22 logic LUTs, 0 FFs and 0 BRAMs for the IMEM test image. See the RV32IM Core integration results below for system timing.
 
@@ -74,6 +80,8 @@ The integrated RV32I system passed all 232 checks in each simulator across 20 pr
 
 Multiply/Divide Unit (MDU) passed 6181 checks in each simulator, covering all eight RV32M operations, boundary operands and 512 deterministic random pairs per operation. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 1468 logic LUTs, 189 CARRY4 primitives, 4 DSP48E1s, 0 FFs and 0 latches. All four multiply modes meet the original 20 ns budget; division and remainder exceed it, with a maximum synthesized path estimate of 108.088 ns. Resynthesis with a 125 ns (8 MHz) reference budget meets the specified post-synthesis delay constraints (WNS +16.912 ns, TNS 0).
 
-RV32IM Core integration passed 2329 extended-decoder checks and 271 system checks in each simulator, covering all 48 RV32I/M instructions and 19 dynamic M commits. All 26 prior-module and RV32I regression runs passed. Vivado 2024.1.1 synthesized RV32I and RV32IM on xc7z020clg400-1 with the same 125 ns (8 MHz) constraint and instruction image. RV32IM uses 2896 Slice LUTs (including 176 distributed RAM LUTs), 140 FFs, 253 CARRY4 primitives, 4 DSP48E1s, 0 latches and 0 BRAMs. Post-synthesis WNS is +12.339 ns, critical path estimate is 112.349 ns, and zero combinational loops were reported. Placement and routing, board validation and the official architectural test suite remain pending.
+RV32IM Core integration passed 2329 extended-decoder checks and 271 system checks in each simulator, covering all 48 RV32I/M instructions and 19 dynamic M commits. All 26 prior-module and RV32I regression runs passed. Vivado 2024.1.1 synthesized RV32I and RV32IM on xc7z020clg400-1 with the same 125 ns (8 MHz) constraint and instruction image. RV32IM uses 2896 Slice LUTs (including 176 distributed RAM LUTs), 140 FFs, 253 CARRY4 primitives, 4 DSP48E1s, 0 latches and 0 BRAMs. Post-synthesis WNS is +12.339 ns, critical path estimate is 112.349 ns, and zero combinational loops were reported. See the system verification and FPGA implementation results below for PYNQ-Z2 placement, routing and bitstream generation.
+
+System verification and PYNQ-Z2 FPGA implementation completed using Vivado 2024.1.1. All 30 regression runs passed, with 19359 self-checks in each simulator. Board simulation verified the complete trace, reset, faults and PASS/FAIL signature. The first routed 10 MHz implementation had WNS -12.234 ns. Reducing the target to 6.25 MHz (160 ns) and refining reset synchronization produced final WNS +14.480 ns, WHS +0.122 ns, zero TNS/THS, zero unconstrained internal endpoints and zero DRC errors. The final design uses 2760 Slice LUTs, 97 FFs, 4 DSP48E1s, 0 BRAMs and 1 MMCM. Bitstream generation completed. On 2026-12-20, JTAG programming and configuration readback passed, and the user confirmed the PASS LEDs and BTN0 restart. Lab 01 board validation passed. The official architectural test suite remains pending.
 
 [Original Instruction Memory handoff](docs/handoffs/instruction_memory_handoff.md)

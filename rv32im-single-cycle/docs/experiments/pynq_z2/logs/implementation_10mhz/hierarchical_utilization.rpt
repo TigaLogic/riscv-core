@@ -1,0 +1,41 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 18 22:52:23 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_utilization -hierarchical -file hierarchical_utilization.rpt
+| Design       : pynq_z2_top
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------+-------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|     Instance    |          Module         | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++-----------------+-------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| pynq_z2_top     |                   (top) |       3179 |       3007 |     172 |    0 | 111 |      0 |      0 |          4 |
+|   (pynq_z2_top) |                   (top) |          3 |          3 |       0 |    0 |  17 |      0 |      0 |          0 |
+|   clocking_unit |         pynq_z2_clk_wiz |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|     inst        | pynq_z2_clk_wiz_clk_wiz |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|   system        |       rv32im_system_top |       3176 |       3004 |     172 |    0 |  94 |      0 |      0 |          4 |
+|     (system)    |       rv32im_system_top |          1 |          1 |       0 |    0 |   0 |      0 |      0 |          0 |
+|     core        |             rv32im_core |       3029 |       2985 |      44 |    0 |  94 |      0 |      0 |          4 |
+|       (core)    |             rv32im_core |         32 |         32 |       0 |    0 |  45 |      0 |      0 |          0 |
+|       immgen    |     immediate_generator |         24 |         24 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       mdu_unit  |                     mdu |         52 |         52 |       0 |    0 |   0 |      0 |      0 |          4 |
+|       pc_reg    |         program_counter |       1396 |       1396 |       0 |    0 |  49 |      0 |      0 |          0 |
+|       rf        |           register_file |       1537 |       1493 |      44 |    0 |   0 |      0 |      0 |          0 |
+|     dmem        |             data_memory |        146 |         18 |     128 |    0 |   0 |      0 |      0 |          0 |
++-----------------+-------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

@@ -398,4 +398,41 @@ bash scripts/run_rv32im_synth.sh 125 rv32im
 
 ### 状态
 
-RV32IM 整核集成在两种仿真器上分别通过 2329 项扩展译码检查和 271 项系统检查，覆盖全部 48 条 RV32I/M 指令及 19 条 M 指令动态提交；原有 26 次独立模块和 RV32I 回归运行全部通过。Vivado 2024.1.1 面向 xc7z020clg400-1 在相同 125 ns（8 MHz）约束及指令镜像下分别综合 RV32I 和 RV32IM。RV32IM 使用 2896 个 Slice LUT（其中 176 个分布式 RAM LUT）、140 个 FF、253 个 CARRY4、4 个 DSP48E1、0 个 Latch 和 0 个 BRAM。综合后 WNS +12.339 ns，关键路径估计 112.349 ns，零组合环路。布局布线、上板及官方架构测试套件仍待验证。
+RV32IM 整核集成在两种仿真器上分别通过 2329 项扩展译码检查和 271 项系统检查，覆盖全部 48 条 RV32I/M 指令及 19 条 M 指令动态提交；原有 26 次独立模块和 RV32I 回归运行全部通过。Vivado 2024.1.1 面向 xc7z020clg400-1 在相同 125 ns（8 MHz）约束及指令镜像下分别综合 RV32I 和 RV32IM。RV32IM 使用 2896 个 Slice LUT（其中 176 个分布式 RAM LUT）、140 个 FF、253 个 CARRY4、4 个 DSP48E1、0 个 Latch 和 0 个 BRAM。综合后 WNS +12.339 ns，关键路径估计 112.349 ns，零组合环路。PYNQ-Z2 布局布线及 Bitstream 生成见下方 FPGA 实现章节。
+
+
+## 系统验证与 PYNQ-Z2 FPGA 实现
+
+独立 FPGA Top 复用 RV32IM Core、IMEM、DMEM，使用板载 H16 输入的 125 MHz PHY 参考时钟和 Clocking Wizard。BTN0 及 LOCKED 分别经过三级复位同步，LED0/LED1/LED2/LED3 显示运行、PASS、FAIL 及时钟就绪状态。裸机汇编测试程序自检运算、分支、函数调用、访存及 M 扩展特殊情况，最终把 DMEM 0x1028 的签名加载至 x31 后执行 EBREAK。
+
+- [FPGA Top RTL](rtl/top/pynq_z2_top.sv)
+- [板卡 XDC](constraints/pynq_z2.xdc)
+- [裸机自检程序](verification/programs/pynq_z2_self_test.S)
+- [板级自检 Testbench](verification/tb/pynq_z2_top_tb.sv)
+- [PYNQ-Z2 FPGA 实际架构](docs/architecture/pynq_z2_implementation.md)
+- [PYNQ-Z2 顶层规范](docs/specifications/pynq_z2_top.md)
+- [RV32IM 最终控制信号表](docs/specifications/rv32im_instruction_decoder_control_table.md)
+- [系统验证与 FPGA 实现记录](docs/experiments/pynq_z2/verification.md)
+- [PYNQ-Z2 上板操作说明](docs/experiments/pynq_z2/board_programming.md)
+- [Lab 01 实际上板验证记录](docs/experiments/pynq_z2/board_validation.md)
+
+### 运行
+
+在 rv32im-single-cycle 目录下运行。指令镜像已随仓库保存，重新生成需要 RISC-V GNU 工具链和 Python。
+
+```bash
+bash scripts/build_pynq_z2_self_test.sh
+bash scripts/run_pynq_z2_tb.sh iverilog
+source /path/to/Vivado/2024.1/settings64.sh
+bash scripts/run_pynq_z2_regression.sh
+bash scripts/run_pynq_z2_impl.sh 10
+bash scripts/run_pynq_z2_impl.sh 6.25
+```
+
+实现脚本输出独立运行目录。使用生成的 Clocking Wizard 实际 IP 运行 XSim 时，将该目录中的 `project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz` 路径及对应的 CPU 时钟周期（ns）传入 `bash scripts/run_pynq_z2_tb.sh xsim <IP目录> <周期ns>`。Bitstream 及其他构建产物保存在 Git 忽略的 `build/pynq_z2/` 下。
+
+### 状态
+
+30 次原模块及整核回归全部通过，两个仿真器分别通过 19359 项自检。板级 Testbench 通过 27 项状态检查及 392 项参考 Trace 观测，验证实际 Clocking Wizard 100 ns 与 160 ns 时钟、PASS/FAIL Signature、复位、异常及超时。
+
+10 MHz 初始实现完全布线后 Setup WNS 为 -12.234 ns，未通过时序。最终 6.25 MHz（160 ns）完全布线后 Setup WNS +14.480 ns、Hold WHS +0.122 ns，TNS/THS 均为零，内部未约束端点为零，DRC 无错误或 Critical Warning；使用 2760 个 Slice LUT（含 172 个 LUTRAM LUT）、97 个 FF、256 个 CARRY4、4 个 DSP48E1、0 个 BRAM 和 1 个 MMCM。最终 Bitstream 已成功生成。2026-12-20 通过 USB-JTAG 下载及配置回读验证，用户确认 LD1、LD3 点亮，BTN0 按下四灯熄灭，松开恢复。Lab 01 实际上板验证通过。

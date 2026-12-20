@@ -33,6 +33,8 @@ All eight share the remaining controls below. The raw decode request permits rd=
 
 For all other encodings, the full [RV32I control table](instruction_decoder_control_table.md) applies, with exec_sel=EXEC_ALU and mdu_op=MDU_MUL (000). Reserved opcode/funct3/funct7 combinations preserve the illegal-instruction indication and safe side-effect controls; an indeterminate M funct3 or funct7 does not enable M execution in four-state simulation. CSR and other extension instructions retain the baseline illegal-instruction behavior.
 
+The [consolidated 48-instruction control table](rv32im_instruction_decoder_control_table.md) records the final decoder controls together.
+
 ## Execution and write-back
 
 The MDU receives rs1_data and rs2_data directly and uses the existing [MDU arithmetic specification](mdu.md). The original operand multiplexers supply the independent ALU.

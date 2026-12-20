@@ -1,0 +1,578 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 18 22:52:26 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_methodology -file methodology.rpt
+| Design       : pynq_z2_top
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Fully Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Methodology
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: impl_1
+      Design limits: <entire design considered>
+             Max violations: <unlimited>
+             Violations found: 107
++-----------+----------+--------------------------------------------------------+------------+
+| Rule      | Severity | Description                                            | Violations |
++-----------+----------+--------------------------------------------------------+------------+
+| LUTAR-1   | Warning  | LUT drives async reset alert                           | 1          |
+| SYNTH-10  | Warning  | Wide multiplier                                        | 4          |
+| TIMING-16 | Warning  | Large setup violation                                  | 100        |
+| XDCC-1    | Warning  | Scoped Clock constraint overwritten with the same name | 1          |
+| XDCC-7    | Warning  | Scoped Clock constraint overwritten on the same source | 1          |
++-----------+----------+--------------------------------------------------------+------------+
+
+2. REPORT DETAILS
+-----------------
+LUTAR-1#1 Warning
+LUT drives async reset alert  
+LUT cell reset_pipe[2]_i_1, with 2 or more inputs, drives asynchronous preset/clear pin(s) reset_pipe_reg[0]/PRE, reset_pipe_reg[1]/PRE, reset_pipe_reg[2]/PRE. The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
+Related violations: <none>
+
+SYNTH-10#1 Warning
+Wide multiplier  
+Detected multiplier at system/core/mdu_unit/product of size 16x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#2 Warning
+Wide multiplier  
+Detected multiplier at system/core/mdu_unit/product__0 of size 16x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#3 Warning
+Wide multiplier  
+Detected multiplier at system/core/mdu_unit/product__1 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#4 Warning
+Wide multiplier  
+Detected multiplier at system/core/mdu_unit/product__2 of size 18x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+TIMING-16#1 Warning
+Large setup violation  
+There is a large setup violation of -10.891 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[13]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#2 Warning
+Large setup violation  
+There is a large setup violation of -11.018 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[22]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#3 Warning
+Large setup violation  
+There is a large setup violation of -11.045 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[8]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#4 Warning
+Large setup violation  
+There is a large setup violation of -11.054 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[27]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#5 Warning
+Large setup violation  
+There is a large setup violation of -11.093 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_18_23/RAMC/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#6 Warning
+Large setup violation  
+There is a large setup violation of -11.109 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[24]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#7 Warning
+Large setup violation  
+There is a large setup violation of -11.137 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[23]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#8 Warning
+Large setup violation  
+There is a large setup violation of -11.180 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[28]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#9 Warning
+Large setup violation  
+There is a large setup violation of -11.203 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_24_29/RAMA/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#10 Warning
+Large setup violation  
+There is a large setup violation of -11.228 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[14]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#11 Warning
+Large setup violation  
+There is a large setup violation of -11.233 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_18_23/RAMC/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#12 Warning
+Large setup violation  
+There is a large setup violation of -11.272 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[18]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#13 Warning
+Large setup violation  
+There is a large setup violation of -11.314 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[29]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#14 Warning
+Large setup violation  
+There is a large setup violation of -11.338 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_24_29/RAMC/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#15 Warning
+Large setup violation  
+There is a large setup violation of -11.342 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_30_31__0/SP/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#16 Warning
+Large setup violation  
+There is a large setup violation of -11.348 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_12_17/RAMB/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#17 Warning
+Large setup violation  
+There is a large setup violation of -11.366 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[17]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#18 Warning
+Large setup violation  
+There is a large setup violation of -11.391 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_12_17/RAMB/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#19 Warning
+Large setup violation  
+There is a large setup violation of -11.396 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_24_29/RAMA/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#20 Warning
+Large setup violation  
+There is a large setup violation of -11.417 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[25]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#21 Warning
+Large setup violation  
+There is a large setup violation of -11.460 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[1]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#22 Warning
+Large setup violation  
+There is a large setup violation of -11.464 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[26]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#23 Warning
+Large setup violation  
+There is a large setup violation of -11.489 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_18_23/RAMB/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#24 Warning
+Large setup violation  
+There is a large setup violation of -11.498 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[30]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#25 Warning
+Large setup violation  
+There is a large setup violation of -11.508 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[9]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#26 Warning
+Large setup violation  
+There is a large setup violation of -11.513 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_12_17/RAMC_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#27 Warning
+Large setup violation  
+There is a large setup violation of -11.537 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_24_29/RAMA_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#28 Warning
+Large setup violation  
+There is a large setup violation of -11.542 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_30_31/DP/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#29 Warning
+Large setup violation  
+There is a large setup violation of -11.548 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[31]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#30 Warning
+Large setup violation  
+There is a large setup violation of -11.548 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_6_11/RAMB/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#31 Warning
+Large setup violation  
+There is a large setup violation of -11.560 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[20]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#32 Warning
+Large setup violation  
+There is a large setup violation of -11.569 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_30_31__0/DP/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#33 Warning
+Large setup violation  
+There is a large setup violation of -11.570 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_12_17/RAMA_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#34 Warning
+Large setup violation  
+There is a large setup violation of -11.578 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_18_23/RAMA/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#35 Warning
+Large setup violation  
+There is a large setup violation of -11.587 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_0_5/RAMB/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#36 Warning
+Large setup violation  
+There is a large setup violation of -11.609 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_30_31__0/DP/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#37 Warning
+Large setup violation  
+There is a large setup violation of -11.624 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_24_29/RAMC/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#38 Warning
+Large setup violation  
+There is a large setup violation of -11.629 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_18_23/RAMB/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#39 Warning
+Large setup violation  
+There is a large setup violation of -11.636 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[7]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#40 Warning
+Large setup violation  
+There is a large setup violation of -11.643 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_12_17/RAMC/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#41 Warning
+Large setup violation  
+There is a large setup violation of -11.649 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_18_23/RAMB_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#42 Warning
+Large setup violation  
+There is a large setup violation of -11.653 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_24_29/RAMA_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#43 Warning
+Large setup violation  
+There is a large setup violation of -11.655 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_12_17/RAMC_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#44 Warning
+Large setup violation  
+There is a large setup violation of -11.667 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_30_31/SP/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#45 Warning
+Large setup violation  
+There is a large setup violation of -11.687 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_6_11/RAMB/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#46 Warning
+Large setup violation  
+There is a large setup violation of -11.690 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_30_31/SP/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#47 Warning
+Large setup violation  
+There is a large setup violation of -11.692 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[21]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#48 Warning
+Large setup violation  
+There is a large setup violation of -11.694 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_18_23/RAMA/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#49 Warning
+Large setup violation  
+There is a large setup violation of -11.706 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_30_31__0/SP/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#50 Warning
+Large setup violation  
+There is a large setup violation of -11.708 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_24_29/RAMB/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#51 Warning
+Large setup violation  
+There is a large setup violation of -11.714 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_6_11/RAMC/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#52 Warning
+Large setup violation  
+There is a large setup violation of -11.718 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_12_17/RAMA_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#53 Warning
+Large setup violation  
+There is a large setup violation of -11.733 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_6_11/RAMA/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#54 Warning
+Large setup violation  
+There is a large setup violation of -11.736 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_0_5/RAMB/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#55 Warning
+Large setup violation  
+There is a large setup violation of -11.741 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[12]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#56 Warning
+Large setup violation  
+There is a large setup violation of -11.754 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_18_23/RAMC_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#57 Warning
+Large setup violation  
+There is a large setup violation of -11.759 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[19]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#58 Warning
+Large setup violation  
+There is a large setup violation of -11.759 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_12_17/RAMB_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#59 Warning
+Large setup violation  
+There is a large setup violation of -11.768 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[3]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#60 Warning
+Large setup violation  
+There is a large setup violation of -11.769 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_18_23/RAMC_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#61 Warning
+Large setup violation  
+There is a large setup violation of -11.770 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_24_29/RAMC_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#62 Warning
+Large setup violation  
+There is a large setup violation of -11.779 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_0_5/RAMA_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#63 Warning
+Large setup violation  
+There is a large setup violation of -11.780 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[2]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#64 Warning
+Large setup violation  
+There is a large setup violation of -11.788 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[16]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#65 Warning
+Large setup violation  
+There is a large setup violation of -11.790 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_18_23/RAMB_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#66 Warning
+Large setup violation  
+There is a large setup violation of -11.792 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_6_11/RAMB_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#67 Warning
+Large setup violation  
+There is a large setup violation of -11.799 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[10]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#68 Warning
+Large setup violation  
+There is a large setup violation of -11.805 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_12_17/RAMC/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#69 Warning
+Large setup violation  
+There is a large setup violation of -11.811 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_6_11/RAMA_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#70 Warning
+Large setup violation  
+There is a large setup violation of -11.825 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_12_17/RAMA/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#71 Warning
+Large setup violation  
+There is a large setup violation of -11.831 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_0_5/RAMA_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#72 Warning
+Large setup violation  
+There is a large setup violation of -11.844 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_24_29/RAMB_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#73 Warning
+Large setup violation  
+There is a large setup violation of -11.846 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_12_17/RAMA/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#74 Warning
+Large setup violation  
+There is a large setup violation of -11.846 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_6_11/RAMB_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#75 Warning
+Large setup violation  
+There is a large setup violation of -11.849 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_24_29/RAMB/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#76 Warning
+Large setup violation  
+There is a large setup violation of -11.854 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_6_11/RAMC/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#77 Warning
+Large setup violation  
+There is a large setup violation of -11.887 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[15]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#78 Warning
+Large setup violation  
+There is a large setup violation of -11.889 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_30_31/DP/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#79 Warning
+Large setup violation  
+There is a large setup violation of -11.892 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_18_23/RAMA_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#80 Warning
+Large setup violation  
+There is a large setup violation of -11.898 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[11]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#81 Warning
+Large setup violation  
+There is a large setup violation of -11.901 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_24_29/RAMC_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#82 Warning
+Large setup violation  
+There is a large setup violation of -11.909 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_0_5/RAMB_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#83 Warning
+Large setup violation  
+There is a large setup violation of -11.921 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[6]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#84 Warning
+Large setup violation  
+There is a large setup violation of -11.922 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_12_17/RAMB_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#85 Warning
+Large setup violation  
+There is a large setup violation of -11.943 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_6_11/RAMA_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#86 Warning
+Large setup violation  
+There is a large setup violation of -11.946 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_18_23/RAMA_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#87 Warning
+Large setup violation  
+There is a large setup violation of -11.950 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_6_11/RAMC_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#88 Warning
+Large setup violation  
+There is a large setup violation of -12.005 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_24_29/RAMB_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#89 Warning
+Large setup violation  
+There is a large setup violation of -12.011 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_6_11/RAMC_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#90 Warning
+Large setup violation  
+There is a large setup violation of -12.024 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[5]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#91 Warning
+Large setup violation  
+There is a large setup violation of -12.068 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_0_5/RAMC_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#92 Warning
+Large setup violation  
+There is a large setup violation of -12.091 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_6_11/RAMA/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#93 Warning
+Large setup violation  
+There is a large setup violation of -12.114 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_0_5/RAMB_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#94 Warning
+Large setup violation  
+There is a large setup violation of -12.174 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_0_5/RAMC/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#95 Warning
+Large setup violation  
+There is a large setup violation of -12.176 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_0_5/RAMC/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#96 Warning
+Large setup violation  
+There is a large setup violation of -12.206 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[4]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#97 Warning
+Large setup violation  
+There is a large setup violation of -12.234 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_0_5/RAMC_D1/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#98 Warning
+Large setup violation  
+There is a large setup violation of -9.715 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/commit_wdata_reg[0]/D (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#99 Warning
+Large setup violation  
+There is a large setup violation of -9.759 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r1_0_31_0_5/RAMA/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#100 Warning
+Large setup violation  
+There is a large setup violation of -9.804 ns between system/core/pc_reg/pc_reg[6]_replica/C (clocked by clk_out1_pynq_z2_clk_wiz) and system/core/rf/regs_reg_r2_0_31_0_5/RAMA/I (clocked by clk_out1_pynq_z2_clk_wiz). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+XDCC-1#1 Warning
+Scoped Clock constraint overwritten with the same name  
+A new clock constraint create_clock overrides a previous scoped clock constraint with the same name. It is not recommended to override a scoped (typically an IP) clock constraint and could result in unexpected behaviors.
+New: create_clock -period 8.000 -name sysclk [get_ports sysclk] (Source: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/constraints/pynq_z2.xdc (Line: 5))
+Previous: create_clock -period 8.000 [get_ports sysclk] (Source: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.10MHz.8OObIX0s/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz.xdc (Line: 53))
+Related violations: <none>
+
+XDCC-7#1 Warning
+Scoped Clock constraint overwritten on the same source  
+A new clock constraint create_clock overrides a previous scoped clock constraint defined on the same source. It is not recommended to override a scoped (typically an IP) clock constraint and could result in unexpected behaviors.
+New: create_clock -period 8.000 -name sysclk [get_ports sysclk] (Source: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/constraints/pynq_z2.xdc (Line: 5))
+Previous: create_clock -period 8.000 [get_ports sysclk] (Source: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.10MHz.8OObIX0s/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz.xdc (Line: 53))
+Related violations: <none>
+
+

@@ -1,0 +1,11 @@
+2026-12-20T10:18:58-05:00
+Bus 003 Device 006: ID 0403:6010 Future Technology Devices International, Ltd FT2232C/D/H Dual UART/FIFO IC
+crw-rw-rw- 1 root root 189, 261 Dec 20 10:17 /dev/bus/usb/003/006
+DEVNAME=/dev/bus/usb/003/006
+ID_VENDOR=Xilinx
+ID_MODEL=TUL
+-rw-r--r-- 1 root  root  3800 Feb 11  2026 /etc/udev/rules.d/52-xilinx-digilent-usb.rules
+-r--r--r-- 1 shane shane 3607 Oct 29  2025 /etc/udev/rules.d/52-xilinx-ftdi-usb.rules
+-r--r--r-- 1 shane shane  435 Aug 28  2025 /etc/udev/rules.d/52-xilinx-pcusb.rules
+/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/pynq_z2_top.bit: Xilinx BIT data - from pynq_z2_top;UserID=0XFFFFFFFF;Version=2024.1.1 - for 7z020clg400 - built 2026/12/18(22:51:56) - data length 0x3dbafc
+420e54233b4a08c82b5656e8c336b8fb44362af21b4057f2a8a4c8b67537a76b  /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/pynq_z2_top.bit

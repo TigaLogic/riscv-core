@@ -1,0 +1,77 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 18 22:47:07 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_methodology -file methodology.rpt
+| Design       : pynq_z2_top
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Fully Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Methodology
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: impl_1
+      Design limits: <entire design considered>
+             Max violations: <unlimited>
+             Violations found: 7
++----------+----------+--------------------------------------------------------+------------+
+| Rule     | Severity | Description                                            | Violations |
++----------+----------+--------------------------------------------------------+------------+
+| LUTAR-1  | Warning  | LUT drives async reset alert                           | 1          |
+| SYNTH-10 | Warning  | Wide multiplier                                        | 4          |
+| XDCC-1   | Warning  | Scoped Clock constraint overwritten with the same name | 1          |
+| XDCC-7   | Warning  | Scoped Clock constraint overwritten on the same source | 1          |
++----------+----------+--------------------------------------------------------+------------+
+
+2. REPORT DETAILS
+-----------------
+LUTAR-1#1 Warning
+LUT drives async reset alert  
+LUT cell reset_pipe[2]_i_1, with 2 or more inputs, drives asynchronous preset/clear pin(s) reset_pipe_reg[0]/PRE, reset_pipe_reg[1]/PRE, reset_pipe_reg[2]/PRE. The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
+Related violations: <none>
+
+SYNTH-10#1 Warning
+Wide multiplier  
+Detected multiplier at system/core/mdu_unit/product of size 16x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#2 Warning
+Wide multiplier  
+Detected multiplier at system/core/mdu_unit/product__0 of size 16x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#3 Warning
+Wide multiplier  
+Detected multiplier at system/core/mdu_unit/product__1 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#4 Warning
+Wide multiplier  
+Detected multiplier at system/core/mdu_unit/product__2 of size 18x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+XDCC-1#1 Warning
+Scoped Clock constraint overwritten with the same name  
+A new clock constraint create_clock overrides a previous scoped clock constraint with the same name. It is not recommended to override a scoped (typically an IP) clock constraint and could result in unexpected behaviors.
+New: create_clock -period 8.000 -name sysclk [get_ports sysclk] (Source: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/constraints/pynq_z2.xdc (Line: 5))
+Previous: create_clock -period 8.000 [get_ports sysclk] (Source: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.cdBmXjqP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz.xdc (Line: 53))
+Related violations: <none>
+
+XDCC-7#1 Warning
+Scoped Clock constraint overwritten on the same source  
+A new clock constraint create_clock overrides a previous scoped clock constraint defined on the same source. It is not recommended to override a scoped (typically an IP) clock constraint and could result in unexpected behaviors.
+New: create_clock -period 8.000 -name sysclk [get_ports sysclk] (Source: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/constraints/pynq_z2.xdc (Line: 5))
+Previous: create_clock -period 8.000 [get_ports sysclk] (Source: /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.cdBmXjqP/project/pynq_z2.gen/sources_1/ip/pynq_z2_clk_wiz/pynq_z2_clk_wiz.xdc (Line: 53))
+Related violations: <none>
+
+
