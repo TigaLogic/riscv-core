@@ -16,7 +16,7 @@ Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020)
 ## Current implementation
 
 - [System architecture v0.1](rv32im-single-cycle/docs/architecture/RV32IM_System_Architecture_v0.1.png)
-- [Single-cycle datapath v0.1](rv32im-single-cycle/docs/architecture/RV32IM_Single_Cycle_Datapath_v0.1.png)
+- [Single-cycle datapath v0.2](rv32im-single-cycle/docs/architecture/RV32IM_Single_Cycle_Datapath_v0.2.png)
 - [Instruction Memory (IMEM) specification](rv32im-single-cycle/docs/specifications/instruction_memory.md)
 - [Instruction Memory (IMEM) verification record](rv32im-single-cycle/docs/experiments/instruction_memory/verification.md)
 - [Program Counter (PC) specification](rv32im-single-cycle/docs/specifications/program_counter.md)

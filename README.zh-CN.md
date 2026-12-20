@@ -16,7 +16,7 @@
 ## 当前实现
 
 - [系统架构 v0.1](rv32im-single-cycle/docs/architecture/RV32IM_System_Architecture_v0.1.png)
-- [单周期数据通路 v0.1](rv32im-single-cycle/docs/architecture/RV32IM_Single_Cycle_Datapath_v0.1.png)
+- [单周期数据通路 v0.2](rv32im-single-cycle/docs/architecture/RV32IM_Single_Cycle_Datapath_v0.2.png)
 - [指令存储器（IMEM）设计规范](rv32im-single-cycle/docs/specifications/instruction_memory.md)
 - [指令存储器（IMEM）验证记录](rv32im-single-cycle/docs/experiments/instruction_memory/verification.md)
 - [程序计数器（PC）设计规范](rv32im-single-cycle/docs/specifications/program_counter.md)

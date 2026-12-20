@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1044" viewBox="0 0 2000 1044">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a3a"/></marker>
+<marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7d6e"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#2b63a6"/></marker>
+</defs>
+<rect width="2000" height="1044" fill="#ffffff"/>
+<text x="1000" y="56" font-family="DejaVu Sans, Verdana, sans-serif" font-size="40" fill="#1e2a3a" text-anchor="middle" font-weight="bold">RV32IM Single-Cycle Datapath</text>
+<text x="1000" y="84" font-family="DejaVu Sans, Verdana, sans-serif" font-size="18" fill="#4a5566" text-anchor="middle" font-weight="normal">32-bit RISC-V core   •   Separate ALU and MDU   •   Harvard-style memory interface</text>
+<polyline points="1880,485 1933,485 1933,110 588,110 588,347 613,347" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="1000" y="104" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="15" fill="#1e2a3a" text-anchor="middle" font-weight="normal">wb_data</text>
+<polyline points="335,293 340,293 340,150" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter"/>
+<polyline points="340,150 25,150 25,335 88,335" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polyline points="340,150 1795,150 1795,532 1832,532" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<circle cx="340" cy="150" r="3.6" fill="#1e2a3a"/>
+<text x="1000" y="143" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="15" fill="#1e2a3a" text-anchor="middle" font-weight="normal">pc_plus4</text>
+<polyline points="335,533 358,533 358,182 45,182 45,387 88,387" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="150" y="176" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="14" fill="#1e2a3a" text-anchor="start" font-weight="normal">pc_target = pc + imm</text>
+<polyline points="1382,232 1397,232 1397,215 63,215 63,437 88,437" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="650" y="209" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="15" fill="#1e2a3a" text-anchor="start" font-weight="normal">jalr_target = alu_result &amp; ~1</text>
+<polyline points="238,387 238,247 968,247 968,365 1007,365" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="620" y="241" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="15" fill="#1e2a3a" text-anchor="start" font-weight="normal">pc</text>
+<text x="69" y="303" font-family="DejaVu Sans, Verdana, sans-serif" font-size="19" fill="#1e2a3a" text-anchor="start" font-weight="bold">Next PC</text>
+<polygon points="88,311 135,323 135,451 88,463" fill="#ffffff" stroke="#1e2a3a" stroke-width="2"/>
+<text x="112" y="391" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="middle" font-weight="bold">MUX</text>
+<line x1="112" y1="505" x2="112" y2="465" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ahc)"/>
+<text x="120" y="485" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#2b63a6" text-anchor="start" font-weight="normal">next_pc_sel</text>
+<text x="120" y="502" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#2b63a6" text-anchor="start" font-weight="normal">branch_taken</text>
+<polyline points="135,387 176,387" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="176" y="337" width="46" height="101" fill="#ffffff" stroke="#1e2a3a" stroke-width="2.0"/>
+<text x="199" y="395" font-family="DejaVu Sans, Verdana, sans-serif" font-size="22" fill="#1e2a3a" text-anchor="middle" font-weight="bold">PC</text>
+<polyline points="191,438 199,427 207,438" fill="none" stroke="#1e2a3a" stroke-width="1.6"/>
+<line x1="199" y1="470" x2="199" y2="440" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ahc)"/>
+<text x="205" y="458" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#2b63a6" text-anchor="start" font-weight="normal">pc_en</text>
+<polyline points="222,387 380,387" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<circle cx="238" cy="387" r="3.6" fill="#1e2a3a"/>
+<polyline points="238,387 238,517 257,517" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<circle cx="238" cy="293" r="3.6" fill="#1e2a3a"/>
+<polyline points="238,293 257,293" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="257" y="271" width="78" height="46" fill="#ffffff" stroke="#1e2a3a" stroke-width="2.0"/>
+<text x="296" y="302" font-family="DejaVu Sans, Verdana, sans-serif" font-size="22" fill="#1e2a3a" text-anchor="middle" font-weight="bold">+4</text>
+<rect x="257" y="505" width="78" height="57" fill="#ffffff" stroke="#1e2a3a" stroke-width="2.0"/>
+<text x="296" y="528" font-family="DejaVu Sans, Verdana, sans-serif" font-size="18" fill="#1e2a3a" text-anchor="middle" font-weight="bold">ADD</text>
+<text x="296" y="551" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" fill="#1e2a3a" text-anchor="middle" font-weight="normal">PC + imm</text>
+<rect x="380" y="329" width="145" height="159" fill="#ffffff" stroke="#1e2a3a" stroke-width="2.0"/>
+<text x="453" y="360" font-family="DejaVu Sans, Verdana, sans-serif" font-size="22" fill="#1e2a3a" text-anchor="middle" font-weight="bold">IMEM</text>
+<text x="387" y="384" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="start" font-weight="normal">addr</text>
+<text x="518" y="411" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="end" font-weight="normal">instr</text>
+<text x="453" y="452" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" fill="#4a5566" text-anchor="middle" font-weight="normal">Instruction ROM</text>
+<polyline points="525,420 563,420" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter"/>
+<circle cx="563" cy="420" r="3.6" fill="#1e2a3a"/>
+<polyline points="563,420 563,373 613,373" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="565" y="364" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#1e2a3a" text-anchor="start" font-weight="normal">[11:7]</text>
+<polyline points="563,420 613,420" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="561" y="411" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#1e2a3a" text-anchor="start" font-weight="normal">[19:15]</text>
+<circle cx="563" cy="466" r="3.6" fill="#1e2a3a"/>
+<polyline points="563,420 563,825" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polyline points="563,466 613,466" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="561" y="457" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#1e2a3a" text-anchor="start" font-weight="normal">[24:20]</text>
+<circle cx="563" cy="684" r="3.6" fill="#1e2a3a"/>
+<polyline points="563,684 613,684" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="567" y="675" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#1e2a3a" text-anchor="start" font-weight="normal">instr</text>
+<rect x="613" y="292" width="204" height="258" fill="#ffffff" stroke="#1e2a3a" stroke-width="2.0"/>
+<text x="715" y="321" font-family="DejaVu Sans, Verdana, sans-serif" font-size="22" fill="#1e2a3a" text-anchor="middle" font-weight="bold">Register File</text>
+<text x="622" y="352" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="start" font-weight="normal">wdata</text>
+<text x="626" y="379" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="start" font-weight="normal">rd</text>
+<text x="626" y="426" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="start" font-weight="normal">rs1</text>
+<text x="626" y="472" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="start" font-weight="normal">rs2</text>
+<text x="807" y="392" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="end" font-weight="normal">rdata1</text>
+<text x="807" y="486" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="end" font-weight="normal">rdata2</text>
+<text x="715" y="518" font-family="DejaVu Sans, Verdana, sans-serif" font-size="15" fill="#4a5566" text-anchor="middle" font-weight="normal">32 × 32   |   x0 = 0</text>
+<polyline points="780,550 788,539 796,550" fill="none" stroke="#1e2a3a" stroke-width="1.6"/>
+<line x1="650" y1="585" x2="650" y2="552" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ahc)"/>
+<text x="657" y="570" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#2b63a6" text-anchor="start" font-weight="normal">rf_we</text>
+<polyline points="817,386 908,386 908,330 1007,330" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<circle cx="832" cy="386" r="3.6" fill="#1e2a3a"/>
+<circle cx="872" cy="386" r="3.6" fill="#1e2a3a"/>
+<text x="877" y="403" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="14" fill="#1e2a3a" text-anchor="start" font-weight="normal">rs1_data</text>
+<polyline points="832,386 832,268 1117,268" fill="none" stroke="#0f7d6e" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#aht)"/>
+<polyline points="872,386 872,566" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polyline points="817,480 1007,480" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<circle cx="838" cy="480" r="3.6" fill="#1e2a3a"/>
+<circle cx="850" cy="480" r="3.6" fill="#0f7d6e"/>
+<circle cx="935" cy="480" r="3.6" fill="#1e2a3a"/>
+<text x="940" y="473" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#1e2a3a" text-anchor="start" font-weight="normal">rs2_data</text>
+<polyline points="850,480 850,300 1117,300" fill="none" stroke="#0f7d6e" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#aht)"/>
+<polyline points="935,480 935,566" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polyline points="838,480 838,795 1310,795 1310,520 1337,520" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="1080" y="789" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="14" fill="#1e2a3a" text-anchor="start" font-weight="normal">rs2_data (store)</text>
+<rect x="847" y="566" width="126" height="67" fill="#ffffff" stroke="#1e2a3a" stroke-width="2.0"/>
+<text x="910" y="590" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="middle" font-weight="bold">Branch</text>
+<text x="910" y="610" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="middle" font-weight="bold">Comparator</text>
+<text x="910" y="627" font-family="DejaVu Sans, Verdana, sans-serif" font-size="10" fill="#4a5566" text-anchor="middle" font-weight="normal">signed / unsigned</text>
+<line x1="870" y1="742" x2="870" y2="635" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ahc)"/>
+<text x="853" y="757" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#2b63a6" text-anchor="start" font-weight="normal">funct3 · branch_en</text>
+<line x1="950" y1="635" x2="950" y2="712" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ahc)"/>
+<text x="957" y="714" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#2b63a6" text-anchor="start" font-weight="normal">branch_taken</text>
+<text x="957" y="729" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#2b63a6" text-anchor="start" font-weight="normal">→ Next PC</text>
+<rect x="613" y="654" width="204" height="71" fill="#ffffff" stroke="#1e2a3a" stroke-width="2.0"/>
+<text x="715" y="682" font-family="DejaVu Sans, Verdana, sans-serif" font-size="22" fill="#1e2a3a" text-anchor="middle" font-weight="bold">ImmGen</text>
+<text x="715" y="710" font-family="DejaVu Sans, Verdana, sans-serif" font-size="15" fill="#4a5566" text-anchor="middle" font-weight="normal">I / S / B / U / J</text>
+<line x1="715" y1="790" x2="715" y2="727" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ahc)"/>
+<text x="723" y="778" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#2b63a6" text-anchor="start" font-weight="normal">imm_sel</text>
+<polyline points="817,693 982,693 982,530 1007,530" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<circle cx="825" cy="693" r="3.6" fill="#1e2a3a"/>
+<text x="900" y="688" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="14" fill="#1e2a3a" text-anchor="start" font-weight="normal">imm</text>
+<polyline points="825,693 825,737 226,737 226,548 257,548" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="415" y="731" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="14" fill="#1e2a3a" text-anchor="middle" font-weight="normal">imm (B/J offset)</text>
+<polygon points="1007,313 1055,325 1055,418 1007,430" fill="#ffffff" stroke="#1e2a3a" stroke-width="2"/>
+<text x="1031" y="377" font-family="DejaVu Sans, Verdana, sans-serif" font-size="17" fill="#1e2a3a" text-anchor="middle" font-weight="bold">A</text>
+<text x="990" y="407" font-family="DejaVu Sans, Verdana, sans-serif" font-size="19" fill="#1e2a3a" text-anchor="middle" font-weight="bold">0</text>
+<polyline points="996,400 1007,400" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<line x1="1031" y1="455" x2="1031" y2="432" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ahc)"/>
+<text x="1024" y="450" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#2b63a6" text-anchor="end" font-weight="normal">alu_src_a</text>
+<polygon points="1007,457 1055,469 1055,548 1007,560" fill="#ffffff" stroke="#1e2a3a" stroke-width="2"/>
+<text x="1031" y="514" font-family="DejaVu Sans, Verdana, sans-serif" font-size="17" fill="#1e2a3a" text-anchor="middle" font-weight="bold">B</text>
+<line x1="1031" y1="595" x2="1031" y2="555" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ahc)"/>
+<text x="1038" y="585" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#2b63a6" text-anchor="start" font-weight="normal">alu_src_b</text>
+<polyline points="1055,373 1073,373 1073,389 1095,389" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polyline points="1055,510 1073,510 1073,520 1095,520" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<polygon points="1095,355 1245,405 1245,510 1095,562 1095,492 1123,462 1095,432" fill="#ffffff" stroke="#1e2a3a" stroke-width="2"/>
+<text x="1115" y="395" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="start" font-weight="bold">A</text>
+<text x="1115" y="526" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="start" font-weight="bold">B</text>
+<text x="1167" y="459" font-family="DejaVu Sans, Verdana, sans-serif" font-size="32" fill="#1e2a3a" text-anchor="middle" font-weight="bold">ALU</text>
+<text x="1167" y="489" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#4a5566" text-anchor="middle" font-weight="normal">RV32I</text>
+<line x1="1167" y1="590" x2="1167" y2="540" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ahc)"/>
+<text x="1175" y="583" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#2b63a6" text-anchor="start" font-weight="normal">alu_op</text>
+<polyline points="1245,458 1337,458" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="1258" y="447" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#1e2a3a" text-anchor="start" font-weight="normal">EA</text>
+<circle cx="1273" cy="458" r="3.6" fill="#1e2a3a"/>
+<circle cx="1288" cy="458" r="3.6" fill="#1e2a3a"/>
+<polyline points="1273,458 1273,232 1293,232" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="1293" y="220" width="89" height="24" fill="#ffffff" stroke="#1e2a3a" stroke-width="2.0"/>
+<text x="1338" y="238" font-family="DejaVu Sans, Verdana, sans-serif" font-size="15" fill="#1e2a3a" text-anchor="middle" font-weight="bold">&amp; ~1</text>
+<polyline points="1288,458 1288,343 1335,343" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="1117" y="250" width="148" height="76" fill="#e6f4f1" stroke="#0f7d6e" stroke-width="2.0"/>
+<text x="1191" y="282" font-family="DejaVu Sans, Verdana, sans-serif" font-size="24" fill="#0f7d6e" text-anchor="middle" font-weight="bold">MDU</text>
+<text x="1191" y="307" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#0f7d6e" text-anchor="middle" font-weight="normal">RV32M</text>
+<line x1="1191" y1="348" x2="1191" y2="328" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ahc)"/>
+<text x="1198" y="344" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#2b63a6" text-anchor="start" font-weight="normal">mdu_op</text>
+<polyline points="1265,291 1295,291 1295,296 1335,296" fill="none" stroke="#0f7d6e" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#aht)"/>
+<text x="1281" y="280" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#0f7d6e" text-anchor="start" font-weight="normal">mdu</text>
+<text x="1361" y="272" font-family="DejaVu Sans, Verdana, sans-serif" font-size="17" fill="#1e2a3a" text-anchor="middle" font-weight="bold">Exec MUX</text>
+<polygon points="1335,280 1387,290 1387,365 1335,375" fill="#ffffff" stroke="#1e2a3a" stroke-width="2"/>
+<text x="1361" y="330" font-family="DejaVu Sans, Verdana, sans-serif" font-size="17" fill="#1e2a3a" text-anchor="middle" font-weight="bold">EX</text>
+<line x1="1361" y1="395" x2="1361" y2="377" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ahc)"/>
+<text x="1355" y="393" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#2b63a6" text-anchor="end" font-weight="normal">exec_sel</text>
+<polyline points="1387,327 1773,327 1773,430 1832,430" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="1570" y="319" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="15" fill="#1e2a3a" text-anchor="middle" font-weight="normal">exec_result</text>
+<rect x="1337" y="395" width="173" height="236" fill="#ffffff" stroke="#1e2a3a" stroke-width="2.0"/>
+<text x="1423" y="424" font-family="DejaVu Sans, Verdana, sans-serif" font-size="24" fill="#1e2a3a" text-anchor="middle" font-weight="bold">LSU</text>
+<text x="1345" y="464" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="start" font-weight="normal">EA</text>
+<text x="1345" y="526" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="start" font-weight="normal">store</text>
+<text x="1423" y="566" font-family="DejaVu Sans, Verdana, sans-serif" font-size="15" fill="#4a5566" text-anchor="middle" font-weight="normal">Byte lanes</text>
+<text x="1423" y="587" font-family="DejaVu Sans, Verdana, sans-serif" font-size="15" fill="#4a5566" text-anchor="middle" font-weight="normal">Align / extend</text>
+<line x1="1423" y1="672" x2="1423" y2="633" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ahc)"/>
+<text x="1432" y="662" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#2b63a6" text-anchor="start" font-weight="normal">funct3 / mem_read / mem_write</text>
+<polyline points="1437,395 1437,376 1785,376 1785,480 1832,480" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="1598" y="368" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="15" fill="#1e2a3a" text-anchor="middle" font-weight="normal">load_result</text>
+<rect x="1596" y="395" width="159" height="236" fill="#ffffff" stroke="#1e2a3a" stroke-width="2.0"/>
+<text x="1675" y="424" font-family="DejaVu Sans, Verdana, sans-serif" font-size="24" fill="#1e2a3a" text-anchor="middle" font-weight="bold">DMEM</text>
+<polyline points="1510,450 1596,450" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="1552" y="442" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#1e2a3a" text-anchor="middle" font-weight="normal">addr</text>
+<text x="1604" y="456" font-family="DejaVu Sans, Verdana, sans-serif" font-size="15" fill="#1e2a3a" text-anchor="start" font-weight="normal">addr</text>
+<polyline points="1510,493 1596,493" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="1552" y="485" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#1e2a3a" text-anchor="middle" font-weight="normal">wdata</text>
+<text x="1604" y="499" font-family="DejaVu Sans, Verdana, sans-serif" font-size="15" fill="#1e2a3a" text-anchor="start" font-weight="normal">wdata</text>
+<polyline points="1510,538 1596,538" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="1552" y="530" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#1e2a3a" text-anchor="middle" font-weight="normal">wstrb</text>
+<text x="1604" y="544" font-family="DejaVu Sans, Verdana, sans-serif" font-size="15" fill="#1e2a3a" text-anchor="start" font-weight="normal">wstrb</text>
+<polyline points="1596,584 1510,584" fill="none" stroke="#1e2a3a" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="1552" y="576" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#1e2a3a" text-anchor="middle" font-weight="normal">rdata</text>
+<text x="1604" y="590" font-family="DejaVu Sans, Verdana, sans-serif" font-size="15" fill="#1e2a3a" text-anchor="start" font-weight="normal">rdata</text>
+<text x="1675" y="621" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" fill="#4a5566" text-anchor="middle" font-weight="normal">Local RAM</text>
+<polyline points="1729,631 1737,620 1745,631" fill="none" stroke="#1e2a3a" stroke-width="1.6"/>
+<line x1="1675" y1="672" x2="1675" y2="633" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ahc)"/>
+<text x="1683" y="662" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#2b63a6" text-anchor="start" font-weight="normal">dmem_ren / dmem_wen</text>
+<text x="1855" y="390" font-family="DejaVu Sans, Verdana, sans-serif" font-size="19" fill="#1e2a3a" text-anchor="middle" font-weight="bold">Write-back</text>
+<polygon points="1832,401 1880,415 1880,556 1832,570" fill="#ffffff" stroke="#1e2a3a" stroke-width="2"/>
+<text x="1855" y="489" font-family="DejaVu Sans, Verdana, sans-serif" font-size="17" fill="#1e2a3a" text-anchor="middle" font-weight="bold">WB</text>
+<text x="1813" y="423" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#1e2a3a" text-anchor="middle" font-weight="normal">EX</text>
+<text x="1813" y="473" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#1e2a3a" text-anchor="middle" font-weight="normal">LD</text>
+<text x="1813" y="525" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#1e2a3a" text-anchor="middle" font-weight="normal">PC4</text>
+<line x1="1855" y1="610" x2="1855" y2="559" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ahc)"/>
+<text x="1863" y="601" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="13" fill="#2b63a6" text-anchor="start" font-weight="normal">wb_sel</text>
+<rect x="380" y="827" width="641" height="136" fill="#eef5fb" stroke="#2b63a6" stroke-width="2.0"/>
+<text x="700" y="859" font-family="DejaVu Sans, Verdana, sans-serif" font-size="25" fill="#2b63a6" text-anchor="middle" font-weight="bold">Instruction Decoder &amp; Control Unit</text>
+<text x="401" y="890" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="start" font-weight="normal">alu_src_a/b  ·  alu_op  ·  imm_sel  ·  mdu_op  ·  exec_sel</text>
+<text x="401" y="918" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="start" font-weight="normal">branch_en  ·  funct3  ·  next_pc_sel  ·  wb_sel</text>
+<text x="401" y="946" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="start" font-weight="normal">reg_write  ·  mem_read/write  ·  illegal_instr  ·  ecall_req / ebreak_req</text>
+<line x1="1021" y1="895" x2="1101" y2="895" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ahc)"/>
+<rect x="1103" y="827" width="652" height="136" fill="#f3f1f8" stroke="#5a4a8a" stroke-width="2.0"/>
+<text x="1429" y="859" font-family="DejaVu Sans, Verdana, sans-serif" font-size="25" fill="#5a4a8a" text-anchor="middle" font-weight="bold">Execution Guard &amp; Commit Trace</text>
+<text x="1124" y="890" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="start" font-weight="normal">Fetch / data access faults  ·  target / access alignment  ·  stop</text>
+<text x="1124" y="918" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="start" font-weight="normal">pc_en   |   rf_we   |   dmem_ren/wen   |   commit_valid</text>
+<text x="1124" y="946" font-family="DejaVu Sans, Verdana, sans-serif" font-size="16" fill="#1e2a3a" text-anchor="start" font-weight="normal">Clocked status: halted  ·  fault  ·  stop_reason  ·  commit trace</text>
+<line x1="30" y1="993" x2="1970" y2="993" stroke="#c8ced6" stroke-width="1.5"/>
+<line x1="33" y1="1015" x2="75" y2="1015" stroke="#1e2a3a" stroke-width="2"/>
+<text x="84" y="1020" font-family="DejaVu Sans, Verdana, sans-serif" font-size="15" fill="#4a5566" text-anchor="start" font-weight="normal">Data signal</text>
+<line x1="222" y1="1015" x2="265" y2="1015" stroke="#2b63a6" stroke-width="1.6" stroke-dasharray="5,4"/>
+<text x="274" y="1020" font-family="DejaVu Sans, Verdana, sans-serif" font-size="15" fill="#4a5566" text-anchor="start" font-weight="normal">Control / named connection</text>
+<text x="1970" y="1020" font-family="DejaVu Sans, Verdana, sans-serif" font-size="15" fill="#4a5566" text-anchor="end" font-weight="normal">Architecture overview  •  PYNQ-Z2 / XC7Z020  •  v0.2</text>
+</svg>

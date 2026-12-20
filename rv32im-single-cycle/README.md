@@ -7,7 +7,8 @@
 Independent instruction ROM for the RV32IM Single-Cycle Architecture v0.1, targeting PYNQ-Z2 (XC7Z020). The default capacity is 256 × 32 bits (1 KiB). Asynchronous instruction fetch uses a 32-bit byte address, returns a 32-bit instruction and asserts an access fault for misaligned or out-of-range addresses. The ROM supports a configurable aligned base, positive depth and optional word-oriented hex initialization. Uninitialized words are zero.
 
 - [Architecture v0.1](docs/architecture/RV32IM_System_Architecture_v0.1.png)
-- [Single-cycle datapath v0.1](docs/architecture/RV32IM_Single_Cycle_Datapath_v0.1.png)
+- [Single-cycle datapath v0.2](docs/architecture/RV32IM_Single_Cycle_Datapath_v0.2.png)
+- [Editable single-cycle datapath v0.2 (SVG)](docs/architecture/RV32IM_Single_Cycle_Datapath_v0.2.svg)
 - [Editable architecture diagrams](docs/architecture/RV32IM_Architecture_v0.1.drawio)
 - [RTL](rtl/memory/instruction_memory.sv)
 - [Interface and design specification](docs/specifications/instruction_memory.md)
