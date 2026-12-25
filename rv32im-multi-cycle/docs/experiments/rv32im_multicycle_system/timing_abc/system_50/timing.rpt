@@ -1,0 +1,1819 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 25 11:24:19 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing_summary -delay_type min_max -report_unconstrained -max_paths 10 -file timing.rpt
+| Design       : rv32im_multicycle_system
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (0)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+     -0.998      -39.980                     91                 3220        0.040        0.000                      0                 3220        8.750        0.000                       0                   847  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock    Waveform(ns)       Period(ns)      Frequency(MHz)
+-----    ------------       ----------      --------------
+cpu_clk  {0.000 10.000}     20.000          50.000          
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+cpu_clk            -0.998      -39.980                     91                 3220        0.040        0.000                      0                 3220        8.750        0.000                       0                   847  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  cpu_clk
+  To Clock:  cpu_clk
+
+Setup :           91  Failing Endpoints,  Worst Slack       -0.998ns,  Total Violation      -39.980ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.040ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        8.750ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -0.998ns  (required time - arrival time)
+  Source:                 imem/rdata_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            retire[retire_mem_wdata][8]
+                            (output port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (cpu_clk rise@20.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        19.172ns  (logic 5.486ns (28.614%)  route 13.686ns (71.386%))
+  Logic Levels:           28  (CARRY4=9 LUT2=1 LUT3=3 LUT4=2 LUT5=5 LUT6=8)
+  Output Delay:           0.000ns
+  Clock Path Skew:        -1.790ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 20.000 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.790ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          1.790     1.790    imem/clk
+    RAMB36_X1Y2          RAMB36E1                                     r  imem/rdata_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y2          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[3])
+                                                      0.882     2.672 r  imem/rdata_reg_2/DOADO[3]
+                         net (fo=115, routed)         1.163     3.835    imem/debug_info[debug_instr][10]
+    SLICE_X27Y12         LUT4 (Prop_lut4_I2_O)        0.124     3.959 f  imem/retire[retire_valid]_INST_0_i_15/O
+                         net (fo=1, routed)           0.653     4.612    imem/retire[retire_valid]_INST_0_i_15_n_0
+    SLICE_X26Y12         LUT5 (Prop_lut5_I1_O)        0.124     4.736 f  imem/retire[retire_valid]_INST_0_i_12/O
+                         net (fo=7, routed)           0.349     5.085    imem/retire[retire_valid]_INST_0_i_12_n_0
+    SLICE_X31Y12         LUT5 (Prop_lut5_I4_O)        0.124     5.209 r  imem/aluout[14]_i_21/O
+                         net (fo=51, routed)          0.653     5.862    core/controller/aluout[16]_i_11_1
+    SLICE_X31Y10         LUT6 (Prop_lut6_I3_O)        0.124     5.986 r  core/controller/aluout[14]_i_17/O
+                         net (fo=40, routed)          1.093     7.078    core/controller/state_reg[0]_7
+    SLICE_X29Y4          LUT6 (Prop_lut6_I5_O)        0.124     7.202 r  core/controller/aluout[7]_i_5/O
+                         net (fo=10, routed)          1.089     8.291    core/controller/dp/alu_a[7]
+    SLICE_X30Y5          LUT2 (Prop_lut2_I0_O)        0.124     8.415 r  core/controller/i__carry_i_12/O
+                         net (fo=4, routed)           0.000     8.415    core/controller/aluout[7]_i_12_n_0
+    SLICE_X30Y5          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     8.791 r  core/controller/aluout_reg[7]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.791    core/controller/aluout_reg[7]_i_7_n_0
+    SLICE_X30Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.908 r  core/controller/aluout_reg[11]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.908    core/controller/aluout_reg[11]_i_7_n_0
+    SLICE_X30Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.025 r  core/controller/aluout_reg[15]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.025    core/controller/aluout_reg[15]_i_8_n_0
+    SLICE_X30Y8          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     9.340 r  core/controller/aluout_reg[19]_i_9/O[3]
+                         net (fo=1, routed)           0.654     9.994    core/controller/dp/shared_alu/data0[19]
+    SLICE_X30Y3          LUT6 (Prop_lut6_I5_O)        0.307    10.301 r  core/controller/aluout[19]_i_3/O
+                         net (fo=1, routed)           0.713    11.014    core/controller/aluout[19]_i_3_n_0
+    SLICE_X29Y3          LUT6 (Prop_lut6_I3_O)        0.124    11.138 r  core/controller/aluout[19]_i_1/O
+                         net (fo=6, routed)           0.667    11.805    core/controller/b_reg[30][16]
+    SLICE_X27Y12         LUT3 (Prop_lut3_I2_O)        0.124    11.929 r  core/controller/mem_reg_3_1_i_19/O
+                         net (fo=3, routed)           0.442    12.371    imem/mem_reg_3_1_i_9_1
+    SLICE_X25Y12         LUT3 (Prop_lut3_I0_O)        0.124    12.495 r  imem/mem_reg_3_1_i_27/O
+                         net (fo=1, routed)           0.000    12.495    imem/core/p_0_in[19]
+    SLICE_X25Y12         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    12.896 r  imem/mem_reg_3_1_i_9/CO[3]
+                         net (fo=1, routed)           0.000    12.896    imem/mem_reg_3_1_i_9_n_0
+    SLICE_X25Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.010 r  imem/mem_reg_3_1_i_42/CO[3]
+                         net (fo=1, routed)           0.000    13.010    imem/mem_reg_3_1_i_42_n_0
+    SLICE_X25Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.124 r  imem/mem_reg_3_1_i_40/CO[3]
+                         net (fo=1, routed)           0.000    13.124    imem/mem_reg_3_1_i_40_n_0
+    SLICE_X25Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.238 r  imem/mem_reg_3_1_i_41/CO[3]
+                         net (fo=1, routed)           0.000    13.238    imem/mem_reg_3_1_i_41_n_0
+    SLICE_X25Y16         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    13.460 f  imem/mem_reg_3_1_i_66/O[0]
+                         net (fo=1, routed)           0.606    14.066    imem/mem_reg_3_1_i_66_n_7
+    SLICE_X27Y15         LUT4 (Prop_lut4_I0_O)        0.299    14.365 f  imem/mem_reg_3_1_i_43/O
+                         net (fo=1, routed)           0.149    14.514    imem/mem_reg_3_1_i_43_n_0
+    SLICE_X27Y15         LUT5 (Prop_lut5_I4_O)        0.124    14.638 f  imem/mem_reg_3_1_i_12/O
+                         net (fo=1, routed)           0.595    15.233    imem/mem_reg_3_1_i_12_n_0
+    SLICE_X24Y16         LUT5 (Prop_lut5_I3_O)        0.124    15.357 f  imem/mem_reg_3_1_i_4/O
+                         net (fo=3, routed)           0.459    15.815    core/controller/mem_reg_3_1
+    SLICE_X26Y14         LUT6 (Prop_lut6_I1_O)        0.124    15.939 r  core/controller/mem_reg_3_1_i_1/O
+                         net (fo=10, routed)          0.501    16.441    core/controller/dmem_en
+    SLICE_X27Y14         LUT6 (Prop_lut6_I3_O)        0.124    16.565 f  core/controller/retire[retire_mem_wstrb][3]_INST_0_i_4/O
+                         net (fo=47, routed)          0.518    17.083    imem/fault_info_reg[fault_cause][2]
+    SLICE_X27Y16         LUT6 (Prop_lut6_I2_O)        0.124    17.207 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_6/O
+                         net (fo=4, routed)           0.448    17.655    imem/retire[retire_mem_wstrb][3]_INST_0_i_6_n_0
+    SLICE_X27Y16         LUT5 (Prop_lut5_I2_O)        0.124    17.779 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_2/O
+                         net (fo=12, routed)          0.692    18.470    imem/data_misalign
+    SLICE_X26Y18         LUT3 (Prop_lut3_I1_O)        0.124    18.594 r  imem/retire[retire_mem_wstrb][2]_INST_0/O
+                         net (fo=34, routed)          1.271    19.866    imem/rdata_reg_2_2
+    SLICE_X30Y21         LUT6 (Prop_lut6_I1_O)        0.124    19.990 r  imem/retire[retire_mem_wdata][8]_INST_0/O
+                         net (fo=1, unset)            0.973    20.963    retire[retire_mem_wdata][8]
+                                                                      r  retire[retire_mem_wdata][8] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   20.000    20.000 r  
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -0.000    19.965    
+  -------------------------------------------------------------------
+                         required time                         19.965    
+                         arrival time                         -20.963    
+  -------------------------------------------------------------------
+                         slack                                 -0.998    
+
+Slack (VIOLATED) :        -0.957ns  (required time - arrival time)
+  Source:                 imem/rdata_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            retire[retire_mem_wdata][3]
+                            (output port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (cpu_clk rise@20.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        19.131ns  (logic 5.486ns (28.676%)  route 13.645ns (71.324%))
+  Logic Levels:           28  (CARRY4=9 LUT2=1 LUT3=2 LUT4=3 LUT5=5 LUT6=8)
+  Output Delay:           0.000ns
+  Clock Path Skew:        -1.790ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 20.000 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.790ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          1.790     1.790    imem/clk
+    RAMB36_X1Y2          RAMB36E1                                     r  imem/rdata_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y2          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[3])
+                                                      0.882     2.672 r  imem/rdata_reg_2/DOADO[3]
+                         net (fo=115, routed)         1.163     3.835    imem/debug_info[debug_instr][10]
+    SLICE_X27Y12         LUT4 (Prop_lut4_I2_O)        0.124     3.959 f  imem/retire[retire_valid]_INST_0_i_15/O
+                         net (fo=1, routed)           0.653     4.612    imem/retire[retire_valid]_INST_0_i_15_n_0
+    SLICE_X26Y12         LUT5 (Prop_lut5_I1_O)        0.124     4.736 f  imem/retire[retire_valid]_INST_0_i_12/O
+                         net (fo=7, routed)           0.349     5.085    imem/retire[retire_valid]_INST_0_i_12_n_0
+    SLICE_X31Y12         LUT5 (Prop_lut5_I4_O)        0.124     5.209 r  imem/aluout[14]_i_21/O
+                         net (fo=51, routed)          0.653     5.862    core/controller/aluout[16]_i_11_1
+    SLICE_X31Y10         LUT6 (Prop_lut6_I3_O)        0.124     5.986 r  core/controller/aluout[14]_i_17/O
+                         net (fo=40, routed)          1.093     7.078    core/controller/state_reg[0]_7
+    SLICE_X29Y4          LUT6 (Prop_lut6_I5_O)        0.124     7.202 r  core/controller/aluout[7]_i_5/O
+                         net (fo=10, routed)          1.089     8.291    core/controller/dp/alu_a[7]
+    SLICE_X30Y5          LUT2 (Prop_lut2_I0_O)        0.124     8.415 r  core/controller/i__carry_i_12/O
+                         net (fo=4, routed)           0.000     8.415    core/controller/aluout[7]_i_12_n_0
+    SLICE_X30Y5          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     8.791 r  core/controller/aluout_reg[7]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.791    core/controller/aluout_reg[7]_i_7_n_0
+    SLICE_X30Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.908 r  core/controller/aluout_reg[11]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.908    core/controller/aluout_reg[11]_i_7_n_0
+    SLICE_X30Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.025 r  core/controller/aluout_reg[15]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.025    core/controller/aluout_reg[15]_i_8_n_0
+    SLICE_X30Y8          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     9.340 r  core/controller/aluout_reg[19]_i_9/O[3]
+                         net (fo=1, routed)           0.654     9.994    core/controller/dp/shared_alu/data0[19]
+    SLICE_X30Y3          LUT6 (Prop_lut6_I5_O)        0.307    10.301 r  core/controller/aluout[19]_i_3/O
+                         net (fo=1, routed)           0.713    11.014    core/controller/aluout[19]_i_3_n_0
+    SLICE_X29Y3          LUT6 (Prop_lut6_I3_O)        0.124    11.138 r  core/controller/aluout[19]_i_1/O
+                         net (fo=6, routed)           0.667    11.805    core/controller/b_reg[30][16]
+    SLICE_X27Y12         LUT3 (Prop_lut3_I2_O)        0.124    11.929 r  core/controller/mem_reg_3_1_i_19/O
+                         net (fo=3, routed)           0.442    12.371    imem/mem_reg_3_1_i_9_1
+    SLICE_X25Y12         LUT3 (Prop_lut3_I0_O)        0.124    12.495 r  imem/mem_reg_3_1_i_27/O
+                         net (fo=1, routed)           0.000    12.495    imem/core/p_0_in[19]
+    SLICE_X25Y12         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    12.896 r  imem/mem_reg_3_1_i_9/CO[3]
+                         net (fo=1, routed)           0.000    12.896    imem/mem_reg_3_1_i_9_n_0
+    SLICE_X25Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.010 r  imem/mem_reg_3_1_i_42/CO[3]
+                         net (fo=1, routed)           0.000    13.010    imem/mem_reg_3_1_i_42_n_0
+    SLICE_X25Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.124 r  imem/mem_reg_3_1_i_40/CO[3]
+                         net (fo=1, routed)           0.000    13.124    imem/mem_reg_3_1_i_40_n_0
+    SLICE_X25Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.238 r  imem/mem_reg_3_1_i_41/CO[3]
+                         net (fo=1, routed)           0.000    13.238    imem/mem_reg_3_1_i_41_n_0
+    SLICE_X25Y16         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    13.460 f  imem/mem_reg_3_1_i_66/O[0]
+                         net (fo=1, routed)           0.606    14.066    imem/mem_reg_3_1_i_66_n_7
+    SLICE_X27Y15         LUT4 (Prop_lut4_I0_O)        0.299    14.365 f  imem/mem_reg_3_1_i_43/O
+                         net (fo=1, routed)           0.149    14.514    imem/mem_reg_3_1_i_43_n_0
+    SLICE_X27Y15         LUT5 (Prop_lut5_I4_O)        0.124    14.638 f  imem/mem_reg_3_1_i_12/O
+                         net (fo=1, routed)           0.595    15.233    imem/mem_reg_3_1_i_12_n_0
+    SLICE_X24Y16         LUT5 (Prop_lut5_I3_O)        0.124    15.357 f  imem/mem_reg_3_1_i_4/O
+                         net (fo=3, routed)           0.459    15.815    core/controller/mem_reg_3_1
+    SLICE_X26Y14         LUT6 (Prop_lut6_I1_O)        0.124    15.939 r  core/controller/mem_reg_3_1_i_1/O
+                         net (fo=10, routed)          0.501    16.441    core/controller/dmem_en
+    SLICE_X27Y14         LUT6 (Prop_lut6_I3_O)        0.124    16.565 f  core/controller/retire[retire_mem_wstrb][3]_INST_0_i_4/O
+                         net (fo=47, routed)          0.518    17.083    imem/fault_info_reg[fault_cause][2]
+    SLICE_X27Y16         LUT6 (Prop_lut6_I2_O)        0.124    17.207 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_6/O
+                         net (fo=4, routed)           0.448    17.655    imem/retire[retire_mem_wstrb][3]_INST_0_i_6_n_0
+    SLICE_X27Y16         LUT5 (Prop_lut5_I2_O)        0.124    17.779 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_2/O
+                         net (fo=12, routed)          0.695    18.473    imem/data_misalign
+    SLICE_X31Y19         LUT4 (Prop_lut4_I3_O)        0.124    18.597 r  imem/retire[retire_mem_wstrb][0]_INST_0/O
+                         net (fo=34, routed)          1.227    19.824    imem/rdata_reg_3_3
+    SLICE_X26Y20         LUT6 (Prop_lut6_I3_O)        0.124    19.948 r  imem/retire[retire_mem_wdata][3]_INST_0/O
+                         net (fo=1, unset)            0.973    20.921    retire[retire_mem_wdata][3]
+                                                                      r  retire[retire_mem_wdata][3] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   20.000    20.000 r  
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -0.000    19.965    
+  -------------------------------------------------------------------
+                         required time                         19.965    
+                         arrival time                         -20.921    
+  -------------------------------------------------------------------
+                         slack                                 -0.957    
+
+Slack (VIOLATED) :        -0.931ns  (required time - arrival time)
+  Source:                 imem/rdata_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            retire[retire_mem_wdata][17]
+                            (output port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (cpu_clk rise@20.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        19.105ns  (logic 5.486ns (28.715%)  route 13.619ns (71.285%))
+  Logic Levels:           28  (CARRY4=9 LUT2=1 LUT3=3 LUT4=2 LUT5=5 LUT6=8)
+  Output Delay:           0.000ns
+  Clock Path Skew:        -1.790ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 20.000 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.790ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          1.790     1.790    imem/clk
+    RAMB36_X1Y2          RAMB36E1                                     r  imem/rdata_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y2          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[3])
+                                                      0.882     2.672 r  imem/rdata_reg_2/DOADO[3]
+                         net (fo=115, routed)         1.163     3.835    imem/debug_info[debug_instr][10]
+    SLICE_X27Y12         LUT4 (Prop_lut4_I2_O)        0.124     3.959 f  imem/retire[retire_valid]_INST_0_i_15/O
+                         net (fo=1, routed)           0.653     4.612    imem/retire[retire_valid]_INST_0_i_15_n_0
+    SLICE_X26Y12         LUT5 (Prop_lut5_I1_O)        0.124     4.736 f  imem/retire[retire_valid]_INST_0_i_12/O
+                         net (fo=7, routed)           0.349     5.085    imem/retire[retire_valid]_INST_0_i_12_n_0
+    SLICE_X31Y12         LUT5 (Prop_lut5_I4_O)        0.124     5.209 r  imem/aluout[14]_i_21/O
+                         net (fo=51, routed)          0.653     5.862    core/controller/aluout[16]_i_11_1
+    SLICE_X31Y10         LUT6 (Prop_lut6_I3_O)        0.124     5.986 r  core/controller/aluout[14]_i_17/O
+                         net (fo=40, routed)          1.093     7.078    core/controller/state_reg[0]_7
+    SLICE_X29Y4          LUT6 (Prop_lut6_I5_O)        0.124     7.202 r  core/controller/aluout[7]_i_5/O
+                         net (fo=10, routed)          1.089     8.291    core/controller/dp/alu_a[7]
+    SLICE_X30Y5          LUT2 (Prop_lut2_I0_O)        0.124     8.415 r  core/controller/i__carry_i_12/O
+                         net (fo=4, routed)           0.000     8.415    core/controller/aluout[7]_i_12_n_0
+    SLICE_X30Y5          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     8.791 r  core/controller/aluout_reg[7]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.791    core/controller/aluout_reg[7]_i_7_n_0
+    SLICE_X30Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.908 r  core/controller/aluout_reg[11]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.908    core/controller/aluout_reg[11]_i_7_n_0
+    SLICE_X30Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.025 r  core/controller/aluout_reg[15]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.025    core/controller/aluout_reg[15]_i_8_n_0
+    SLICE_X30Y8          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     9.340 r  core/controller/aluout_reg[19]_i_9/O[3]
+                         net (fo=1, routed)           0.654     9.994    core/controller/dp/shared_alu/data0[19]
+    SLICE_X30Y3          LUT6 (Prop_lut6_I5_O)        0.307    10.301 r  core/controller/aluout[19]_i_3/O
+                         net (fo=1, routed)           0.713    11.014    core/controller/aluout[19]_i_3_n_0
+    SLICE_X29Y3          LUT6 (Prop_lut6_I3_O)        0.124    11.138 r  core/controller/aluout[19]_i_1/O
+                         net (fo=6, routed)           0.667    11.805    core/controller/b_reg[30][16]
+    SLICE_X27Y12         LUT3 (Prop_lut3_I2_O)        0.124    11.929 r  core/controller/mem_reg_3_1_i_19/O
+                         net (fo=3, routed)           0.442    12.371    imem/mem_reg_3_1_i_9_1
+    SLICE_X25Y12         LUT3 (Prop_lut3_I0_O)        0.124    12.495 r  imem/mem_reg_3_1_i_27/O
+                         net (fo=1, routed)           0.000    12.495    imem/core/p_0_in[19]
+    SLICE_X25Y12         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    12.896 r  imem/mem_reg_3_1_i_9/CO[3]
+                         net (fo=1, routed)           0.000    12.896    imem/mem_reg_3_1_i_9_n_0
+    SLICE_X25Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.010 r  imem/mem_reg_3_1_i_42/CO[3]
+                         net (fo=1, routed)           0.000    13.010    imem/mem_reg_3_1_i_42_n_0
+    SLICE_X25Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.124 r  imem/mem_reg_3_1_i_40/CO[3]
+                         net (fo=1, routed)           0.000    13.124    imem/mem_reg_3_1_i_40_n_0
+    SLICE_X25Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.238 r  imem/mem_reg_3_1_i_41/CO[3]
+                         net (fo=1, routed)           0.000    13.238    imem/mem_reg_3_1_i_41_n_0
+    SLICE_X25Y16         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    13.460 f  imem/mem_reg_3_1_i_66/O[0]
+                         net (fo=1, routed)           0.606    14.066    imem/mem_reg_3_1_i_66_n_7
+    SLICE_X27Y15         LUT4 (Prop_lut4_I0_O)        0.299    14.365 f  imem/mem_reg_3_1_i_43/O
+                         net (fo=1, routed)           0.149    14.514    imem/mem_reg_3_1_i_43_n_0
+    SLICE_X27Y15         LUT5 (Prop_lut5_I4_O)        0.124    14.638 f  imem/mem_reg_3_1_i_12/O
+                         net (fo=1, routed)           0.595    15.233    imem/mem_reg_3_1_i_12_n_0
+    SLICE_X24Y16         LUT5 (Prop_lut5_I3_O)        0.124    15.357 f  imem/mem_reg_3_1_i_4/O
+                         net (fo=3, routed)           0.459    15.815    core/controller/mem_reg_3_1
+    SLICE_X26Y14         LUT6 (Prop_lut6_I1_O)        0.124    15.939 r  core/controller/mem_reg_3_1_i_1/O
+                         net (fo=10, routed)          0.501    16.441    core/controller/dmem_en
+    SLICE_X27Y14         LUT6 (Prop_lut6_I3_O)        0.124    16.565 f  core/controller/retire[retire_mem_wstrb][3]_INST_0_i_4/O
+                         net (fo=47, routed)          0.518    17.083    imem/fault_info_reg[fault_cause][2]
+    SLICE_X27Y16         LUT6 (Prop_lut6_I2_O)        0.124    17.207 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_6/O
+                         net (fo=4, routed)           0.448    17.655    imem/retire[retire_mem_wstrb][3]_INST_0_i_6_n_0
+    SLICE_X27Y16         LUT5 (Prop_lut5_I2_O)        0.124    17.779 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_2/O
+                         net (fo=12, routed)          0.603    18.382    imem/data_misalign
+    SLICE_X25Y18         LUT3 (Prop_lut3_I0_O)        0.124    18.506 r  imem/retire[retire_mem_wdata][31]_INST_0_i_1/O
+                         net (fo=32, routed)          1.292    19.798    imem/retire[retire_mem_wdata][31]_INST_0_i_1_n_0
+    SLICE_X28Y21         LUT6 (Prop_lut6_I4_O)        0.124    19.922 r  imem/retire[retire_mem_wdata][17]_INST_0/O
+                         net (fo=1, unset)            0.973    20.895    retire[retire_mem_wdata][17]
+                                                                      r  retire[retire_mem_wdata][17] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   20.000    20.000 r  
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -0.000    19.965    
+  -------------------------------------------------------------------
+                         required time                         19.965    
+                         arrival time                         -20.895    
+  -------------------------------------------------------------------
+                         slack                                 -0.931    
+
+Slack (VIOLATED) :        -0.860ns  (required time - arrival time)
+  Source:                 imem/rdata_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            retire[retire_mem_wdata][21]
+                            (output port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (cpu_clk rise@20.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        19.034ns  (logic 5.486ns (28.822%)  route 13.548ns (71.178%))
+  Logic Levels:           28  (CARRY4=9 LUT2=1 LUT3=3 LUT4=2 LUT5=5 LUT6=8)
+  Output Delay:           0.000ns
+  Clock Path Skew:        -1.790ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 20.000 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.790ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          1.790     1.790    imem/clk
+    RAMB36_X1Y2          RAMB36E1                                     r  imem/rdata_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y2          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[3])
+                                                      0.882     2.672 r  imem/rdata_reg_2/DOADO[3]
+                         net (fo=115, routed)         1.163     3.835    imem/debug_info[debug_instr][10]
+    SLICE_X27Y12         LUT4 (Prop_lut4_I2_O)        0.124     3.959 f  imem/retire[retire_valid]_INST_0_i_15/O
+                         net (fo=1, routed)           0.653     4.612    imem/retire[retire_valid]_INST_0_i_15_n_0
+    SLICE_X26Y12         LUT5 (Prop_lut5_I1_O)        0.124     4.736 f  imem/retire[retire_valid]_INST_0_i_12/O
+                         net (fo=7, routed)           0.349     5.085    imem/retire[retire_valid]_INST_0_i_12_n_0
+    SLICE_X31Y12         LUT5 (Prop_lut5_I4_O)        0.124     5.209 r  imem/aluout[14]_i_21/O
+                         net (fo=51, routed)          0.653     5.862    core/controller/aluout[16]_i_11_1
+    SLICE_X31Y10         LUT6 (Prop_lut6_I3_O)        0.124     5.986 r  core/controller/aluout[14]_i_17/O
+                         net (fo=40, routed)          1.093     7.078    core/controller/state_reg[0]_7
+    SLICE_X29Y4          LUT6 (Prop_lut6_I5_O)        0.124     7.202 r  core/controller/aluout[7]_i_5/O
+                         net (fo=10, routed)          1.089     8.291    core/controller/dp/alu_a[7]
+    SLICE_X30Y5          LUT2 (Prop_lut2_I0_O)        0.124     8.415 r  core/controller/i__carry_i_12/O
+                         net (fo=4, routed)           0.000     8.415    core/controller/aluout[7]_i_12_n_0
+    SLICE_X30Y5          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     8.791 r  core/controller/aluout_reg[7]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.791    core/controller/aluout_reg[7]_i_7_n_0
+    SLICE_X30Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.908 r  core/controller/aluout_reg[11]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.908    core/controller/aluout_reg[11]_i_7_n_0
+    SLICE_X30Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.025 r  core/controller/aluout_reg[15]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.025    core/controller/aluout_reg[15]_i_8_n_0
+    SLICE_X30Y8          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     9.340 r  core/controller/aluout_reg[19]_i_9/O[3]
+                         net (fo=1, routed)           0.654     9.994    core/controller/dp/shared_alu/data0[19]
+    SLICE_X30Y3          LUT6 (Prop_lut6_I5_O)        0.307    10.301 r  core/controller/aluout[19]_i_3/O
+                         net (fo=1, routed)           0.713    11.014    core/controller/aluout[19]_i_3_n_0
+    SLICE_X29Y3          LUT6 (Prop_lut6_I3_O)        0.124    11.138 r  core/controller/aluout[19]_i_1/O
+                         net (fo=6, routed)           0.667    11.805    core/controller/b_reg[30][16]
+    SLICE_X27Y12         LUT3 (Prop_lut3_I2_O)        0.124    11.929 r  core/controller/mem_reg_3_1_i_19/O
+                         net (fo=3, routed)           0.442    12.371    imem/mem_reg_3_1_i_9_1
+    SLICE_X25Y12         LUT3 (Prop_lut3_I0_O)        0.124    12.495 r  imem/mem_reg_3_1_i_27/O
+                         net (fo=1, routed)           0.000    12.495    imem/core/p_0_in[19]
+    SLICE_X25Y12         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    12.896 r  imem/mem_reg_3_1_i_9/CO[3]
+                         net (fo=1, routed)           0.000    12.896    imem/mem_reg_3_1_i_9_n_0
+    SLICE_X25Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.010 r  imem/mem_reg_3_1_i_42/CO[3]
+                         net (fo=1, routed)           0.000    13.010    imem/mem_reg_3_1_i_42_n_0
+    SLICE_X25Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.124 r  imem/mem_reg_3_1_i_40/CO[3]
+                         net (fo=1, routed)           0.000    13.124    imem/mem_reg_3_1_i_40_n_0
+    SLICE_X25Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.238 r  imem/mem_reg_3_1_i_41/CO[3]
+                         net (fo=1, routed)           0.000    13.238    imem/mem_reg_3_1_i_41_n_0
+    SLICE_X25Y16         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    13.460 f  imem/mem_reg_3_1_i_66/O[0]
+                         net (fo=1, routed)           0.606    14.066    imem/mem_reg_3_1_i_66_n_7
+    SLICE_X27Y15         LUT4 (Prop_lut4_I0_O)        0.299    14.365 f  imem/mem_reg_3_1_i_43/O
+                         net (fo=1, routed)           0.149    14.514    imem/mem_reg_3_1_i_43_n_0
+    SLICE_X27Y15         LUT5 (Prop_lut5_I4_O)        0.124    14.638 f  imem/mem_reg_3_1_i_12/O
+                         net (fo=1, routed)           0.595    15.233    imem/mem_reg_3_1_i_12_n_0
+    SLICE_X24Y16         LUT5 (Prop_lut5_I3_O)        0.124    15.357 f  imem/mem_reg_3_1_i_4/O
+                         net (fo=3, routed)           0.459    15.815    core/controller/mem_reg_3_1
+    SLICE_X26Y14         LUT6 (Prop_lut6_I1_O)        0.124    15.939 r  core/controller/mem_reg_3_1_i_1/O
+                         net (fo=10, routed)          0.501    16.441    core/controller/dmem_en
+    SLICE_X27Y14         LUT6 (Prop_lut6_I3_O)        0.124    16.565 f  core/controller/retire[retire_mem_wstrb][3]_INST_0_i_4/O
+                         net (fo=47, routed)          0.518    17.083    imem/fault_info_reg[fault_cause][2]
+    SLICE_X27Y16         LUT6 (Prop_lut6_I2_O)        0.124    17.207 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_6/O
+                         net (fo=4, routed)           0.448    17.655    imem/retire[retire_mem_wstrb][3]_INST_0_i_6_n_0
+    SLICE_X27Y16         LUT5 (Prop_lut5_I2_O)        0.124    17.779 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_2/O
+                         net (fo=12, routed)          0.699    18.477    imem/data_misalign
+    SLICE_X29Y20         LUT3 (Prop_lut3_I1_O)        0.124    18.601 r  imem/retire[retire_mem_wstrb][3]_INST_0/O
+                         net (fo=34, routed)          1.127    19.728    imem/rdata_reg_2_1
+    SLICE_X31Y20         LUT6 (Prop_lut6_I0_O)        0.124    19.852 r  imem/retire[retire_mem_wdata][21]_INST_0/O
+                         net (fo=1, unset)            0.973    20.825    retire[retire_mem_wdata][21]
+                                                                      r  retire[retire_mem_wdata][21] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   20.000    20.000 r  
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -0.000    19.965    
+  -------------------------------------------------------------------
+                         required time                         19.965    
+                         arrival time                         -20.825    
+  -------------------------------------------------------------------
+                         slack                                 -0.860    
+
+Slack (VIOLATED) :        -0.851ns  (required time - arrival time)
+  Source:                 imem/rdata_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            retire[retire_mem_wdata][25]
+                            (output port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (cpu_clk rise@20.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        19.025ns  (logic 5.486ns (28.835%)  route 13.539ns (71.165%))
+  Logic Levels:           28  (CARRY4=9 LUT2=1 LUT3=2 LUT4=3 LUT5=5 LUT6=8)
+  Output Delay:           0.000ns
+  Clock Path Skew:        -1.790ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 20.000 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.790ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          1.790     1.790    imem/clk
+    RAMB36_X1Y2          RAMB36E1                                     r  imem/rdata_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y2          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[3])
+                                                      0.882     2.672 r  imem/rdata_reg_2/DOADO[3]
+                         net (fo=115, routed)         1.163     3.835    imem/debug_info[debug_instr][10]
+    SLICE_X27Y12         LUT4 (Prop_lut4_I2_O)        0.124     3.959 f  imem/retire[retire_valid]_INST_0_i_15/O
+                         net (fo=1, routed)           0.653     4.612    imem/retire[retire_valid]_INST_0_i_15_n_0
+    SLICE_X26Y12         LUT5 (Prop_lut5_I1_O)        0.124     4.736 f  imem/retire[retire_valid]_INST_0_i_12/O
+                         net (fo=7, routed)           0.349     5.085    imem/retire[retire_valid]_INST_0_i_12_n_0
+    SLICE_X31Y12         LUT5 (Prop_lut5_I4_O)        0.124     5.209 r  imem/aluout[14]_i_21/O
+                         net (fo=51, routed)          0.653     5.862    core/controller/aluout[16]_i_11_1
+    SLICE_X31Y10         LUT6 (Prop_lut6_I3_O)        0.124     5.986 r  core/controller/aluout[14]_i_17/O
+                         net (fo=40, routed)          1.093     7.078    core/controller/state_reg[0]_7
+    SLICE_X29Y4          LUT6 (Prop_lut6_I5_O)        0.124     7.202 r  core/controller/aluout[7]_i_5/O
+                         net (fo=10, routed)          1.089     8.291    core/controller/dp/alu_a[7]
+    SLICE_X30Y5          LUT2 (Prop_lut2_I0_O)        0.124     8.415 r  core/controller/i__carry_i_12/O
+                         net (fo=4, routed)           0.000     8.415    core/controller/aluout[7]_i_12_n_0
+    SLICE_X30Y5          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     8.791 r  core/controller/aluout_reg[7]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.791    core/controller/aluout_reg[7]_i_7_n_0
+    SLICE_X30Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.908 r  core/controller/aluout_reg[11]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.908    core/controller/aluout_reg[11]_i_7_n_0
+    SLICE_X30Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.025 r  core/controller/aluout_reg[15]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.025    core/controller/aluout_reg[15]_i_8_n_0
+    SLICE_X30Y8          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     9.340 r  core/controller/aluout_reg[19]_i_9/O[3]
+                         net (fo=1, routed)           0.654     9.994    core/controller/dp/shared_alu/data0[19]
+    SLICE_X30Y3          LUT6 (Prop_lut6_I5_O)        0.307    10.301 r  core/controller/aluout[19]_i_3/O
+                         net (fo=1, routed)           0.713    11.014    core/controller/aluout[19]_i_3_n_0
+    SLICE_X29Y3          LUT6 (Prop_lut6_I3_O)        0.124    11.138 r  core/controller/aluout[19]_i_1/O
+                         net (fo=6, routed)           0.667    11.805    core/controller/b_reg[30][16]
+    SLICE_X27Y12         LUT3 (Prop_lut3_I2_O)        0.124    11.929 r  core/controller/mem_reg_3_1_i_19/O
+                         net (fo=3, routed)           0.442    12.371    imem/mem_reg_3_1_i_9_1
+    SLICE_X25Y12         LUT3 (Prop_lut3_I0_O)        0.124    12.495 r  imem/mem_reg_3_1_i_27/O
+                         net (fo=1, routed)           0.000    12.495    imem/core/p_0_in[19]
+    SLICE_X25Y12         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    12.896 r  imem/mem_reg_3_1_i_9/CO[3]
+                         net (fo=1, routed)           0.000    12.896    imem/mem_reg_3_1_i_9_n_0
+    SLICE_X25Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.010 r  imem/mem_reg_3_1_i_42/CO[3]
+                         net (fo=1, routed)           0.000    13.010    imem/mem_reg_3_1_i_42_n_0
+    SLICE_X25Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.124 r  imem/mem_reg_3_1_i_40/CO[3]
+                         net (fo=1, routed)           0.000    13.124    imem/mem_reg_3_1_i_40_n_0
+    SLICE_X25Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.238 r  imem/mem_reg_3_1_i_41/CO[3]
+                         net (fo=1, routed)           0.000    13.238    imem/mem_reg_3_1_i_41_n_0
+    SLICE_X25Y16         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    13.460 f  imem/mem_reg_3_1_i_66/O[0]
+                         net (fo=1, routed)           0.606    14.066    imem/mem_reg_3_1_i_66_n_7
+    SLICE_X27Y15         LUT4 (Prop_lut4_I0_O)        0.299    14.365 f  imem/mem_reg_3_1_i_43/O
+                         net (fo=1, routed)           0.149    14.514    imem/mem_reg_3_1_i_43_n_0
+    SLICE_X27Y15         LUT5 (Prop_lut5_I4_O)        0.124    14.638 f  imem/mem_reg_3_1_i_12/O
+                         net (fo=1, routed)           0.595    15.233    imem/mem_reg_3_1_i_12_n_0
+    SLICE_X24Y16         LUT5 (Prop_lut5_I3_O)        0.124    15.357 f  imem/mem_reg_3_1_i_4/O
+                         net (fo=3, routed)           0.459    15.815    core/controller/mem_reg_3_1
+    SLICE_X26Y14         LUT6 (Prop_lut6_I1_O)        0.124    15.939 r  core/controller/mem_reg_3_1_i_1/O
+                         net (fo=10, routed)          0.501    16.441    core/controller/dmem_en
+    SLICE_X27Y14         LUT6 (Prop_lut6_I3_O)        0.124    16.565 f  core/controller/retire[retire_mem_wstrb][3]_INST_0_i_4/O
+                         net (fo=47, routed)          0.518    17.083    imem/fault_info_reg[fault_cause][2]
+    SLICE_X27Y16         LUT6 (Prop_lut6_I2_O)        0.124    17.207 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_6/O
+                         net (fo=4, routed)           0.448    17.655    imem/retire[retire_mem_wstrb][3]_INST_0_i_6_n_0
+    SLICE_X27Y16         LUT5 (Prop_lut5_I2_O)        0.124    17.779 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_2/O
+                         net (fo=12, routed)          0.695    18.473    imem/data_misalign
+    SLICE_X31Y19         LUT4 (Prop_lut4_I3_O)        0.124    18.597 r  imem/retire[retire_mem_wstrb][0]_INST_0/O
+                         net (fo=34, routed)          1.121    19.719    imem/rdata_reg_3_3
+    SLICE_X25Y20         LUT6 (Prop_lut6_I3_O)        0.124    19.843 r  imem/retire[retire_mem_wdata][25]_INST_0/O
+                         net (fo=1, unset)            0.973    20.816    retire[retire_mem_wdata][25]
+                                                                      r  retire[retire_mem_wdata][25] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   20.000    20.000 r  
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -0.000    19.965    
+  -------------------------------------------------------------------
+                         required time                         19.965    
+                         arrival time                         -20.816    
+  -------------------------------------------------------------------
+                         slack                                 -0.851    
+
+Slack (VIOLATED) :        -0.851ns  (required time - arrival time)
+  Source:                 imem/rdata_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            retire[retire_mem_wdata][16]
+                            (output port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (cpu_clk rise@20.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        19.025ns  (logic 5.486ns (28.836%)  route 13.539ns (71.164%))
+  Logic Levels:           28  (CARRY4=9 LUT2=1 LUT3=3 LUT4=2 LUT5=5 LUT6=8)
+  Output Delay:           0.000ns
+  Clock Path Skew:        -1.790ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 20.000 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.790ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          1.790     1.790    imem/clk
+    RAMB36_X1Y2          RAMB36E1                                     r  imem/rdata_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y2          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[3])
+                                                      0.882     2.672 r  imem/rdata_reg_2/DOADO[3]
+                         net (fo=115, routed)         1.163     3.835    imem/debug_info[debug_instr][10]
+    SLICE_X27Y12         LUT4 (Prop_lut4_I2_O)        0.124     3.959 f  imem/retire[retire_valid]_INST_0_i_15/O
+                         net (fo=1, routed)           0.653     4.612    imem/retire[retire_valid]_INST_0_i_15_n_0
+    SLICE_X26Y12         LUT5 (Prop_lut5_I1_O)        0.124     4.736 f  imem/retire[retire_valid]_INST_0_i_12/O
+                         net (fo=7, routed)           0.349     5.085    imem/retire[retire_valid]_INST_0_i_12_n_0
+    SLICE_X31Y12         LUT5 (Prop_lut5_I4_O)        0.124     5.209 r  imem/aluout[14]_i_21/O
+                         net (fo=51, routed)          0.653     5.862    core/controller/aluout[16]_i_11_1
+    SLICE_X31Y10         LUT6 (Prop_lut6_I3_O)        0.124     5.986 r  core/controller/aluout[14]_i_17/O
+                         net (fo=40, routed)          1.093     7.078    core/controller/state_reg[0]_7
+    SLICE_X29Y4          LUT6 (Prop_lut6_I5_O)        0.124     7.202 r  core/controller/aluout[7]_i_5/O
+                         net (fo=10, routed)          1.089     8.291    core/controller/dp/alu_a[7]
+    SLICE_X30Y5          LUT2 (Prop_lut2_I0_O)        0.124     8.415 r  core/controller/i__carry_i_12/O
+                         net (fo=4, routed)           0.000     8.415    core/controller/aluout[7]_i_12_n_0
+    SLICE_X30Y5          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     8.791 r  core/controller/aluout_reg[7]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.791    core/controller/aluout_reg[7]_i_7_n_0
+    SLICE_X30Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.908 r  core/controller/aluout_reg[11]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.908    core/controller/aluout_reg[11]_i_7_n_0
+    SLICE_X30Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.025 r  core/controller/aluout_reg[15]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.025    core/controller/aluout_reg[15]_i_8_n_0
+    SLICE_X30Y8          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     9.340 r  core/controller/aluout_reg[19]_i_9/O[3]
+                         net (fo=1, routed)           0.654     9.994    core/controller/dp/shared_alu/data0[19]
+    SLICE_X30Y3          LUT6 (Prop_lut6_I5_O)        0.307    10.301 r  core/controller/aluout[19]_i_3/O
+                         net (fo=1, routed)           0.713    11.014    core/controller/aluout[19]_i_3_n_0
+    SLICE_X29Y3          LUT6 (Prop_lut6_I3_O)        0.124    11.138 r  core/controller/aluout[19]_i_1/O
+                         net (fo=6, routed)           0.667    11.805    core/controller/b_reg[30][16]
+    SLICE_X27Y12         LUT3 (Prop_lut3_I2_O)        0.124    11.929 r  core/controller/mem_reg_3_1_i_19/O
+                         net (fo=3, routed)           0.442    12.371    imem/mem_reg_3_1_i_9_1
+    SLICE_X25Y12         LUT3 (Prop_lut3_I0_O)        0.124    12.495 r  imem/mem_reg_3_1_i_27/O
+                         net (fo=1, routed)           0.000    12.495    imem/core/p_0_in[19]
+    SLICE_X25Y12         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    12.896 r  imem/mem_reg_3_1_i_9/CO[3]
+                         net (fo=1, routed)           0.000    12.896    imem/mem_reg_3_1_i_9_n_0
+    SLICE_X25Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.010 r  imem/mem_reg_3_1_i_42/CO[3]
+                         net (fo=1, routed)           0.000    13.010    imem/mem_reg_3_1_i_42_n_0
+    SLICE_X25Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.124 r  imem/mem_reg_3_1_i_40/CO[3]
+                         net (fo=1, routed)           0.000    13.124    imem/mem_reg_3_1_i_40_n_0
+    SLICE_X25Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.238 r  imem/mem_reg_3_1_i_41/CO[3]
+                         net (fo=1, routed)           0.000    13.238    imem/mem_reg_3_1_i_41_n_0
+    SLICE_X25Y16         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    13.460 f  imem/mem_reg_3_1_i_66/O[0]
+                         net (fo=1, routed)           0.606    14.066    imem/mem_reg_3_1_i_66_n_7
+    SLICE_X27Y15         LUT4 (Prop_lut4_I0_O)        0.299    14.365 f  imem/mem_reg_3_1_i_43/O
+                         net (fo=1, routed)           0.149    14.514    imem/mem_reg_3_1_i_43_n_0
+    SLICE_X27Y15         LUT5 (Prop_lut5_I4_O)        0.124    14.638 f  imem/mem_reg_3_1_i_12/O
+                         net (fo=1, routed)           0.595    15.233    imem/mem_reg_3_1_i_12_n_0
+    SLICE_X24Y16         LUT5 (Prop_lut5_I3_O)        0.124    15.357 f  imem/mem_reg_3_1_i_4/O
+                         net (fo=3, routed)           0.459    15.815    core/controller/mem_reg_3_1
+    SLICE_X26Y14         LUT6 (Prop_lut6_I1_O)        0.124    15.939 r  core/controller/mem_reg_3_1_i_1/O
+                         net (fo=10, routed)          0.501    16.441    core/controller/dmem_en
+    SLICE_X27Y14         LUT6 (Prop_lut6_I3_O)        0.124    16.565 f  core/controller/retire[retire_mem_wstrb][3]_INST_0_i_4/O
+                         net (fo=47, routed)          0.518    17.083    imem/fault_info_reg[fault_cause][2]
+    SLICE_X27Y16         LUT6 (Prop_lut6_I2_O)        0.124    17.207 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_6/O
+                         net (fo=4, routed)           0.448    17.655    imem/retire[retire_mem_wstrb][3]_INST_0_i_6_n_0
+    SLICE_X27Y16         LUT5 (Prop_lut5_I2_O)        0.124    17.779 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_2/O
+                         net (fo=12, routed)          0.699    18.477    imem/data_misalign
+    SLICE_X29Y20         LUT3 (Prop_lut3_I1_O)        0.124    18.601 r  imem/retire[retire_mem_wstrb][3]_INST_0/O
+                         net (fo=34, routed)          1.117    19.718    imem/rdata_reg_2_1
+    SLICE_X27Y20         LUT6 (Prop_lut6_I0_O)        0.124    19.842 r  imem/retire[retire_mem_wdata][16]_INST_0/O
+                         net (fo=1, unset)            0.973    20.815    retire[retire_mem_wdata][16]
+                                                                      r  retire[retire_mem_wdata][16] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   20.000    20.000 r  
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -0.000    19.965    
+  -------------------------------------------------------------------
+                         required time                         19.965    
+                         arrival time                         -20.815    
+  -------------------------------------------------------------------
+                         slack                                 -0.851    
+
+Slack (VIOLATED) :        -0.839ns  (required time - arrival time)
+  Source:                 imem/rdata_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            retire[retire_mem_wdata][6]
+                            (output port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (cpu_clk rise@20.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        19.013ns  (logic 5.486ns (28.854%)  route 13.527ns (71.146%))
+  Logic Levels:           28  (CARRY4=9 LUT2=1 LUT3=2 LUT4=3 LUT5=5 LUT6=8)
+  Output Delay:           0.000ns
+  Clock Path Skew:        -1.790ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 20.000 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.790ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          1.790     1.790    imem/clk
+    RAMB36_X1Y2          RAMB36E1                                     r  imem/rdata_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y2          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[3])
+                                                      0.882     2.672 r  imem/rdata_reg_2/DOADO[3]
+                         net (fo=115, routed)         1.163     3.835    imem/debug_info[debug_instr][10]
+    SLICE_X27Y12         LUT4 (Prop_lut4_I2_O)        0.124     3.959 f  imem/retire[retire_valid]_INST_0_i_15/O
+                         net (fo=1, routed)           0.653     4.612    imem/retire[retire_valid]_INST_0_i_15_n_0
+    SLICE_X26Y12         LUT5 (Prop_lut5_I1_O)        0.124     4.736 f  imem/retire[retire_valid]_INST_0_i_12/O
+                         net (fo=7, routed)           0.349     5.085    imem/retire[retire_valid]_INST_0_i_12_n_0
+    SLICE_X31Y12         LUT5 (Prop_lut5_I4_O)        0.124     5.209 r  imem/aluout[14]_i_21/O
+                         net (fo=51, routed)          0.653     5.862    core/controller/aluout[16]_i_11_1
+    SLICE_X31Y10         LUT6 (Prop_lut6_I3_O)        0.124     5.986 r  core/controller/aluout[14]_i_17/O
+                         net (fo=40, routed)          1.093     7.078    core/controller/state_reg[0]_7
+    SLICE_X29Y4          LUT6 (Prop_lut6_I5_O)        0.124     7.202 r  core/controller/aluout[7]_i_5/O
+                         net (fo=10, routed)          1.089     8.291    core/controller/dp/alu_a[7]
+    SLICE_X30Y5          LUT2 (Prop_lut2_I0_O)        0.124     8.415 r  core/controller/i__carry_i_12/O
+                         net (fo=4, routed)           0.000     8.415    core/controller/aluout[7]_i_12_n_0
+    SLICE_X30Y5          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     8.791 r  core/controller/aluout_reg[7]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.791    core/controller/aluout_reg[7]_i_7_n_0
+    SLICE_X30Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.908 r  core/controller/aluout_reg[11]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.908    core/controller/aluout_reg[11]_i_7_n_0
+    SLICE_X30Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.025 r  core/controller/aluout_reg[15]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.025    core/controller/aluout_reg[15]_i_8_n_0
+    SLICE_X30Y8          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     9.340 r  core/controller/aluout_reg[19]_i_9/O[3]
+                         net (fo=1, routed)           0.654     9.994    core/controller/dp/shared_alu/data0[19]
+    SLICE_X30Y3          LUT6 (Prop_lut6_I5_O)        0.307    10.301 r  core/controller/aluout[19]_i_3/O
+                         net (fo=1, routed)           0.713    11.014    core/controller/aluout[19]_i_3_n_0
+    SLICE_X29Y3          LUT6 (Prop_lut6_I3_O)        0.124    11.138 r  core/controller/aluout[19]_i_1/O
+                         net (fo=6, routed)           0.667    11.805    core/controller/b_reg[30][16]
+    SLICE_X27Y12         LUT3 (Prop_lut3_I2_O)        0.124    11.929 r  core/controller/mem_reg_3_1_i_19/O
+                         net (fo=3, routed)           0.442    12.371    imem/mem_reg_3_1_i_9_1
+    SLICE_X25Y12         LUT3 (Prop_lut3_I0_O)        0.124    12.495 r  imem/mem_reg_3_1_i_27/O
+                         net (fo=1, routed)           0.000    12.495    imem/core/p_0_in[19]
+    SLICE_X25Y12         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    12.896 r  imem/mem_reg_3_1_i_9/CO[3]
+                         net (fo=1, routed)           0.000    12.896    imem/mem_reg_3_1_i_9_n_0
+    SLICE_X25Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.010 r  imem/mem_reg_3_1_i_42/CO[3]
+                         net (fo=1, routed)           0.000    13.010    imem/mem_reg_3_1_i_42_n_0
+    SLICE_X25Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.124 r  imem/mem_reg_3_1_i_40/CO[3]
+                         net (fo=1, routed)           0.000    13.124    imem/mem_reg_3_1_i_40_n_0
+    SLICE_X25Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.238 r  imem/mem_reg_3_1_i_41/CO[3]
+                         net (fo=1, routed)           0.000    13.238    imem/mem_reg_3_1_i_41_n_0
+    SLICE_X25Y16         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    13.460 f  imem/mem_reg_3_1_i_66/O[0]
+                         net (fo=1, routed)           0.606    14.066    imem/mem_reg_3_1_i_66_n_7
+    SLICE_X27Y15         LUT4 (Prop_lut4_I0_O)        0.299    14.365 f  imem/mem_reg_3_1_i_43/O
+                         net (fo=1, routed)           0.149    14.514    imem/mem_reg_3_1_i_43_n_0
+    SLICE_X27Y15         LUT5 (Prop_lut5_I4_O)        0.124    14.638 f  imem/mem_reg_3_1_i_12/O
+                         net (fo=1, routed)           0.595    15.233    imem/mem_reg_3_1_i_12_n_0
+    SLICE_X24Y16         LUT5 (Prop_lut5_I3_O)        0.124    15.357 f  imem/mem_reg_3_1_i_4/O
+                         net (fo=3, routed)           0.459    15.815    core/controller/mem_reg_3_1
+    SLICE_X26Y14         LUT6 (Prop_lut6_I1_O)        0.124    15.939 r  core/controller/mem_reg_3_1_i_1/O
+                         net (fo=10, routed)          0.501    16.441    core/controller/dmem_en
+    SLICE_X27Y14         LUT6 (Prop_lut6_I3_O)        0.124    16.565 f  core/controller/retire[retire_mem_wstrb][3]_INST_0_i_4/O
+                         net (fo=47, routed)          0.518    17.083    imem/fault_info_reg[fault_cause][2]
+    SLICE_X27Y16         LUT6 (Prop_lut6_I2_O)        0.124    17.207 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_6/O
+                         net (fo=4, routed)           0.448    17.655    imem/retire[retire_mem_wstrb][3]_INST_0_i_6_n_0
+    SLICE_X27Y16         LUT5 (Prop_lut5_I2_O)        0.124    17.779 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_2/O
+                         net (fo=12, routed)          0.695    18.473    imem/data_misalign
+    SLICE_X31Y19         LUT4 (Prop_lut4_I3_O)        0.124    18.597 r  imem/retire[retire_mem_wstrb][0]_INST_0/O
+                         net (fo=34, routed)          1.109    19.707    imem/rdata_reg_3_3
+    SLICE_X24Y20         LUT6 (Prop_lut6_I3_O)        0.124    19.831 r  imem/retire[retire_mem_wdata][6]_INST_0/O
+                         net (fo=1, unset)            0.973    20.804    retire[retire_mem_wdata][6]
+                                                                      r  retire[retire_mem_wdata][6] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   20.000    20.000 r  
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -0.000    19.965    
+  -------------------------------------------------------------------
+                         required time                         19.965    
+                         arrival time                         -20.804    
+  -------------------------------------------------------------------
+                         slack                                 -0.839    
+
+Slack (VIOLATED) :        -0.820ns  (required time - arrival time)
+  Source:                 imem/rdata_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            retire[retire_mem_wdata][12]
+                            (output port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (cpu_clk rise@20.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        18.994ns  (logic 5.486ns (28.883%)  route 13.508ns (71.117%))
+  Logic Levels:           28  (CARRY4=9 LUT2=1 LUT3=3 LUT4=3 LUT5=5 LUT6=7)
+  Output Delay:           0.000ns
+  Clock Path Skew:        -1.790ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 20.000 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.790ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          1.790     1.790    imem/clk
+    RAMB36_X1Y2          RAMB36E1                                     r  imem/rdata_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y2          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[3])
+                                                      0.882     2.672 r  imem/rdata_reg_2/DOADO[3]
+                         net (fo=115, routed)         1.163     3.835    imem/debug_info[debug_instr][10]
+    SLICE_X27Y12         LUT4 (Prop_lut4_I2_O)        0.124     3.959 f  imem/retire[retire_valid]_INST_0_i_15/O
+                         net (fo=1, routed)           0.653     4.612    imem/retire[retire_valid]_INST_0_i_15_n_0
+    SLICE_X26Y12         LUT5 (Prop_lut5_I1_O)        0.124     4.736 f  imem/retire[retire_valid]_INST_0_i_12/O
+                         net (fo=7, routed)           0.349     5.085    imem/retire[retire_valid]_INST_0_i_12_n_0
+    SLICE_X31Y12         LUT5 (Prop_lut5_I4_O)        0.124     5.209 r  imem/aluout[14]_i_21/O
+                         net (fo=51, routed)          0.653     5.862    core/controller/aluout[16]_i_11_1
+    SLICE_X31Y10         LUT6 (Prop_lut6_I3_O)        0.124     5.986 r  core/controller/aluout[14]_i_17/O
+                         net (fo=40, routed)          1.093     7.078    core/controller/state_reg[0]_7
+    SLICE_X29Y4          LUT6 (Prop_lut6_I5_O)        0.124     7.202 r  core/controller/aluout[7]_i_5/O
+                         net (fo=10, routed)          1.089     8.291    core/controller/dp/alu_a[7]
+    SLICE_X30Y5          LUT2 (Prop_lut2_I0_O)        0.124     8.415 r  core/controller/i__carry_i_12/O
+                         net (fo=4, routed)           0.000     8.415    core/controller/aluout[7]_i_12_n_0
+    SLICE_X30Y5          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     8.791 r  core/controller/aluout_reg[7]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.791    core/controller/aluout_reg[7]_i_7_n_0
+    SLICE_X30Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.908 r  core/controller/aluout_reg[11]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.908    core/controller/aluout_reg[11]_i_7_n_0
+    SLICE_X30Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.025 r  core/controller/aluout_reg[15]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.025    core/controller/aluout_reg[15]_i_8_n_0
+    SLICE_X30Y8          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     9.340 r  core/controller/aluout_reg[19]_i_9/O[3]
+                         net (fo=1, routed)           0.654     9.994    core/controller/dp/shared_alu/data0[19]
+    SLICE_X30Y3          LUT6 (Prop_lut6_I5_O)        0.307    10.301 r  core/controller/aluout[19]_i_3/O
+                         net (fo=1, routed)           0.713    11.014    core/controller/aluout[19]_i_3_n_0
+    SLICE_X29Y3          LUT6 (Prop_lut6_I3_O)        0.124    11.138 r  core/controller/aluout[19]_i_1/O
+                         net (fo=6, routed)           0.667    11.805    core/controller/b_reg[30][16]
+    SLICE_X27Y12         LUT3 (Prop_lut3_I2_O)        0.124    11.929 r  core/controller/mem_reg_3_1_i_19/O
+                         net (fo=3, routed)           0.442    12.371    imem/mem_reg_3_1_i_9_1
+    SLICE_X25Y12         LUT3 (Prop_lut3_I0_O)        0.124    12.495 r  imem/mem_reg_3_1_i_27/O
+                         net (fo=1, routed)           0.000    12.495    imem/core/p_0_in[19]
+    SLICE_X25Y12         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    12.896 r  imem/mem_reg_3_1_i_9/CO[3]
+                         net (fo=1, routed)           0.000    12.896    imem/mem_reg_3_1_i_9_n_0
+    SLICE_X25Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.010 r  imem/mem_reg_3_1_i_42/CO[3]
+                         net (fo=1, routed)           0.000    13.010    imem/mem_reg_3_1_i_42_n_0
+    SLICE_X25Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.124 r  imem/mem_reg_3_1_i_40/CO[3]
+                         net (fo=1, routed)           0.000    13.124    imem/mem_reg_3_1_i_40_n_0
+    SLICE_X25Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.238 r  imem/mem_reg_3_1_i_41/CO[3]
+                         net (fo=1, routed)           0.000    13.238    imem/mem_reg_3_1_i_41_n_0
+    SLICE_X25Y16         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    13.460 f  imem/mem_reg_3_1_i_66/O[0]
+                         net (fo=1, routed)           0.606    14.066    imem/mem_reg_3_1_i_66_n_7
+    SLICE_X27Y15         LUT4 (Prop_lut4_I0_O)        0.299    14.365 f  imem/mem_reg_3_1_i_43/O
+                         net (fo=1, routed)           0.149    14.514    imem/mem_reg_3_1_i_43_n_0
+    SLICE_X27Y15         LUT5 (Prop_lut5_I4_O)        0.124    14.638 f  imem/mem_reg_3_1_i_12/O
+                         net (fo=1, routed)           0.595    15.233    imem/mem_reg_3_1_i_12_n_0
+    SLICE_X24Y16         LUT5 (Prop_lut5_I3_O)        0.124    15.357 f  imem/mem_reg_3_1_i_4/O
+                         net (fo=3, routed)           0.311    15.668    core/controller/mem_reg_3_1
+    SLICE_X24Y15         LUT5 (Prop_lut5_I4_O)        0.124    15.792 r  core/controller/state[3]_i_5/O
+                         net (fo=12, routed)          0.458    16.249    core/controller/data_valid
+    SLICE_X25Y17         LUT6 (Prop_lut6_I5_O)        0.124    16.373 r  core/controller/retire[retire_rd_data][31]_INST_0_i_10/O
+                         net (fo=6, routed)           0.596    16.969    core/controller/state_reg[0]_5
+    SLICE_X27Y17         LUT4 (Prop_lut4_I1_O)        0.124    17.093 r  core/controller/retire[retire_mem_wstrb][3]_INST_0_i_5/O
+                         net (fo=4, routed)           0.772    17.865    imem/dmem_wstrb1
+    SLICE_X26Y21         LUT6 (Prop_lut6_I5_O)        0.124    17.989 r  imem/retire[retire_mem_wstrb][1]_INST_0_i_1/O
+                         net (fo=1, routed)           0.439    18.428    imem/retire[retire_mem_wstrb][1]_INST_0_i_1_n_0
+    SLICE_X29Y19         LUT3 (Prop_lut3_I0_O)        0.124    18.552 r  imem/retire[retire_mem_wstrb][1]_INST_0/O
+                         net (fo=34, routed)          1.135    19.687    imem/rdata_reg_2_3
+    SLICE_X24Y20         LUT6 (Prop_lut6_I2_O)        0.124    19.811 r  imem/retire[retire_mem_wdata][12]_INST_0/O
+                         net (fo=1, unset)            0.973    20.784    retire[retire_mem_wdata][12]
+                                                                      r  retire[retire_mem_wdata][12] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   20.000    20.000 r  
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -0.000    19.965    
+  -------------------------------------------------------------------
+                         required time                         19.965    
+                         arrival time                         -20.784    
+  -------------------------------------------------------------------
+                         slack                                 -0.820    
+
+Slack (VIOLATED) :        -0.820ns  (required time - arrival time)
+  Source:                 imem/rdata_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            retire[retire_mem_wdata][9]
+                            (output port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (cpu_clk rise@20.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        18.994ns  (logic 5.486ns (28.883%)  route 13.508ns (71.117%))
+  Logic Levels:           28  (CARRY4=9 LUT2=1 LUT3=2 LUT4=3 LUT5=5 LUT6=8)
+  Output Delay:           0.000ns
+  Clock Path Skew:        -1.790ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 20.000 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.790ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          1.790     1.790    imem/clk
+    RAMB36_X1Y2          RAMB36E1                                     r  imem/rdata_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y2          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[3])
+                                                      0.882     2.672 r  imem/rdata_reg_2/DOADO[3]
+                         net (fo=115, routed)         1.163     3.835    imem/debug_info[debug_instr][10]
+    SLICE_X27Y12         LUT4 (Prop_lut4_I2_O)        0.124     3.959 f  imem/retire[retire_valid]_INST_0_i_15/O
+                         net (fo=1, routed)           0.653     4.612    imem/retire[retire_valid]_INST_0_i_15_n_0
+    SLICE_X26Y12         LUT5 (Prop_lut5_I1_O)        0.124     4.736 f  imem/retire[retire_valid]_INST_0_i_12/O
+                         net (fo=7, routed)           0.349     5.085    imem/retire[retire_valid]_INST_0_i_12_n_0
+    SLICE_X31Y12         LUT5 (Prop_lut5_I4_O)        0.124     5.209 r  imem/aluout[14]_i_21/O
+                         net (fo=51, routed)          0.653     5.862    core/controller/aluout[16]_i_11_1
+    SLICE_X31Y10         LUT6 (Prop_lut6_I3_O)        0.124     5.986 r  core/controller/aluout[14]_i_17/O
+                         net (fo=40, routed)          1.093     7.078    core/controller/state_reg[0]_7
+    SLICE_X29Y4          LUT6 (Prop_lut6_I5_O)        0.124     7.202 r  core/controller/aluout[7]_i_5/O
+                         net (fo=10, routed)          1.089     8.291    core/controller/dp/alu_a[7]
+    SLICE_X30Y5          LUT2 (Prop_lut2_I0_O)        0.124     8.415 r  core/controller/i__carry_i_12/O
+                         net (fo=4, routed)           0.000     8.415    core/controller/aluout[7]_i_12_n_0
+    SLICE_X30Y5          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     8.791 r  core/controller/aluout_reg[7]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.791    core/controller/aluout_reg[7]_i_7_n_0
+    SLICE_X30Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.908 r  core/controller/aluout_reg[11]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.908    core/controller/aluout_reg[11]_i_7_n_0
+    SLICE_X30Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.025 r  core/controller/aluout_reg[15]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.025    core/controller/aluout_reg[15]_i_8_n_0
+    SLICE_X30Y8          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     9.340 r  core/controller/aluout_reg[19]_i_9/O[3]
+                         net (fo=1, routed)           0.654     9.994    core/controller/dp/shared_alu/data0[19]
+    SLICE_X30Y3          LUT6 (Prop_lut6_I5_O)        0.307    10.301 r  core/controller/aluout[19]_i_3/O
+                         net (fo=1, routed)           0.713    11.014    core/controller/aluout[19]_i_3_n_0
+    SLICE_X29Y3          LUT6 (Prop_lut6_I3_O)        0.124    11.138 r  core/controller/aluout[19]_i_1/O
+                         net (fo=6, routed)           0.667    11.805    core/controller/b_reg[30][16]
+    SLICE_X27Y12         LUT3 (Prop_lut3_I2_O)        0.124    11.929 r  core/controller/mem_reg_3_1_i_19/O
+                         net (fo=3, routed)           0.442    12.371    imem/mem_reg_3_1_i_9_1
+    SLICE_X25Y12         LUT3 (Prop_lut3_I0_O)        0.124    12.495 r  imem/mem_reg_3_1_i_27/O
+                         net (fo=1, routed)           0.000    12.495    imem/core/p_0_in[19]
+    SLICE_X25Y12         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    12.896 r  imem/mem_reg_3_1_i_9/CO[3]
+                         net (fo=1, routed)           0.000    12.896    imem/mem_reg_3_1_i_9_n_0
+    SLICE_X25Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.010 r  imem/mem_reg_3_1_i_42/CO[3]
+                         net (fo=1, routed)           0.000    13.010    imem/mem_reg_3_1_i_42_n_0
+    SLICE_X25Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.124 r  imem/mem_reg_3_1_i_40/CO[3]
+                         net (fo=1, routed)           0.000    13.124    imem/mem_reg_3_1_i_40_n_0
+    SLICE_X25Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.238 r  imem/mem_reg_3_1_i_41/CO[3]
+                         net (fo=1, routed)           0.000    13.238    imem/mem_reg_3_1_i_41_n_0
+    SLICE_X25Y16         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    13.460 f  imem/mem_reg_3_1_i_66/O[0]
+                         net (fo=1, routed)           0.606    14.066    imem/mem_reg_3_1_i_66_n_7
+    SLICE_X27Y15         LUT4 (Prop_lut4_I0_O)        0.299    14.365 f  imem/mem_reg_3_1_i_43/O
+                         net (fo=1, routed)           0.149    14.514    imem/mem_reg_3_1_i_43_n_0
+    SLICE_X27Y15         LUT5 (Prop_lut5_I4_O)        0.124    14.638 f  imem/mem_reg_3_1_i_12/O
+                         net (fo=1, routed)           0.595    15.233    imem/mem_reg_3_1_i_12_n_0
+    SLICE_X24Y16         LUT5 (Prop_lut5_I3_O)        0.124    15.357 f  imem/mem_reg_3_1_i_4/O
+                         net (fo=3, routed)           0.459    15.815    core/controller/mem_reg_3_1
+    SLICE_X26Y14         LUT6 (Prop_lut6_I1_O)        0.124    15.939 r  core/controller/mem_reg_3_1_i_1/O
+                         net (fo=10, routed)          0.501    16.441    core/controller/dmem_en
+    SLICE_X27Y14         LUT6 (Prop_lut6_I3_O)        0.124    16.565 f  core/controller/retire[retire_mem_wstrb][3]_INST_0_i_4/O
+                         net (fo=47, routed)          0.518    17.083    imem/fault_info_reg[fault_cause][2]
+    SLICE_X27Y16         LUT6 (Prop_lut6_I2_O)        0.124    17.207 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_6/O
+                         net (fo=4, routed)           0.448    17.655    imem/retire[retire_mem_wstrb][3]_INST_0_i_6_n_0
+    SLICE_X27Y16         LUT5 (Prop_lut5_I2_O)        0.124    17.779 f  imem/retire[retire_mem_wstrb][3]_INST_0_i_2/O
+                         net (fo=12, routed)          0.695    18.473    imem/data_misalign
+    SLICE_X31Y19         LUT4 (Prop_lut4_I3_O)        0.124    18.597 r  imem/retire[retire_mem_wstrb][0]_INST_0/O
+                         net (fo=34, routed)          1.090    19.687    imem/rdata_reg_3_3
+    SLICE_X29Y21         LUT6 (Prop_lut6_I3_O)        0.124    19.811 r  imem/retire[retire_mem_wdata][9]_INST_0/O
+                         net (fo=1, unset)            0.973    20.784    retire[retire_mem_wdata][9]
+                                                                      r  retire[retire_mem_wdata][9] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   20.000    20.000 r  
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -0.000    19.965    
+  -------------------------------------------------------------------
+                         required time                         19.965    
+                         arrival time                         -20.784    
+  -------------------------------------------------------------------
+                         slack                                 -0.820    
+
+Slack (VIOLATED) :        -0.808ns  (required time - arrival time)
+  Source:                 imem/rdata_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            retire[retire_mem_wdata][30]
+                            (output port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (cpu_clk rise@20.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        18.983ns  (logic 5.486ns (28.900%)  route 13.497ns (71.100%))
+  Logic Levels:           28  (CARRY4=9 LUT2=1 LUT3=3 LUT4=3 LUT5=5 LUT6=7)
+  Output Delay:           0.000ns
+  Clock Path Skew:        -1.790ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 20.000 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.790ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          1.790     1.790    imem/clk
+    RAMB36_X1Y2          RAMB36E1                                     r  imem/rdata_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y2          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[3])
+                                                      0.882     2.672 r  imem/rdata_reg_2/DOADO[3]
+                         net (fo=115, routed)         1.163     3.835    imem/debug_info[debug_instr][10]
+    SLICE_X27Y12         LUT4 (Prop_lut4_I2_O)        0.124     3.959 f  imem/retire[retire_valid]_INST_0_i_15/O
+                         net (fo=1, routed)           0.653     4.612    imem/retire[retire_valid]_INST_0_i_15_n_0
+    SLICE_X26Y12         LUT5 (Prop_lut5_I1_O)        0.124     4.736 f  imem/retire[retire_valid]_INST_0_i_12/O
+                         net (fo=7, routed)           0.349     5.085    imem/retire[retire_valid]_INST_0_i_12_n_0
+    SLICE_X31Y12         LUT5 (Prop_lut5_I4_O)        0.124     5.209 r  imem/aluout[14]_i_21/O
+                         net (fo=51, routed)          0.653     5.862    core/controller/aluout[16]_i_11_1
+    SLICE_X31Y10         LUT6 (Prop_lut6_I3_O)        0.124     5.986 r  core/controller/aluout[14]_i_17/O
+                         net (fo=40, routed)          1.093     7.078    core/controller/state_reg[0]_7
+    SLICE_X29Y4          LUT6 (Prop_lut6_I5_O)        0.124     7.202 r  core/controller/aluout[7]_i_5/O
+                         net (fo=10, routed)          1.089     8.291    core/controller/dp/alu_a[7]
+    SLICE_X30Y5          LUT2 (Prop_lut2_I0_O)        0.124     8.415 r  core/controller/i__carry_i_12/O
+                         net (fo=4, routed)           0.000     8.415    core/controller/aluout[7]_i_12_n_0
+    SLICE_X30Y5          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     8.791 r  core/controller/aluout_reg[7]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.791    core/controller/aluout_reg[7]_i_7_n_0
+    SLICE_X30Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.908 r  core/controller/aluout_reg[11]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     8.908    core/controller/aluout_reg[11]_i_7_n_0
+    SLICE_X30Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.025 r  core/controller/aluout_reg[15]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.025    core/controller/aluout_reg[15]_i_8_n_0
+    SLICE_X30Y8          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     9.340 r  core/controller/aluout_reg[19]_i_9/O[3]
+                         net (fo=1, routed)           0.654     9.994    core/controller/dp/shared_alu/data0[19]
+    SLICE_X30Y3          LUT6 (Prop_lut6_I5_O)        0.307    10.301 r  core/controller/aluout[19]_i_3/O
+                         net (fo=1, routed)           0.713    11.014    core/controller/aluout[19]_i_3_n_0
+    SLICE_X29Y3          LUT6 (Prop_lut6_I3_O)        0.124    11.138 r  core/controller/aluout[19]_i_1/O
+                         net (fo=6, routed)           0.667    11.805    core/controller/b_reg[30][16]
+    SLICE_X27Y12         LUT3 (Prop_lut3_I2_O)        0.124    11.929 r  core/controller/mem_reg_3_1_i_19/O
+                         net (fo=3, routed)           0.442    12.371    imem/mem_reg_3_1_i_9_1
+    SLICE_X25Y12         LUT3 (Prop_lut3_I0_O)        0.124    12.495 r  imem/mem_reg_3_1_i_27/O
+                         net (fo=1, routed)           0.000    12.495    imem/core/p_0_in[19]
+    SLICE_X25Y12         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    12.896 r  imem/mem_reg_3_1_i_9/CO[3]
+                         net (fo=1, routed)           0.000    12.896    imem/mem_reg_3_1_i_9_n_0
+    SLICE_X25Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.010 r  imem/mem_reg_3_1_i_42/CO[3]
+                         net (fo=1, routed)           0.000    13.010    imem/mem_reg_3_1_i_42_n_0
+    SLICE_X25Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.124 r  imem/mem_reg_3_1_i_40/CO[3]
+                         net (fo=1, routed)           0.000    13.124    imem/mem_reg_3_1_i_40_n_0
+    SLICE_X25Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.238 r  imem/mem_reg_3_1_i_41/CO[3]
+                         net (fo=1, routed)           0.000    13.238    imem/mem_reg_3_1_i_41_n_0
+    SLICE_X25Y16         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    13.460 f  imem/mem_reg_3_1_i_66/O[0]
+                         net (fo=1, routed)           0.606    14.066    imem/mem_reg_3_1_i_66_n_7
+    SLICE_X27Y15         LUT4 (Prop_lut4_I0_O)        0.299    14.365 f  imem/mem_reg_3_1_i_43/O
+                         net (fo=1, routed)           0.149    14.514    imem/mem_reg_3_1_i_43_n_0
+    SLICE_X27Y15         LUT5 (Prop_lut5_I4_O)        0.124    14.638 f  imem/mem_reg_3_1_i_12/O
+                         net (fo=1, routed)           0.595    15.233    imem/mem_reg_3_1_i_12_n_0
+    SLICE_X24Y16         LUT5 (Prop_lut5_I3_O)        0.124    15.357 f  imem/mem_reg_3_1_i_4/O
+                         net (fo=3, routed)           0.311    15.668    core/controller/mem_reg_3_1
+    SLICE_X24Y15         LUT5 (Prop_lut5_I4_O)        0.124    15.792 r  core/controller/state[3]_i_5/O
+                         net (fo=12, routed)          0.458    16.249    core/controller/data_valid
+    SLICE_X25Y17         LUT6 (Prop_lut6_I5_O)        0.124    16.373 r  core/controller/retire[retire_rd_data][31]_INST_0_i_10/O
+                         net (fo=6, routed)           0.596    16.969    core/controller/state_reg[0]_5
+    SLICE_X27Y17         LUT4 (Prop_lut4_I1_O)        0.124    17.093 r  core/controller/retire[retire_mem_wstrb][3]_INST_0_i_5/O
+                         net (fo=4, routed)           0.772    17.865    imem/dmem_wstrb1
+    SLICE_X26Y21         LUT6 (Prop_lut6_I5_O)        0.124    17.989 r  imem/retire[retire_mem_wstrb][1]_INST_0_i_1/O
+                         net (fo=1, routed)           0.439    18.428    imem/retire[retire_mem_wstrb][1]_INST_0_i_1_n_0
+    SLICE_X29Y19         LUT3 (Prop_lut3_I0_O)        0.124    18.552 r  imem/retire[retire_mem_wstrb][1]_INST_0/O
+                         net (fo=34, routed)          1.124    19.676    imem/rdata_reg_2_3
+    SLICE_X30Y21         LUT6 (Prop_lut6_I2_O)        0.124    19.800 r  imem/retire[retire_mem_wdata][30]_INST_0/O
+                         net (fo=1, unset)            0.973    20.773    retire[retire_mem_wdata][30]
+                                                                      r  retire[retire_mem_wdata][30] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   20.000    20.000 r  
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -0.000    19.965    
+  -------------------------------------------------------------------
+                         required time                         19.965    
+                         arrival time                         -20.773    
+  -------------------------------------------------------------------
+                         slack                                 -0.808    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.040ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/controller/state_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        1.023ns  (logic 0.090ns (8.796%)  route 0.933ns (91.204%))
+  Logic Levels:           2  (LUT6=2)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.828ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.828ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_n (IN)
+                         net (fo=85, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X34Y21         LUT6 (Prop_lut6_I2_O)        0.045     0.455 r  core/controller/state[1]_i_4/O
+                         net (fo=1, routed)           0.523     0.978    core/controller/state[1]_i_4_n_0
+    SLICE_X34Y11         LUT6 (Prop_lut6_I2_O)        0.045     1.023 r  core/controller/state[1]_i_1/O
+                         net (fo=1, routed)           0.000     1.023    core/controller/state[1]_i_1_n_0
+    SLICE_X34Y11         FDRE                                         r  core/controller/state_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          0.828     0.828    core/controller/clk
+    SLICE_X34Y11         FDRE                                         r  core/controller/state_reg[1]/C
+                         clock pessimism              0.000     0.828    
+                         clock uncertainty            0.035     0.863    
+    SLICE_X34Y11         FDRE (Hold_fdre_C_D)         0.120     0.983    core/controller/state_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -0.983    
+                         arrival time                           1.023    
+  -------------------------------------------------------------------
+                         slack                                  0.040    
+
+Slack (MET) :             0.060ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/controller/state_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        1.044ns  (logic 0.090ns (8.621%)  route 0.954ns (91.379%))
+  Logic Levels:           2  (LUT6=2)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.828ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.828ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_n (IN)
+                         net (fo=85, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X34Y23         LUT6 (Prop_lut6_I2_O)        0.045     0.455 r  core/controller/state[4]_i_3/O
+                         net (fo=1, routed)           0.544     0.999    core/controller/state[4]_i_3_n_0
+    SLICE_X34Y11         LUT6 (Prop_lut6_I2_O)        0.045     1.044 r  core/controller/state[4]_i_1/O
+                         net (fo=1, routed)           0.000     1.044    core/controller/state[4]_i_1_n_0
+    SLICE_X34Y11         FDRE                                         r  core/controller/state_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          0.828     0.828    core/controller/clk
+    SLICE_X34Y11         FDRE                                         r  core/controller/state_reg[4]/C
+                         clock pessimism              0.000     0.828    
+                         clock uncertainty            0.035     0.863    
+    SLICE_X34Y11         FDRE (Hold_fdre_C_D)         0.121     0.984    core/controller/state_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -0.984    
+                         arrival time                           1.044    
+  -------------------------------------------------------------------
+                         slack                                  0.060    
+
+Slack (MET) :             0.065ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/fault_info_reg[fault_instr][12]/R
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.895ns  (logic 0.045ns (5.027%)  route 0.850ns (94.973%))
+  Logic Levels:           1  (LUT6=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.813ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.813ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 f  rst_n (IN)
+                         net (fo=85, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X36Y24         LUT6 (Prop_lut6_I5_O)        0.045     0.455 r  core/controller/fault_info[fault_instr][31]_i_1/O
+                         net (fo=23, routed)          0.440     0.895    core/controller_n_346
+    SLICE_X37Y24         FDRE                                         r  core/fault_info_reg[fault_instr][12]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          0.813     0.813    core/clk
+    SLICE_X37Y24         FDRE                                         r  core/fault_info_reg[fault_instr][12]/C
+                         clock pessimism              0.000     0.813    
+                         clock uncertainty            0.035     0.848    
+    SLICE_X37Y24         FDRE (Hold_fdre_C_R)        -0.018     0.830    core/fault_info_reg[fault_instr][12]
+  -------------------------------------------------------------------
+                         required time                         -0.830    
+                         arrival time                           0.895    
+  -------------------------------------------------------------------
+                         slack                                  0.065    
+
+Slack (MET) :             0.065ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/fault_info_reg[fault_instr][13]/R
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.895ns  (logic 0.045ns (5.027%)  route 0.850ns (94.973%))
+  Logic Levels:           1  (LUT6=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.813ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.813ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 f  rst_n (IN)
+                         net (fo=85, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X36Y24         LUT6 (Prop_lut6_I5_O)        0.045     0.455 r  core/controller/fault_info[fault_instr][31]_i_1/O
+                         net (fo=23, routed)          0.440     0.895    core/controller_n_346
+    SLICE_X37Y24         FDRE                                         r  core/fault_info_reg[fault_instr][13]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          0.813     0.813    core/clk
+    SLICE_X37Y24         FDRE                                         r  core/fault_info_reg[fault_instr][13]/C
+                         clock pessimism              0.000     0.813    
+                         clock uncertainty            0.035     0.848    
+    SLICE_X37Y24         FDRE (Hold_fdre_C_R)        -0.018     0.830    core/fault_info_reg[fault_instr][13]
+  -------------------------------------------------------------------
+                         required time                         -0.830    
+                         arrival time                           0.895    
+  -------------------------------------------------------------------
+                         slack                                  0.065    
+
+Slack (MET) :             0.065ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/fault_info_reg[fault_instr][14]/R
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.895ns  (logic 0.045ns (5.027%)  route 0.850ns (94.973%))
+  Logic Levels:           1  (LUT6=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.813ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.813ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 f  rst_n (IN)
+                         net (fo=85, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X36Y24         LUT6 (Prop_lut6_I5_O)        0.045     0.455 r  core/controller/fault_info[fault_instr][31]_i_1/O
+                         net (fo=23, routed)          0.440     0.895    core/controller_n_346
+    SLICE_X37Y24         FDRE                                         r  core/fault_info_reg[fault_instr][14]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          0.813     0.813    core/clk
+    SLICE_X37Y24         FDRE                                         r  core/fault_info_reg[fault_instr][14]/C
+                         clock pessimism              0.000     0.813    
+                         clock uncertainty            0.035     0.848    
+    SLICE_X37Y24         FDRE (Hold_fdre_C_R)        -0.018     0.830    core/fault_info_reg[fault_instr][14]
+  -------------------------------------------------------------------
+                         required time                         -0.830    
+                         arrival time                           0.895    
+  -------------------------------------------------------------------
+                         slack                                  0.065    
+
+Slack (MET) :             0.065ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/fault_info_reg[fault_instr][30]/R
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.895ns  (logic 0.045ns (5.027%)  route 0.850ns (94.973%))
+  Logic Levels:           1  (LUT6=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.813ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.813ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 f  rst_n (IN)
+                         net (fo=85, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X36Y24         LUT6 (Prop_lut6_I5_O)        0.045     0.455 r  core/controller/fault_info[fault_instr][31]_i_1/O
+                         net (fo=23, routed)          0.440     0.895    core/controller_n_346
+    SLICE_X37Y24         FDRE                                         r  core/fault_info_reg[fault_instr][30]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          0.813     0.813    core/clk
+    SLICE_X37Y24         FDRE                                         r  core/fault_info_reg[fault_instr][30]/C
+                         clock pessimism              0.000     0.813    
+                         clock uncertainty            0.035     0.848    
+    SLICE_X37Y24         FDRE (Hold_fdre_C_R)        -0.018     0.830    core/fault_info_reg[fault_instr][30]
+  -------------------------------------------------------------------
+                         required time                         -0.830    
+                         arrival time                           0.895    
+  -------------------------------------------------------------------
+                         slack                                  0.065    
+
+Slack (MET) :             0.086ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/controller/state_reg[2]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        1.066ns  (logic 0.090ns (8.440%)  route 0.976ns (91.560%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.825ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.825ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_n (IN)
+                         net (fo=85, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X36Y21         LUT6 (Prop_lut6_I4_O)        0.045     0.455 r  core/controller/state[2]_i_3/O
+                         net (fo=2, routed)           0.566     1.021    core/controller/state[2]_i_3_n_0
+    SLICE_X32Y12         LUT5 (Prop_lut5_I4_O)        0.045     1.066 r  core/controller/state[2]_i_1/O
+                         net (fo=1, routed)           0.000     1.066    core/controller/state[2]_i_1_n_0
+    SLICE_X32Y12         FDRE                                         r  core/controller/state_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          0.825     0.825    core/controller/clk
+    SLICE_X32Y12         FDRE                                         r  core/controller/state_reg[2]/C
+                         clock pessimism              0.000     0.825    
+                         clock uncertainty            0.035     0.860    
+    SLICE_X32Y12         FDRE (Hold_fdre_C_D)         0.120     0.980    core/controller/state_reg[2]
+  -------------------------------------------------------------------
+                         required time                         -0.980    
+                         arrival time                           1.066    
+  -------------------------------------------------------------------
+                         slack                                  0.086    
+
+Slack (MET) :             0.093ns  (arrival time - required time)
+  Source:                 core/order_q_reg[58]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/order_q_reg[60]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.488ns  (logic 0.373ns (76.423%)  route 0.115ns (23.577%))
+  Logic Levels:           2  (CARRY4=2)
+  Clock Path Skew:        0.261ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.825ns
+    Source Clock Delay      (SCD):    0.564ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          0.564     0.564    core/clk
+    SLICE_X34Y49         FDRE                                         r  core/order_q_reg[58]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X34Y49         FDRE (Prop_fdre_C_Q)         0.164     0.728 r  core/order_q_reg[58]/Q
+                         net (fo=1, routed)           0.114     0.842    core/retire[retire_order][58]
+    SLICE_X34Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.156     0.998 r  core/order_q_reg[59]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     0.999    core/order_q_reg[59]_i_1_n_0
+    SLICE_X34Y50         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.053     1.052 r  core/order_q_reg[63]_i_1/O[0]
+                         net (fo=1, routed)           0.000     1.052    core/order_q_reg[63]_i_1_n_7
+    SLICE_X34Y50         FDRE                                         r  core/order_q_reg[60]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          0.825     0.825    core/clk
+    SLICE_X34Y50         FDRE                                         r  core/order_q_reg[60]/C
+                         clock pessimism              0.000     0.825    
+    SLICE_X34Y50         FDRE (Hold_fdre_C_D)         0.134     0.959    core/order_q_reg[60]
+  -------------------------------------------------------------------
+                         required time                         -0.959    
+                         arrival time                           1.052    
+  -------------------------------------------------------------------
+                         slack                                  0.093    
+
+Slack (MET) :             0.095ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/dp/aluout_reg[2]/CE
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.927ns  (logic 0.045ns (4.852%)  route 0.882ns (95.148%))
+  Logic Levels:           1  (LUT6=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.813ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.813ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_n (IN)
+                         net (fo=85, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X36Y25         LUT6 (Prop_lut6_I0_O)        0.045     0.455 r  core/controller/aluout[31]_i_1/O
+                         net (fo=32, routed)          0.472     0.927    core/dp/aluout_reg[31]_1[0]
+    SLICE_X36Y26         FDRE                                         r  core/dp/aluout_reg[2]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          0.813     0.813    core/dp/clk
+    SLICE_X36Y26         FDRE                                         r  core/dp/aluout_reg[2]/C
+                         clock pessimism              0.000     0.813    
+                         clock uncertainty            0.035     0.848    
+    SLICE_X36Y26         FDRE (Hold_fdre_C_CE)       -0.016     0.832    core/dp/aluout_reg[2]
+  -------------------------------------------------------------------
+                         required time                         -0.832    
+                         arrival time                           0.927    
+  -------------------------------------------------------------------
+                         slack                                  0.095    
+
+Slack (MET) :             0.104ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/fault_info_reg[fault_cause][1]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        1.015ns  (logic 0.090ns (8.868%)  route 0.925ns (91.132%))
+  Logic Levels:           2  (LUT6=2)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.813ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.813ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_n (IN)
+                         net (fo=85, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X36Y22         LUT6 (Prop_lut6_I1_O)        0.045     0.455 r  core/controller/fault_info[fault_cause][1]_i_4/O
+                         net (fo=1, routed)           0.257     0.712    core/controller/fault_info[fault_cause][1]_i_4_n_0
+    SLICE_X36Y22         LUT6 (Prop_lut6_I2_O)        0.045     0.757 r  core/controller/fault_info[fault_cause][1]_i_1/O
+                         net (fo=3, routed)           0.258     1.015    core/fault_event[1]
+    SLICE_X36Y24         FDRE                                         r  core/fault_info_reg[fault_cause][1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=846, unset)          0.813     0.813    core/clk
+    SLICE_X36Y24         FDRE                                         r  core/fault_info_reg[fault_cause][1]/C
+                         clock pessimism              0.000     0.813    
+                         clock uncertainty            0.035     0.848    
+    SLICE_X36Y24         FDRE (Hold_fdre_C_D)         0.063     0.911    core/fault_info_reg[fault_cause][1]
+  -------------------------------------------------------------------
+                         required time                         -0.911    
+                         arrival time                           1.015    
+  -------------------------------------------------------------------
+                         slack                                  0.104    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         cpu_clk
+Waveform(ns):       { 0.000 10.000 }
+Period(ns):         20.000
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location      Pin
+Min Period        n/a     DSP48E1/CLK         n/a            3.884         20.000      16.116     DSP48_X2Y4    core/gen_m.mdu/mul/hh_reg/CLK
+Min Period        n/a     DSP48E1/CLK         n/a            3.884         20.000      16.116     DSP48_X2Y2    core/gen_m.mdu/mul/hl_reg/CLK
+Min Period        n/a     DSP48E1/CLK         n/a            3.884         20.000      16.116     DSP48_X2Y5    core/gen_m.mdu/mul/lh_reg/CLK
+Min Period        n/a     DSP48E1/CLK         n/a            3.884         20.000      16.116     DSP48_X2Y3    core/gen_m.mdu/mul/ll_reg/CLK
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.576         20.000      17.424     RAMB36_X2Y3   dmem/mem_reg_0_0/CLKARDCLK
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.576         20.000      17.424     RAMB36_X1Y6   dmem/mem_reg_0_1/CLKARDCLK
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.576         20.000      17.424     RAMB36_X2Y4   dmem/mem_reg_1_0/CLKARDCLK
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.576         20.000      17.424     RAMB36_X1Y5   dmem/mem_reg_1_1/CLKARDCLK
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.576         20.000      17.424     RAMB36_X2Y6   dmem/mem_reg_2_0/CLKARDCLK
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.576         20.000      17.424     RAMB36_X2Y5   dmem/mem_reg_2_1/CLKARDCLK
+Low Pulse Width   Slow    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMA/CLK
+Low Pulse Width   Fast    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMA/CLK
+Low Pulse Width   Slow    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMA_D1/CLK
+Low Pulse Width   Fast    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMA_D1/CLK
+Low Pulse Width   Slow    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMB/CLK
+Low Pulse Width   Fast    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMB/CLK
+Low Pulse Width   Slow    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMB_D1/CLK
+Low Pulse Width   Fast    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMB_D1/CLK
+Low Pulse Width   Slow    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMC/CLK
+Low Pulse Width   Fast    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMC/CLK
+High Pulse Width  Slow    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMA/CLK
+High Pulse Width  Fast    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMA/CLK
+High Pulse Width  Slow    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMA_D1/CLK
+High Pulse Width  Fast    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMA_D1/CLK
+High Pulse Width  Slow    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMB/CLK
+High Pulse Width  Fast    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMB/CLK
+High Pulse Width  Slow    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMB_D1/CLK
+High Pulse Width  Fast    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMB_D1/CLK
+High Pulse Width  Slow    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMC/CLK
+High Pulse Width  Fast    RAMD32/CLK          n/a            1.250         10.000      8.750      SLICE_X30Y23  core/dp/rf/regs_reg_r1_0_31_0_5/RAMC/CLK
+
+
+

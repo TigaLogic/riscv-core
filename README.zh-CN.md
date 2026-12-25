@@ -2,14 +2,14 @@
 
 # RISC-V Core
 
-目标 FPGA 为 PYNQ-Z2（XC7Z020）。各微架构独立实现，公共 RTL 模块逐步复用至 `common/rtl/`。
+目标 FPGA 为 PYNQ-Z2（XC7Z020）。各微架构独立实现，共用 [common/rtl](common/rtl/) 中的寄存器堆、ALU、立即数生成器及配套编码包。
 
 ## 微架构路线
 
 | 微架构 | 状态 |
 |---|---|
 | [RV32IM 单周期](rv32im-single-cycle/README.zh-CN.md) | 当前开发，指令存储器（IMEM）、程序计数器（PC）、取指集成、寄存器堆（RF）、立即数生成器（ImmGen）、算术逻辑单元（ALU）、指令译码与控制单元、分支比较单元、下一 PC 控制、数据存储器（DMEM）及访存单元（LSU）行为验证及综合通过，RV32I 整核集成、功能验证及系统综合完成，独立乘除法单元（MDU）和 RV32IM 整核集成、功能验证及系统综合完成，PYNQ-Z2 FPGA 实现、Bitstream 生成及上板验证完成 |
-| RV32IM 多周期 | 规划中 |
+| [RV32IM 多周期](rv32im-multi-cycle/README.zh-CN.md) | Step 12 RV32IM 整核逐提交差分通过。两种仿真器各运行 224 个程序，随机提交 114,783 条。[50 / 100 MHz 布线检查](rv32im-multi-cycle/docs/experiments/rv32im_multicycle_system/step14_baseline/verification.md)均未通过建立检查。 [A–C 基线与方案](rv32im-multi-cycle/docs/experiments/rv32im_multicycle_system/timing_abc/verification.md)。[D1 范围检查优化](rv32im-multi-cycle/docs/experiments/rv32im_multicycle_system/dmem_window_check/verification.md)后 System 50 MHz 建立检查通过，仍有一条复位输入保持违例，100 MHz 未通过。 |
 | RV32IM 流水线 | 规划中 |
 | RV64IM 流水线 | 规划中 |
 

@@ -10,17 +10,17 @@ set_property target_language Verilog [current_project]
 set_property simulator_language Mixed [current_project]
 set_property source_mgmt_mode None [current_project]
 add_files -norecurse [list \
-    [file join $arch_dir rtl core alu_op_pkg.sv] \
+    [file join $arch_dir .. common rtl alu_op_pkg.sv] \
     [file join $arch_dir rtl core mdu_op_pkg.sv] \
-    [file join $arch_dir rtl core imm_sel_pkg.sv] \
+    [file join $arch_dir .. common rtl imm_sel_pkg.sv] \
     [file join $arch_dir rtl core decode_ctrl_pkg.sv] \
     [file join $arch_dir rtl core core_status_pkg.sv] \
     [file join $arch_dir rtl core program_counter.sv] \
     [file join $arch_dir rtl core instruction_decoder.sv] \
     [file join $arch_dir rtl core rv32im_instruction_decoder.sv] \
-    [file join $arch_dir rtl core register_file.sv] \
-    [file join $arch_dir rtl core immediate_generator.sv] \
-    [file join $arch_dir rtl core alu.sv] \
+    [file join $arch_dir .. common rtl register_file.sv] \
+    [file join $arch_dir .. common rtl immediate_generator.sv] \
+    [file join $arch_dir .. common rtl alu.sv] \
     [file join $arch_dir rtl core mdu.sv] \
     [file join $arch_dir rtl core branch_unit.sv] \
     [file join $arch_dir rtl core next_pc_logic.sv] \

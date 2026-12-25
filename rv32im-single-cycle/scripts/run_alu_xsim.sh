@@ -8,8 +8,8 @@ run_dir="$(mktemp -d "$arch_dir/build/alu/xsim/run.XXXXXXXX")"
 cd "$run_dir"
 echo "XSim output: $run_dir"
 
-xvlog -sv "$arch_dir/rtl/core/alu_op_pkg.sv" \
-    "$arch_dir/rtl/core/alu.sv" \
+xvlog -sv "$arch_dir/../common/rtl/alu_op_pkg.sv" \
+    "$arch_dir/../common/rtl/alu.sv" \
     "$arch_dir/verification/tb/alu_tb.sv" -log xvlog.log
 xelab alu_tb -debug typical -s alu_tb_sim -log xelab.log
 xsim alu_tb_sim -tclbatch "$arch_dir/scripts/alu_wave.tcl" \
