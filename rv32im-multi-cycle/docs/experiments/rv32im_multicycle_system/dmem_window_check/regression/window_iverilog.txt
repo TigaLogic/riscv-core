@@ -1,0 +1,17 @@
+Output: /home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/build/rv32im_multicycle_core_window/iverilog/run.a3ux8PVt
+/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/verification/tb/rv32im_multicycle_core_window_tb.sv:52: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/verification/tb/rv32im_multicycle_core_window_tb.sv:72: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/verification/tb/rv32im_multicycle_core_window_tb.sv:52: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/verification/tb/rv32im_multicycle_core_window_tb.sv:72: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/verification/tb/rv32im_multicycle_core_window_tb.sv:52: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/verification/tb/rv32im_multicycle_core_window_tb.sv:72: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/verification/tb/rv32im_multicycle_core_window_tb.sv:52: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/verification/tb/rv32im_multicycle_core_window_tb.sv:72: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/verification/tb/rv32im_multicycle_core_window_tb.sv:52: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/verification/tb/rv32im_multicycle_core_window_tb.sv:72: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+WINDOW base=00010000 aw=13 checks=54270 accepted=10411 crossings=13
+WINDOW base=fffffff0 aw=2 checks=54270 accepted=10307 crossings=1119
+WINDOW base=00000000 aw=13 checks=54270 accepted=10499 crossings=13
+WINDOW base=00000008 aw=1 checks=54270 accepted=10171 crossings=2232
+WINDOW base=80000000 aw=29 checks=54270 accepted=15855 crossings=22
+PASS: DMEM window matches the 33-bit reference in 5 configurations

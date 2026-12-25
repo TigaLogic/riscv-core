@@ -8,8 +8,8 @@ run_dir="$(mktemp -d "$arch_dir/build/instruction_decoder/xsim/run.XXXXXXXX")"
 cd "$run_dir"
 echo "XSim output: $run_dir"
 
-xvlog -sv "$arch_dir/rtl/core/alu_op_pkg.sv" \
-    "$arch_dir/rtl/core/imm_sel_pkg.sv" \
+xvlog -sv "$arch_dir/../common/rtl/alu_op_pkg.sv" \
+    "$arch_dir/../common/rtl/imm_sel_pkg.sv" \
     "$arch_dir/rtl/core/decode_ctrl_pkg.sv" \
     "$arch_dir/rtl/core/instruction_decoder.sv" \
     "$arch_dir/verification/tb/instruction_decoder_tb.sv" -log xvlog.log

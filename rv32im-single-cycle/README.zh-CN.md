@@ -95,7 +95,7 @@ Icarus Verilog 11.0 和 XSim 2024.1.1 均通过四种 IMEM 配置和外部故障
 
 寄存器堆提供 32 个架构级 32 位整数寄存器，rs1 和 rs2 为两个独立组合读地址，rd、wb_data 和 reg_write 构成上升沿同步写端口。读取 x0 恒为零，写入 x0 被屏蔽。普通寄存器没有复位或初始化过程，由 Core 提供经过门控的写使能。存储阵列采用支持分布式 RAM 推断的 RTL 写法。
 
-- [RTL](rtl/core/register_file.sv)
+- [RTL](../common/rtl/register_file.sv)
 - [接口与设计规范](docs/specifications/register_file.md)
 - [自检式测试平台](verification/tb/register_file_tb.sv)
 - [实际验证记录](docs/experiments/register_file/verification.md)
@@ -121,8 +121,8 @@ Icarus Verilog 11.0 和 XSim 2024.1.1 均通过 1114 项行为自检，覆盖全
 
 组合逻辑立即数生成器接收 32 位 instr 和 3 位 imm_sel，输出 32 位 imm。支持 I、S、B、U、J 五种格式的字段拼接和符号扩展。B/J 将最低位清零，U 将低 12 位清零，IMM_NONE 或未定义选择返回零。共享 imm_sel_pkg 定义 Decoder 控制编码 IMM_NONE=0、IMM_I/S/B/U/J=1/2/3/4/5。
 
-- [RTL](rtl/core/immediate_generator.sv)
-- [共享立即数选择编码包](rtl/core/imm_sel_pkg.sv)
+- [RTL](../common/rtl/immediate_generator.sv)
+- [共享立即数选择编码包](../common/rtl/imm_sel_pkg.sv)
 - [接口与设计规范](docs/specifications/immediate_generator.md)
 - [自检式测试平台](verification/tb/immediate_generator_tb.sv)
 - [实际验证记录](docs/experiments/immediate_generator/verification.md)
@@ -148,8 +148,8 @@ Icarus Verilog 11.0 和 XSim 2024.1.1 均通过全部 205 项行为自检，覆�
 
 组合逻辑 ALU 接收操作数 a、b 和 4 位 alu_op。XLEN 默认为 32，支持 ADD、SUB、AND、OR、XOR、SLL、SRL、SRA、SLT、SLTU 十种运算。算术运算保留低 XLEN 位，有符号与无符号比较采用对应数值解释，有效移位量由 XLEN 决定。Decoder 与 ALU 通过 alu_op_pkg 共享控制编码。乘除法由独立 MDU 负责。
 
-- [RTL](rtl/core/alu.sv)
-- [共享 ALU 控制编码包](rtl/core/alu_op_pkg.sv)
+- [RTL](../common/rtl/alu.sv)
+- [共享 ALU 控制编码包](../common/rtl/alu_op_pkg.sv)
 - [接口与设计规范](docs/specifications/alu.md)
 - [自检式测试平台](verification/tb/alu_tb.sv)
 - [实际验证记录](docs/experiments/alu/verification.md)

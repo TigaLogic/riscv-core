@@ -1,0 +1,21 @@
+rank	start	end	clock	required_ns	slack_ns	delay_ns	logic_ns	route_ns	levels	primitives	cone
+1	rst_n	core/controller/state_reg[1]/D	cpu_clk	0.000	0.040	1.023	0.090	0.933	2	LUT6=2	boundary
+2	rst_n	core/controller/state_reg[4]/D	cpu_clk	0.000	0.060	1.044	0.090	0.954	2	LUT6=2	boundary
+3	rst_n	core/fault_info_reg[fault_instr][12]/R	cpu_clk	0.000	0.065	0.895	0.045	0.850	1	LUT6=1	boundary
+4	rst_n	core/fault_info_reg[fault_instr][13]/R	cpu_clk	0.000	0.065	0.895	0.045	0.850	1	LUT6=1	boundary
+5	rst_n	core/fault_info_reg[fault_instr][14]/R	cpu_clk	0.000	0.065	0.895	0.045	0.850	1	LUT6=1	boundary
+6	rst_n	core/fault_info_reg[fault_instr][30]/R	cpu_clk	0.000	0.065	0.895	0.045	0.850	1	LUT6=1	boundary
+7	rst_n	core/controller/state_reg[2]/D	cpu_clk	0.000	0.086	1.066	0.090	0.976	2	LUT5=1 LUT6=1	boundary
+8	core/order_q_reg[58]/C	core/order_q_reg[60]/D	cpu_clk	0.000	0.093	0.488	0.373	0.115	2	CARRY4=2	internal
+9	rst_n	core/dp/aluout_reg[2]/CE	cpu_clk	0.000	0.095	0.927	0.045	0.882	1	LUT6=1	boundary
+10	rst_n	core/fault_info_reg[fault_cause][1]/D	cpu_clk	0.000	0.104	1.015	0.090	0.925	2	LUT6=2	boundary
+11	core/order_q_reg[58]/C	core/order_q_reg[62]/D	cpu_clk	0.000	0.106	0.501	0.386	0.115	2	CARRY4=2	internal
+12	rst_n	core/dp/aluout_reg[4]/CE	cpu_clk	0.000	0.108	0.949	0.045	0.904	1	LUT6=1	boundary
+13	rst_n	core/dp/aluout_reg[7]/CE	cpu_clk	0.000	0.108	0.949	0.045	0.904	1	LUT6=1	boundary
+14	rst_n	core/dp/aluout_reg[9]/CE	cpu_clk	0.000	0.108	0.949	0.045	0.904	1	LUT6=1	boundary
+15	rst_n	core/dp/aluout_reg[12]/CE	cpu_clk	0.000	0.114	0.948	0.045	0.903	1	LUT6=1	boundary
+16	rst_n	core/dp/aluout_reg[17]/CE	cpu_clk	0.000	0.114	0.948	0.045	0.903	1	LUT6=1	boundary
+17	rst_n	core/dp/aluout_reg[18]/CE	cpu_clk	0.000	0.114	0.948	0.045	0.903	1	LUT6=1	boundary
+18	rst_n	core/dp/aluout_reg[26]/CE	cpu_clk	0.000	0.114	0.948	0.045	0.903	1	LUT6=1	boundary
+19	rst_n	core/dp/aluout_reg[30]/CE	cpu_clk	0.000	0.114	0.948	0.045	0.903	1	LUT6=1	boundary
+20	rst_n	core/dp/aluout_reg[5]/CE	cpu_clk	0.000	0.114	0.948	0.045	0.903	1	LUT6=1	boundary

@@ -1,0 +1,21 @@
+rank	start	end	clock	required_ns	slack_ns	delay_ns	logic_ns	route_ns	levels	primitives	cone
+1	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][15]/R	cpu_clk	10.000	-9.708	18.970	3.726	15.244	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+2	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][17]/R	cpu_clk	10.000	-9.708	18.970	3.726	15.244	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+3	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][20]/R	cpu_clk	10.000	-9.708	18.970	3.726	15.244	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+4	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][22]/R	cpu_clk	10.000	-9.708	18.970	3.726	15.244	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+5	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][23]/R	cpu_clk	10.000	-9.708	18.970	3.726	15.244	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+6	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][24]/R	cpu_clk	10.000	-9.708	18.970	3.726	15.244	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+7	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][30]/R	cpu_clk	10.000	-9.708	18.970	3.726	15.244	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+8	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][16]/R	cpu_clk	10.000	-9.629	18.986	3.726	15.260	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+9	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][19]/R	cpu_clk	10.000	-9.629	18.986	3.726	15.260	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+10	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][21]/R	cpu_clk	10.000	-9.629	18.986	3.726	15.260	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+11	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][31]/R	cpu_clk	10.000	-9.629	18.986	3.726	15.260	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+12	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][27]/R	cpu_clk	10.000	-9.550	19.022	3.726	15.296	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+13	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][1]/R	cpu_clk	10.000	-9.523	18.994	3.726	15.268	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+14	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][10]/R	cpu_clk	10.000	-9.482	18.839	3.726	15.113	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+15	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][11]/R	cpu_clk	10.000	-9.482	18.839	3.726	15.113	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+16	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][18]/R	cpu_clk	10.000	-9.482	18.839	3.726	15.113	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+17	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][28]/R	cpu_clk	10.000	-9.482	18.839	3.726	15.113	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+18	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][12]/R	cpu_clk	10.000	-9.478	18.834	3.726	15.108	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+19	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][13]/R	cpu_clk	10.000	-9.478	18.834	3.726	15.108	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F
+20	dp/instr_reg[1]_replica/C	fault_info_reg[fault_instr][14]/R	cpu_clk	10.000	-9.478	18.834	3.726	15.108	21	CARRY4=2 LUT2=1 LUT3=1 LUT4=2 LUT5=3 LUT6=12	C-F

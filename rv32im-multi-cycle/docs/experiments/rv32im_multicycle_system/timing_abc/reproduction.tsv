@@ -1,0 +1,5 @@
+case	rerun	part	mode	generic	same_xdc	same_synth_checksum	same_route_checksum	matching_max_min_internal_top10	same_resources	same_violations
+core_100	build/step14_route/abc.1jfK6EaV/work/core_100	xc7z020clg400-1	OOC	1	yes	yes	yes	yes	yes	yes
+core_50	build/step14_route/abc.1jfK6EaV/work/core_50	xc7z020clg400-1	OOC	1	yes	yes	yes	yes	yes	yes
+system_100	build/step14_route/abc.1jfK6EaV/work/system_100	xc7z020clg400-1	OOC	1	yes	yes	yes	yes	yes	yes
+system_50	build/step14_route/abc.1jfK6EaV/work/system_50	xc7z020clg400-1	OOC	1	yes	yes	yes	yes	yes	yes

@@ -1,0 +1,474 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 25 12:03:29 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -delay_type min -max_paths 10 -input_pins -file hold.rpt
+| Design       : rv32im_multicycle_system
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.054ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/controller/state_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        1.010ns  (logic 0.090ns (8.914%)  route 0.920ns (91.086%))
+  Logic Levels:           2  (LUT6=2)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.828ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.828ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_n (IN)
+                         net (fo=90, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X29Y8                                                       r  core/controller/state[0]_i_5/I5
+    SLICE_X29Y8          LUT6 (Prop_lut6_I5_O)        0.045     0.455 r  core/controller/state[0]_i_5/O
+                         net (fo=1, routed)           0.509     0.965    core/controller/state[0]_i_5_n_0
+    SLICE_X37Y8                                                       r  core/controller/state[0]_i_1/I3
+    SLICE_X37Y8          LUT6 (Prop_lut6_I3_O)        0.045     1.010 r  core/controller/state[0]_i_1/O
+                         net (fo=1, routed)           0.000     1.010    core/controller/state[0]_i_1_n_0
+    SLICE_X37Y8          FDRE                                         r  core/controller/state_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=854, unset)          0.828     0.828    core/controller/clk
+    SLICE_X37Y8          FDRE                                         r  core/controller/state_reg[0]/C
+                         clock pessimism              0.000     0.828    
+                         clock uncertainty            0.035     0.863    
+    SLICE_X37Y8          FDRE (Hold_fdre_C_D)         0.092     0.955    core/controller/state_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -0.955    
+                         arrival time                           1.010    
+  -------------------------------------------------------------------
+                         slack                                  0.054    
+
+Slack (MET) :             0.081ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/dp/aluout_reg[0]/CE
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.942ns  (logic 0.045ns (4.775%)  route 0.897ns (95.225%))
+  Logic Levels:           1  (LUT6=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.865ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.865ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_n (IN)
+                         net (fo=90, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X19Y16                                                      r  core/controller/aluout[31]_i_1/I0
+    SLICE_X19Y16         LUT6 (Prop_lut6_I0_O)        0.045     0.455 r  core/controller/aluout[31]_i_1/O
+                         net (fo=32, routed)          0.487     0.942    core/dp/aluout_reg[31]_1[0]
+    SLICE_X19Y6          FDRE                                         r  core/dp/aluout_reg[0]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=854, unset)          0.865     0.865    core/dp/clk
+    SLICE_X19Y6          FDRE                                         r  core/dp/aluout_reg[0]/C
+                         clock pessimism              0.000     0.865    
+                         clock uncertainty            0.035     0.900    
+    SLICE_X19Y6          FDRE (Hold_fdre_C_CE)       -0.039     0.861    core/dp/aluout_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -0.861    
+                         arrival time                           0.942    
+  -------------------------------------------------------------------
+                         slack                                  0.081    
+
+Slack (MET) :             0.081ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/dp/aluout_reg[1]/CE
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.942ns  (logic 0.045ns (4.775%)  route 0.897ns (95.225%))
+  Logic Levels:           1  (LUT6=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.865ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.865ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_n (IN)
+                         net (fo=90, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X19Y16                                                      r  core/controller/aluout[31]_i_1/I0
+    SLICE_X19Y16         LUT6 (Prop_lut6_I0_O)        0.045     0.455 r  core/controller/aluout[31]_i_1/O
+                         net (fo=32, routed)          0.487     0.942    core/dp/aluout_reg[31]_1[0]
+    SLICE_X19Y6          FDRE                                         r  core/dp/aluout_reg[1]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=854, unset)          0.865     0.865    core/dp/clk
+    SLICE_X19Y6          FDRE                                         r  core/dp/aluout_reg[1]/C
+                         clock pessimism              0.000     0.865    
+                         clock uncertainty            0.035     0.900    
+    SLICE_X19Y6          FDRE (Hold_fdre_C_CE)       -0.039     0.861    core/dp/aluout_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -0.861    
+                         arrival time                           0.942    
+  -------------------------------------------------------------------
+                         slack                                  0.081    
+
+Slack (MET) :             0.090ns  (arrival time - required time)
+  Source:                 core/dp/pc_reg/pc_reg[9]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            imem/rdata_reg_4/ADDRARDADDR[9]
+                            (rising edge-triggered cell RAMB36E1 clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.332ns  (logic 0.141ns (42.489%)  route 0.191ns (57.511%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.058ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.905ns
+    Source Clock Delay      (SCD):    0.594ns
+    Clock Pessimism Removal (CPR):    0.253ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=854, unset)          0.594     0.594    core/dp/pc_reg/clk
+    SLICE_X23Y3          FDRE                                         r  core/dp/pc_reg/pc_reg[9]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X23Y3          FDRE (Prop_fdre_C_Q)         0.141     0.735 r  core/dp/pc_reg/pc_reg[9]/Q
+                         net (fo=14, routed)          0.191     0.926    imem/debug_info[debug_pc][7]
+    RAMB36_X1Y0          RAMB36E1                                     r  imem/rdata_reg_4/ADDRARDADDR[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=854, unset)          0.905     0.905    imem/clk
+    RAMB36_X1Y0          RAMB36E1                                     r  imem/rdata_reg_4/CLKARDCLK
+                         clock pessimism             -0.253     0.652    
+    RAMB36_X1Y0          RAMB36E1 (Hold_ramb36e1_CLKARDCLK_ADDRARDADDR[9])
+                                                      0.183     0.835    imem/rdata_reg_4
+  -------------------------------------------------------------------
+                         required time                         -0.835    
+                         arrival time                           0.926    
+  -------------------------------------------------------------------
+                         slack                                  0.090    
+
+Slack (MET) :             0.107ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/dp/aluout_reg[3]/CE
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.991ns  (logic 0.045ns (4.539%)  route 0.946ns (95.461%))
+  Logic Levels:           1  (LUT6=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.865ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.865ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_n (IN)
+                         net (fo=90, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X19Y16                                                      r  core/controller/aluout[31]_i_1/I0
+    SLICE_X19Y16         LUT6 (Prop_lut6_I0_O)        0.045     0.455 r  core/controller/aluout[31]_i_1/O
+                         net (fo=32, routed)          0.536     0.991    core/dp/aluout_reg[31]_1[0]
+    SLICE_X12Y5          FDRE                                         r  core/dp/aluout_reg[3]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=854, unset)          0.865     0.865    core/dp/clk
+    SLICE_X12Y5          FDRE                                         r  core/dp/aluout_reg[3]/C
+                         clock pessimism              0.000     0.865    
+                         clock uncertainty            0.035     0.900    
+    SLICE_X12Y5          FDRE (Hold_fdre_C_CE)       -0.016     0.884    core/dp/aluout_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -0.884    
+                         arrival time                           0.991    
+  -------------------------------------------------------------------
+                         slack                                  0.107    
+
+Slack (MET) :             0.107ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/dp/aluout_reg[4]/CE
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.991ns  (logic 0.045ns (4.539%)  route 0.946ns (95.461%))
+  Logic Levels:           1  (LUT6=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.865ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.865ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_n (IN)
+                         net (fo=90, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X19Y16                                                      r  core/controller/aluout[31]_i_1/I0
+    SLICE_X19Y16         LUT6 (Prop_lut6_I0_O)        0.045     0.455 r  core/controller/aluout[31]_i_1/O
+                         net (fo=32, routed)          0.536     0.991    core/dp/aluout_reg[31]_1[0]
+    SLICE_X12Y5          FDRE                                         r  core/dp/aluout_reg[4]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=854, unset)          0.865     0.865    core/dp/clk
+    SLICE_X12Y5          FDRE                                         r  core/dp/aluout_reg[4]/C
+                         clock pessimism              0.000     0.865    
+                         clock uncertainty            0.035     0.900    
+    SLICE_X12Y5          FDRE (Hold_fdre_C_CE)       -0.016     0.884    core/dp/aluout_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -0.884    
+                         arrival time                           0.991    
+  -------------------------------------------------------------------
+                         slack                                  0.107    
+
+Slack (MET) :             0.109ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/dp/aluout_reg[10]/CE
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.993ns  (logic 0.045ns (4.532%)  route 0.948ns (95.468%))
+  Logic Levels:           1  (LUT6=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.865ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.865ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_n (IN)
+                         net (fo=90, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X19Y16                                                      r  core/controller/aluout[31]_i_1/I0
+    SLICE_X19Y16         LUT6 (Prop_lut6_I0_O)        0.045     0.455 r  core/controller/aluout[31]_i_1/O
+                         net (fo=32, routed)          0.538     0.993    core/dp/aluout_reg[31]_1[0]
+    SLICE_X12Y3          FDRE                                         r  core/dp/aluout_reg[10]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=854, unset)          0.865     0.865    core/dp/clk
+    SLICE_X12Y3          FDRE                                         r  core/dp/aluout_reg[10]/C
+                         clock pessimism              0.000     0.865    
+                         clock uncertainty            0.035     0.900    
+    SLICE_X12Y3          FDRE (Hold_fdre_C_CE)       -0.016     0.884    core/dp/aluout_reg[10]
+  -------------------------------------------------------------------
+                         required time                         -0.884    
+                         arrival time                           0.993    
+  -------------------------------------------------------------------
+                         slack                                  0.109    
+
+Slack (MET) :             0.109ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/dp/aluout_reg[11]/CE
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.993ns  (logic 0.045ns (4.532%)  route 0.948ns (95.468%))
+  Logic Levels:           1  (LUT6=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.865ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.865ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_n (IN)
+                         net (fo=90, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X19Y16                                                      r  core/controller/aluout[31]_i_1/I0
+    SLICE_X19Y16         LUT6 (Prop_lut6_I0_O)        0.045     0.455 r  core/controller/aluout[31]_i_1/O
+                         net (fo=32, routed)          0.538     0.993    core/dp/aluout_reg[31]_1[0]
+    SLICE_X12Y3          FDRE                                         r  core/dp/aluout_reg[11]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=854, unset)          0.865     0.865    core/dp/clk
+    SLICE_X12Y3          FDRE                                         r  core/dp/aluout_reg[11]/C
+                         clock pessimism              0.000     0.865    
+                         clock uncertainty            0.035     0.900    
+    SLICE_X12Y3          FDRE (Hold_fdre_C_CE)       -0.016     0.884    core/dp/aluout_reg[11]
+  -------------------------------------------------------------------
+                         required time                         -0.884    
+                         arrival time                           0.993    
+  -------------------------------------------------------------------
+                         slack                                  0.109    
+
+Slack (MET) :             0.109ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/dp/aluout_reg[12]/CE
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.993ns  (logic 0.045ns (4.532%)  route 0.948ns (95.468%))
+  Logic Levels:           1  (LUT6=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.865ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.865ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_n (IN)
+                         net (fo=90, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X19Y16                                                      r  core/controller/aluout[31]_i_1/I0
+    SLICE_X19Y16         LUT6 (Prop_lut6_I0_O)        0.045     0.455 r  core/controller/aluout[31]_i_1/O
+                         net (fo=32, routed)          0.538     0.993    core/dp/aluout_reg[31]_1[0]
+    SLICE_X12Y3          FDRE                                         r  core/dp/aluout_reg[12]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=854, unset)          0.865     0.865    core/dp/clk
+    SLICE_X12Y3          FDRE                                         r  core/dp/aluout_reg[12]/C
+                         clock pessimism              0.000     0.865    
+                         clock uncertainty            0.035     0.900    
+    SLICE_X12Y3          FDRE (Hold_fdre_C_CE)       -0.016     0.884    core/dp/aluout_reg[12]
+  -------------------------------------------------------------------
+                         required time                         -0.884    
+                         arrival time                           0.993    
+  -------------------------------------------------------------------
+                         slack                                  0.109    
+
+Slack (MET) :             0.109ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/dp/aluout_reg[2]/CE
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.993ns  (logic 0.045ns (4.532%)  route 0.948ns (95.468%))
+  Logic Levels:           1  (LUT6=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.865ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.865ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_n (IN)
+                         net (fo=90, unset)           0.410     0.410    core/controller/rst_n
+    SLICE_X19Y16                                                      r  core/controller/aluout[31]_i_1/I0
+    SLICE_X19Y16         LUT6 (Prop_lut6_I0_O)        0.045     0.455 r  core/controller/aluout[31]_i_1/O
+                         net (fo=32, routed)          0.538     0.993    core/dp/aluout_reg[31]_1[0]
+    SLICE_X12Y3          FDRE                                         r  core/dp/aluout_reg[2]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=854, unset)          0.865     0.865    core/dp/clk
+    SLICE_X12Y3          FDRE                                         r  core/dp/aluout_reg[2]/C
+                         clock pessimism              0.000     0.865    
+                         clock uncertainty            0.035     0.900    
+    SLICE_X12Y3          FDRE (Hold_fdre_C_CE)       -0.016     0.884    core/dp/aluout_reg[2]
+  -------------------------------------------------------------------
+                         required time                         -0.884    
+                         arrival time                           0.993    
+  -------------------------------------------------------------------
+                         slack                                  0.109    
+
+
+
+

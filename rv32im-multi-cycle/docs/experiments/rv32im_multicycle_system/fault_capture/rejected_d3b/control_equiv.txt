@@ -1,0 +1,17 @@
+
+****** xsim v2024.1.1 (64-bit)
+  **** SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+  **** IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+  **** SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+  **** Start of session at: Fri Dec 25 12:01:30 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/control_equiv_tb/xsim_script.tcl
+# xsim {control_equiv_tb} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS: 524288 control vectors
+$finish called at time : 524288 ns : File "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/build/d3/control_equiv_tb.sv" Line 30
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Dec 25 12:01:34 2026...

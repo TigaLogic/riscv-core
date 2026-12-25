@@ -9,7 +9,8 @@ echo "Regression output: $run_dir"
 
 # Run the existing scripts in an isolated copy so historical module evidence
 # in the source tree remains intact.
-mkdir -p "$run_dir/architecture"
+mkdir -p "$run_dir/architecture" "$run_dir/common"
+cp -r "$arch_dir/../common/rtl" "$run_dir/common/"
 cp -r "$arch_dir/rtl" "$arch_dir/verification" "$arch_dir/scripts" "$run_dir/architecture/"
 modules=(imem pc fetch rf immgen alu decoder branch next_pc dmem lsu)
 failures=0

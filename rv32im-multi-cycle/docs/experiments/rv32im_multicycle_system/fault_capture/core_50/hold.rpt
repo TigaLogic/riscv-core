@@ -1,0 +1,447 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 25 12:03:27 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -delay_type min -max_paths 10 -input_pins -file hold.rpt
+| Design       : rv32im_multicycle_core
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -1.164ns  (arrival time - required time)
+  Source:                 imem_rdata[22]
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            dp/instr_reg[22]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        1.696ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.696ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  imem_rdata[22] (IN)
+                         net (fo=0)                   0.924     0.924    dp/imem_rdata[22]
+    SLICE_X60Y73         FDRE                                         r  dp/instr_reg[22]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=890, unset)          1.696     1.696    dp/clk
+    SLICE_X60Y73         FDRE                                         r  dp/instr_reg[22]/C
+                         clock pessimism              0.000     1.696    
+                         clock uncertainty            0.035     1.731    
+    SLICE_X60Y73         FDRE (Hold_fdre_C_D)         0.357     2.088    dp/instr_reg[22]
+  -------------------------------------------------------------------
+                         required time                         -2.088    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -1.164    
+
+Slack (VIOLATED) :        -1.164ns  (arrival time - required time)
+  Source:                 imem_rdata[24]
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            dp/instr_reg[24]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        1.696ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.696ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  imem_rdata[24] (IN)
+                         net (fo=0)                   0.924     0.924    dp/imem_rdata[24]
+    SLICE_X60Y73         FDRE                                         r  dp/instr_reg[24]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=890, unset)          1.696     1.696    dp/clk
+    SLICE_X60Y73         FDRE                                         r  dp/instr_reg[24]/C
+                         clock pessimism              0.000     1.696    
+                         clock uncertainty            0.035     1.731    
+    SLICE_X60Y73         FDRE (Hold_fdre_C_D)         0.357     2.088    dp/instr_reg[24]
+  -------------------------------------------------------------------
+                         required time                         -2.088    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -1.164    
+
+Slack (VIOLATED) :        -1.105ns  (arrival time - required time)
+  Source:                 dmem_rdata[26]
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            dp/mdr_reg[26]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        1.637ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.637ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  dmem_rdata[26] (IN)
+                         net (fo=0)                   0.924     0.924    dp/dmem_rdata[26]
+    SLICE_X48Y70         FDRE                                         r  dp/mdr_reg[26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=890, unset)          1.637     1.637    dp/clk
+    SLICE_X48Y70         FDRE                                         r  dp/mdr_reg[26]/C
+                         clock pessimism              0.000     1.637    
+                         clock uncertainty            0.035     1.672    
+    SLICE_X48Y70         FDRE (Hold_fdre_C_D)         0.357     2.029    dp/mdr_reg[26]
+  -------------------------------------------------------------------
+                         required time                         -2.029    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -1.105    
+
+Slack (VIOLATED) :        -1.055ns  (arrival time - required time)
+  Source:                 imem_rdata[1]
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            dp/instr_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        1.701ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.701ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  imem_rdata[1] (IN)
+                         net (fo=0)                   0.924     0.924    dp/imem_rdata[1]
+    SLICE_X62Y69         FDRE                                         r  dp/instr_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=890, unset)          1.701     1.701    dp/clk
+    SLICE_X62Y69         FDRE                                         r  dp/instr_reg[1]/C
+                         clock pessimism              0.000     1.701    
+                         clock uncertainty            0.035     1.736    
+    SLICE_X62Y69         FDRE (Hold_fdre_C_D)         0.243     1.979    dp/instr_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -1.979    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -1.055    
+
+Slack (VIOLATED) :        -1.054ns  (arrival time - required time)
+  Source:                 imem_rdata[13]
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            dp/instr_reg[13]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        1.700ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.700ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  imem_rdata[13] (IN)
+                         net (fo=0)                   0.924     0.924    dp/imem_rdata[13]
+    SLICE_X62Y71         FDRE                                         r  dp/instr_reg[13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=890, unset)          1.700     1.700    dp/clk
+    SLICE_X62Y71         FDRE                                         r  dp/instr_reg[13]/C
+                         clock pessimism              0.000     1.700    
+                         clock uncertainty            0.035     1.735    
+    SLICE_X62Y71         FDRE (Hold_fdre_C_D)         0.243     1.978    dp/instr_reg[13]
+  -------------------------------------------------------------------
+                         required time                         -1.978    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -1.054    
+
+Slack (VIOLATED) :        -1.050ns  (arrival time - required time)
+  Source:                 imem_rdata[18]
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            dp/instr_reg[18]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        1.696ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.696ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  imem_rdata[18] (IN)
+                         net (fo=0)                   0.924     0.924    dp/imem_rdata[18]
+    SLICE_X62Y72         FDRE                                         r  dp/instr_reg[18]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=890, unset)          1.696     1.696    dp/clk
+    SLICE_X62Y72         FDRE                                         r  dp/instr_reg[18]/C
+                         clock pessimism              0.000     1.696    
+                         clock uncertainty            0.035     1.731    
+    SLICE_X62Y72         FDRE (Hold_fdre_C_D)         0.243     1.974    dp/instr_reg[18]
+  -------------------------------------------------------------------
+                         required time                         -1.974    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -1.050    
+
+Slack (VIOLATED) :        -1.043ns  (arrival time - required time)
+  Source:                 imem_rdata[14]
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            dp/instr_reg[14]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        1.700ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.700ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  imem_rdata[14] (IN)
+                         net (fo=0)                   0.924     0.924    dp/imem_rdata[14]
+    SLICE_X62Y71         FDRE                                         r  dp/instr_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=890, unset)          1.700     1.700    dp/clk
+    SLICE_X62Y71         FDRE                                         r  dp/instr_reg[14]/C
+                         clock pessimism              0.000     1.700    
+                         clock uncertainty            0.035     1.735    
+    SLICE_X62Y71         FDRE (Hold_fdre_C_D)         0.232     1.967    dp/instr_reg[14]
+  -------------------------------------------------------------------
+                         required time                         -1.967    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -1.043    
+
+Slack (VIOLATED) :        -1.039ns  (arrival time - required time)
+  Source:                 imem_rdata[8]
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            dp/instr_reg[8]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        1.696ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.696ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  imem_rdata[8] (IN)
+                         net (fo=0)                   0.924     0.924    dp/imem_rdata[8]
+    SLICE_X62Y72         FDRE                                         r  dp/instr_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=890, unset)          1.696     1.696    dp/clk
+    SLICE_X62Y72         FDRE                                         r  dp/instr_reg[8]/C
+                         clock pessimism              0.000     1.696    
+                         clock uncertainty            0.035     1.731    
+    SLICE_X62Y72         FDRE (Hold_fdre_C_D)         0.232     1.963    dp/instr_reg[8]
+  -------------------------------------------------------------------
+                         required time                         -1.963    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -1.039    
+
+Slack (VIOLATED) :        -1.008ns  (arrival time - required time)
+  Source:                 imem_rdata[3]
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            dp/instr_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        1.701ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.701ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  imem_rdata[3] (IN)
+                         net (fo=0)                   0.924     0.924    dp/imem_rdata[3]
+    SLICE_X63Y69         FDRE                                         r  dp/instr_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=890, unset)          1.701     1.701    dp/clk
+    SLICE_X63Y69         FDRE                                         r  dp/instr_reg[3]/C
+                         clock pessimism              0.000     1.701    
+                         clock uncertainty            0.035     1.736    
+    SLICE_X63Y69         FDRE (Hold_fdre_C_D)         0.196     1.932    dp/instr_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -1.932    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -1.008    
+
+Slack (VIOLATED) :        -1.006ns  (arrival time - required time)
+  Source:                 imem_rdata[17]
+                            (input port clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            dp/instr_reg[17]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        1.696ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.696ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  imem_rdata[17] (IN)
+                         net (fo=0)                   0.924     0.924    dp/imem_rdata[17]
+    SLICE_X60Y72         FDRE                                         r  dp/instr_reg[17]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=890, unset)          1.696     1.696    dp/clk
+    SLICE_X60Y72         FDRE                                         r  dp/instr_reg[17]/C
+                         clock pessimism              0.000     1.696    
+                         clock uncertainty            0.035     1.731    
+    SLICE_X60Y72         FDRE (Hold_fdre_C_D)         0.199     1.930    dp/instr_reg[17]
+  -------------------------------------------------------------------
+                         required time                         -1.930    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -1.006    
+
+
+
+

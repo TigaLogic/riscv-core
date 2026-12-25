@@ -1,0 +1,104 @@
+#-----------------------------------------------------------
+# Vivado v2024.1.1 (64-bit)
+# SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+# IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+# SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+# Start of session at: Fri Dec 25 14:14:06 2026
+# Process ID: 874301
+# Current directory: /home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/build/pynq_z2/programming/run.cXD1T0bT
+# Command line: vivado -mode batch -nojournal -log program.log -source /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/scripts/program_pynq_z2.tcl -tclargs /home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/build/pynq_z2/implementation/run.50MHz.vgFqXBfj/pynq_z2_multicycle_top.bit
+# Log file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/build/pynq_z2/programming/run.cXD1T0bT/program.log
+# Journal file: 
+# Running On        :shane-Alienware-16X-Aurora-AC16251
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.5 LTS
+# Processor Detail  :Intel(R) Core(TM) Ultra 9 275HX
+# CPU Frequency     :2615.211 MHz
+# CPU Physical cores:24
+# CPU Logical cores :24
+# Host memory       :33073 MB
+# Swap memory       :8192 MB
+# Total Virtual     :41266 MB
+# Available Virtual :28664 MB
+#-----------------------------------------------------------
+source /home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/scripts/program_pynq_z2.tcl
+# if {[llength $argv] != 1} {
+#     error "Specify the timing-qualified .bit file"
+# }
+# set bitstream [file normalize [lindex $argv 0]]
+# if {![file isfile $bitstream] || [file extension $bitstream] ne ".bit"} {
+#     error "Bitstream file is missing or invalid: $bitstream"
+# }
+# open_hw_manager
+# connect_hw_server -url localhost:3121
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2024.1.1
+  **** Build date : Jun 14 2024 at 09:25:16
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+
+INFO: [Labtools 27-3415] Connecting to cs_server url TCP:localhost:0
+INFO: [Labtools 27-3417] Launching cs_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+
+******** Xilinx cs_server v2024.1.0
+  ****** Build date   : Apr 26 2024-21:40:49
+    **** Build number : 2024.1.1714182049
+      ** Copyright 2017-2022 Xilinx, Inc. All Rights Reserved.
+      ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+# set targets [get_hw_targets]
+# puts "JTAG targets: $targets"
+JTAG targets: localhost:3121/xilinx_tcf/Xilinx/1234-tulA
+# if {[llength $targets] != 1} {
+#     error "Expected exactly one connected JTAG target"
+# }
+# current_hw_target [lindex $targets 0]
+# open_hw_target
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Xilinx/1234-tulA
+# set devices [get_hw_devices]
+# puts "JTAG devices: $devices"
+JTAG devices: arm_dap_0 xc7z020_1
+# set fpga_devices [get_hw_devices -quiet xc7z020*]
+# if {[llength $fpga_devices] != 1} {
+#     error "Expected exactly one XC7Z020 FPGA"
+# }
+# set fpga [lindex $fpga_devices 0]
+# current_hw_device $fpga
+# puts "Selected FPGA: $fpga, PART=[get_property PART $fpga]"
+Selected FPGA: xc7z020_1, PART=xc7z020
+# refresh_hw_device -update_hw_probes false $fpga
+INFO: [Labtools 27-1435] Device xc7z020 (JTAG device index = 1) is not programmed (DONE status = 0).
+# report_property $fpga -file device_before.rpt
+# set_property PROGRAM.FILE $bitstream $fpga
+# set_property PROBES.FILE {} $fpga
+# set_property FULL_PROBES.FILE {} $fpga
+# puts "Programming file: [get_property PROGRAM.FILE $fpga]"
+Programming file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/build/pynq_z2/implementation/run.50MHz.vgFqXBfj/pynq_z2_multicycle_top.bit
+# program_hw_devices $fpga
+INFO: [Labtools 27-3164] End of startup status: HIGH
+# refresh_hw_device -update_hw_probes false $fpga
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+# report_property $fpga -file device_after.rpt
+# set done [get_property {REGISTER.IR.BIT5_DONE} $fpga]
+# puts "FPGA configuration DONE: $done"
+FPGA configuration DONE: 1
+# if {![string is true -strict $done]} {
+#     error "Configuration DONE was not asserted"
+# }
+# set ilas [get_hw_ilas -quiet -of_objects $fpga]
+# puts "Detected ILA cores: [llength $ilas]"
+Detected ILA cores: 0
+# puts "JTAG configuration completed and DONE verified"
+JTAG configuration completed and DONE verified
+# close_hw_target
+INFO: [Labtoolstcl 44-464] Closing hw_target localhost:3121/xilinx_tcf/Xilinx/1234-tulA
+# disconnect_hw_server
+# close_hw_manager
+INFO: [Common 17-206] Exiting Vivado at Fri Dec 25 14:14:21 2026...

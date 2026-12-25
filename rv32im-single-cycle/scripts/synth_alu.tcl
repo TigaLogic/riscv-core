@@ -1,8 +1,8 @@
 # Standalone synthesis of the default 32-bit combinational ALU.
 set arch_dir [file normalize [file join [file dirname [info script]] ..]]
 read_verilog -sv [list \
-    [file join $arch_dir rtl core alu_op_pkg.sv] \
-    [file join $arch_dir rtl core alu.sv]]
+    [file join $arch_dir .. common rtl alu_op_pkg.sv] \
+    [file join $arch_dir .. common rtl alu.sv]]
 synth_design -top alu -part xc7z020clg400-1 -mode out_of_context
 
 report_utilization -file utilization.rpt

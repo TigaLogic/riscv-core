@@ -1,6 +1,6 @@
 # Standalone synthesis of the fixed RV32 integer register file.
 set arch_dir [file normalize [file join [file dirname [info script]] ..]]
-read_verilog -sv [file join $arch_dir rtl core register_file.sv]
+read_verilog -sv [file join $arch_dir .. common rtl register_file.sv]
 synth_design -top register_file -part xc7z020clg400-1 -mode out_of_context
 
 # v0.1 has no specified standalone timing constraints.

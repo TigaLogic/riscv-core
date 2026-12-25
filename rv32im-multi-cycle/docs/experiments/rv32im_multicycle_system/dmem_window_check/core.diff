@@ -1,0 +1,43 @@
+--- before
++++ after
+@@ -37,11 +37,19 @@
+     retire_t payload;
+     logic [31:0] pc, instr_pc, instr, alu_result, aluout;
+     logic [31:0] candidate_addr;
+-    logic [32:0] access_limit;
+     logic [63:0] order_q;
+     logic fetch_valid, data_valid, data_misalign, target_misalign, branch_taken;
+     logic retire_valid;
+ 
++    // data_valid relies on this alignment, so reject it in synthesis as well.
++    // Icarus 11 cannot parse elaboration tasks and uses the $fatal checks below.
++`ifndef __ICARUS__
++    if (DMEM_ADDR_WIDTH < 1 || DMEM_ADDR_WIDTH > 30 ||
++        ({1'b0,DMEM_BASE} & (DMEM_BYTES-1)) != 0) begin : gen_bad_dmem_window
++        $error("DMEM_BASE must be aligned to a window of 2^3 to 2^32 bytes");
++    end
++`endif
++
+ `ifndef SYNTHESIS
+     initial begin
+         if (IMEM_ADDR_WIDTH < 1 || IMEM_ADDR_WIDTH > 30 ||
+@@ -59,15 +67,10 @@
+     // Compare the exclusive end in 33 bits, including a final byte at FFFFFFFF.
+     assign fetch_valid = pc >= IMEM_BASE && {1'b0,pc} + 33'd4 <= IMEM_END;
+     assign candidate_addr = (state == S_EX_MEM) ? alu_result : aluout;
+-    always @* begin
+-        case (decoded.funct3[1:0])
+-            2'd0: access_limit = {1'b0,candidate_addr} + 33'd1;
+-            2'd1: access_limit = {1'b0,candidate_addr} + 33'd2;
+-            2'd2: access_limit = {1'b0,candidate_addr} + 33'd4;
+-            default: access_limit = 33'h1_ffff_ffff;
+-        endcase
+-    end
+-    assign data_valid = candidate_addr >= DMEM_BASE && access_limit <= DMEM_END;
++    // An aligned power-of-two window needs only its upper address bits checked.
++    // An access can cross its end only if misaligned; that fault has priority.
++    assign data_valid = (candidate_addr >> (DMEM_ADDR_WIDTH + 2)) ==
++                        (DMEM_BASE >> (DMEM_ADDR_WIDTH + 2));
+ 
+     multicycle_decoder #(.ENABLE_M(ENABLE_M)) decoder (
+         .instr(instr), .decoded(decoded)

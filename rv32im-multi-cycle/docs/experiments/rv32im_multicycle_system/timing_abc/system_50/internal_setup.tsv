@@ -1,0 +1,21 @@
+rank	start	end	clock	required_ns	slack_ns	delay_ns	logic_ns	route_ns	levels	primitives	cone
+1	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][2]/R	cpu_clk	20.000	-0.351	19.597	5.486	14.111	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+2	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][31]/R	cpu_clk	20.000	-0.351	19.597	5.486	14.111	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+3	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][10]/R	cpu_clk	20.000	-0.207	19.451	5.486	13.965	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+4	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][19]/R	cpu_clk	20.000	-0.207	19.451	5.486	13.965	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+5	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][21]/R	cpu_clk	20.000	-0.207	19.451	5.486	13.965	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+6	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][22]/R	cpu_clk	20.000	-0.207	19.451	5.486	13.965	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+7	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][23]/R	cpu_clk	20.000	-0.207	19.451	5.486	13.965	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+8	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][25]/R	cpu_clk	20.000	-0.144	19.487	5.486	14.001	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+9	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][4]/R	cpu_clk	20.000	-0.144	19.487	5.486	14.001	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+10	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][5]/R	cpu_clk	20.000	-0.144	19.487	5.486	14.001	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+11	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][6]/R	cpu_clk	20.000	-0.144	19.487	5.486	14.001	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+12	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][11]/R	cpu_clk	20.000	-0.081	19.324	5.486	13.838	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+13	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][15]/R	cpu_clk	20.000	-0.081	19.324	5.486	13.838	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+14	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][17]/R	cpu_clk	20.000	-0.081	19.324	5.486	13.838	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+15	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][18]/R	cpu_clk	20.000	-0.081	19.324	5.486	13.838	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+16	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][20]/R	cpu_clk	20.000	-0.081	19.324	5.486	13.838	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+17	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][7]/R	cpu_clk	20.000	-0.081	19.324	5.486	13.838	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+18	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][8]/R	cpu_clk	20.000	-0.081	19.324	5.486	13.838	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+19	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][9]/R	cpu_clk	20.000	-0.081	19.324	5.486	13.838	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F
+20	imem/rdata_reg_2/CLKARDCLK	core/fault_info_reg[fault_instr][12]/R	cpu_clk	20.000	-0.065	19.403	5.486	13.917	28	CARRY4=9 LUT2=1 LUT3=2 LUT4=2 LUT5=4 LUT6=10	S-F

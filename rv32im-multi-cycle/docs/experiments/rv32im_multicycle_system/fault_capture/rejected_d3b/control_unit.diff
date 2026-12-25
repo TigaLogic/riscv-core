@@ -1,0 +1,53 @@
+diff --git a/rv32im-multi-cycle/rtl/core/control_unit.sv b/rv32im-multi-cycle/rtl/core/control_unit.sv
+index 01f9b87..c522d8d 100644
+--- a/rv32im-multi-cycle/rtl/core/control_unit.sv
++++ b/rv32im-multi-cycle/rtl/core/control_unit.sv
+@@ -150,27 +150,36 @@ module control_unit (
+         endcase
+ 
+         // Grants are sampled at the end of this phase, before the state changes.
++        // Each state checks only the faults it can raise. Keep these conditions
++        // consistent with fault_event above.
+         retire_valid = 1'b0;
+-        if (rst_n && fault_event == NONE) begin
++        if (rst_n) begin
+             case (state)
+                 S_IF_REQ: begin
+-                    ctrl.imem_en = 1;
+-                    ctrl.instr_pc_write = 1;
+-                    ctrl.pc_write = 1;
++                    ctrl.imem_en = fetch_valid && !target_misalign;
++                    ctrl.instr_pc_write = fetch_valid && !target_misalign;
++                    ctrl.pc_write = fetch_valid && !target_misalign;
+                 end
+                 S_IF_CAPTURE: ctrl.ir_write = 1;
+                 S_ID: begin
+-                    if (decoded.instr_class == CLASS_FENCE) retire_valid = 1;
+-                    else ctrl.ab_write = 1;
++                    case (decoded.instr_class)
++                        CLASS_FENCE: retire_valid = decoded.legal;
++                        CLASS_ALU, CLASS_LOAD, CLASS_STORE, CLASS_BRANCH, CLASS_JAL,
++                        CLASS_JALR, CLASS_LUI, CLASS_AUIPC, CLASS_MDU:
++                            ctrl.ab_write = decoded.legal;
++                        default: ;
++                    endcase
+                 end
+-                S_EX_ALU, S_EX_MEM, S_EX_BRANCH_TARGET, S_EX_UPPER:
+-                    ctrl.aluout_write = 1;
++                S_EX_ALU, S_EX_BRANCH_TARGET, S_EX_UPPER: ctrl.aluout_write = 1;
++                S_EX_MEM:
++                    ctrl.aluout_write = data_valid && !data_misalign &&
++                        (decoded.instr_class == CLASS_LOAD || decoded.instr_class == CLASS_STORE);
+                 S_EX_BRANCH: begin
+-                    ctrl.pc_write = branch_taken;
+-                    retire_valid = 1;
++                    ctrl.pc_write = branch_taken && !target_misalign;
++                    retire_valid = !(branch_taken && target_misalign);
+                 end
+-                S_EX_JAL, S_EX_JALR: ctrl.pc_write = 1;
+-                S_MEM_WR: retire_valid = 1;
++                S_EX_JAL, S_EX_JALR: ctrl.pc_write = !target_misalign;
++                S_MEM_WR: retire_valid = data_valid;
+                 S_WB_ALU, S_WB_LOAD, S_WB_LINK, S_WB_MDU: begin
+                     ctrl.reg_write = decoded.rd != 0;
+                     retire_valid = 1;

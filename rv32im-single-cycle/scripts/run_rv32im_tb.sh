@@ -12,17 +12,17 @@ echo "Icarus output: $run_dir"
 
 iverilog -V > iverilog_version.log 2>&1
 iverilog -g2012 -Wall -s rv32im_system_top_tb -o rv32im_system_top_tb.vvp \
-    "$arch_dir/rtl/core/alu_op_pkg.sv" \
+    "$arch_dir/../common/rtl/alu_op_pkg.sv" \
     "$arch_dir/rtl/core/mdu_op_pkg.sv" \
-    "$arch_dir/rtl/core/imm_sel_pkg.sv" \
+    "$arch_dir/../common/rtl/imm_sel_pkg.sv" \
     "$arch_dir/rtl/core/decode_ctrl_pkg.sv" \
     "$arch_dir/rtl/core/core_status_pkg.sv" \
     "$arch_dir/rtl/core/program_counter.sv" \
     "$arch_dir/rtl/core/instruction_decoder.sv" \
     "$arch_dir/rtl/core/rv32im_instruction_decoder.sv" \
-    "$arch_dir/rtl/core/register_file.sv" \
-    "$arch_dir/rtl/core/immediate_generator.sv" \
-    "$arch_dir/rtl/core/alu.sv" \
+    "$arch_dir/../common/rtl/register_file.sv" \
+    "$arch_dir/../common/rtl/immediate_generator.sv" \
+    "$arch_dir/../common/rtl/alu.sv" \
     "$arch_dir/rtl/core/mdu.sv" \
     "$arch_dir/rtl/core/branch_unit.sv" \
     "$arch_dir/rtl/core/next_pc_logic.sv" \

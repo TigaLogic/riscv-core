@@ -1,0 +1,36 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 25 11:24:20 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_high_fanout_nets -max_nets 15 -file fanout.rpt
+| Design       : rv32im_multicycle_system
+| Device       : xc7z020
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++------------------------------------------+--------+-------------+
+| Net Name                                 | Fanout | Driver Type |
++------------------------------------------+--------+-------------+
+| core/gen_m.mdu/mul/SR[0]                 |    275 | LUT1        |
+| imem/debug_info[debug_instr][10]         |    117 | RAMB36E1    |
+| imem/debug_info[debug_instr][9]          |    113 | RAMB36E1    |
+| imem/debug_info[debug_instr][4]          |    100 | RAMB36E1    |
+| imem/debug_info[debug_instr][5]          |    100 | RAMB36E1    |
+| imem/debug_info[debug_instr][6]          |    100 | RAMB36E1    |
+| core/controller/dp/alu_b[2]              |    100 | LUT5        |
+| imem/debug_info[debug_instr][7]          |    100 | RAMB36E1    |
+| imem/debug_info[debug_instr][8]          |    100 | RAMB36E1    |
+| imem/ctrl[alu_op][0]                     |     98 | LUT6        |
+| core/controller/fault_info_reg[fault][0] |     93 | LUT5        |
+| core/controller/b_reg[1]                 |     91 | LUT5        |
+| imem/rdata_reg_1_2                       |     88 | LUT6        |
+| rst_n                                    |     86 | PORT        |
+| core/controller/state_reg[1]_2[0]        |     83 | LUT5        |
++------------------------------------------+--------+-------------+
+
+

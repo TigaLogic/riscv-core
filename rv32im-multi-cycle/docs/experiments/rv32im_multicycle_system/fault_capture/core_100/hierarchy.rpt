@@ -1,0 +1,40 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 25 12:05:50 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_utilization -hierarchical -file hierarchy.rpt
+| Design       : rv32im_multicycle_core
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|          Instance          |       Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++----------------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| rv32im_multicycle_core     |             (top) |       1751 |       1707 |      44 |    0 | 825 |      0 |      0 |          4 |
+|   (rv32im_multicycle_core) |             (top) |         53 |         53 |       0 |    0 | 166 |      0 |      0 |          0 |
+|   controller               |      control_unit |        245 |        245 |       0 |    0 |   5 |      0 |      0 |          0 |
+|   dp                       |          datapath |       1159 |       1115 |      44 |    0 | 282 |      0 |      0 |          0 |
+|     (dp)                   |          datapath |        233 |        233 |       0 |    0 | 250 |      0 |      0 |          0 |
+|     pc_reg                 |   program_counter |        796 |        796 |       0 |    0 |  32 |      0 |      0 |          0 |
+|     rf                     |     register_file |        109 |         65 |      44 |    0 |   0 |      0 |      0 |          0 |
+|     shared_alu             |               alu |         24 |         24 |       0 |    0 |   0 |      0 |      0 |          0 |
+|   gen_m.mdu                |    multicycle_mdu |        300 |        300 |       0 |    0 | 372 |      0 |      0 |          4 |
+|     (gen_m.mdu)            |    multicycle_mdu |          0 |          0 |       0 |    0 |  33 |      0 |      0 |          0 |
+|     div_unit               | divider_iterative |        168 |        168 |       0 |    0 | 138 |      0 |      0 |          0 |
+|     mul                    |    multiplier_dsp |        132 |        132 |       0 |    0 | 201 |      0 |      0 |          4 |
++----------------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

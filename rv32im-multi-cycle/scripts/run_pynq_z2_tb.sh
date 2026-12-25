@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Usage: run_pynq_z2_tb.sh iverilog
+#        run_pynq_z2_tb.sh xsim <implementation run directory> [CPU period in ns]
+set -euo pipefail
+arch_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+sim="${1:-iverilog}"
+case "$sim" in
+    iverilog) ;;
+    xsim)
+        impl="$(realpath -e "${2:?Give the implementation run directory with the generated clock IP}")"
+        ip="$(dirname "$(find "$impl/project" -name pynq_z2_multicycle_clk_wiz_clk_wiz.v | head -1)")"
+        period="${3:-20}" ;;
+    *) echo "Usage: $0 [iverilog | xsim <implementation run> [period_ns]]" >&2; exit 2 ;;
+esac
+sources=()
+for list in rtl.f pynq_z2_multicycle_top_tb.f; do
+    while IFS= read -r path; do
+        [[ -z "$path" || "$path" == \#* ]] || sources+=("$arch_dir/$path")
+    done < "$arch_dir/scripts/$list"
+done
+images="$(bash "$arch_dir/scripts/build_pynq_z2_self_test.sh" | tail -1)"
+mkdir -p "$arch_dir/build/pynq_z2/$sim"
+run_dir="$(mktemp -d "$arch_dir/build/pynq_z2/$sim/run.XXXXXXXX")"
+cd "$run_dir"
+echo "Output: $run_dir"
+cp "$images"/{pynq_z2_self_test.hex,expected.hex,summary.txt} .
+if [[ "$sim" == iverilog ]]; then
+    iverilog -g2012 -Wall -s pynq_z2_multicycle_top_tb -o board.vvp \
+        "$arch_dir/verification/tb/pynq_z2_multicycle_clk_wiz_model.sv" "${sources[@]}" 2>&1 | tee compile.log
+    vvp board.vvp 2>&1 | tee simulation.log
+    logs=(compile.log simulation.log)
+else
+    vivado_root="$(dirname "$(dirname "$(realpath "$(command -v vivado)")")")"
+    xvlog "$ip"/pynq_z2_multicycle_clk_wiz{,_clk_wiz}.v "$vivado_root/data/verilog/src/glbl.v" -log ip.log
+    xvlog -sv "${sources[@]}" -log xvlog.log
+    xelab work.pynq_z2_multicycle_top_tb work.glbl -L unisims_ver -debug typical -s board -log xelab.log
+    printf 'log_wave /pynq_z2_multicycle_top_tb/*\nlog_wave /pynq_z2_multicycle_top_tb/dut/*\nrun all\nquit\n' > run.tcl
+    xsim board -tclbatch run.tcl -wdb board.wdb -testplusarg "period=$period" -onerror quit -log simulation.log
+    test -s board.wdb
+    logs=(xvlog.log xelab.log simulation.log)
+fi
+if grep -Ei '^[[:space:]]*(error|fatal|warning):|: warning:' "${logs[@]}"; then exit 1; fi
+grep -q '^PASS: pynq_z2_multicycle_top ' simulation.log

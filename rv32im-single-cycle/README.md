@@ -95,7 +95,7 @@ Icarus Verilog 11.0 and XSim 2024.1.1 each passed 314 integration checks across 
 
 The register file provides 32 architectural 32-bit integer registers, two independent combinational reads addressed by rs1 and rs2, and a rising-edge synchronous write addressed by rd with wb_data and reg_write. Reads of x0 return zero, and writes to x0 are blocked. Ordinary registers have no reset or initialization process; the core supplies a qualified write enable. The memory inference style allows distributed RAM implementation.
 
-- [RTL](rtl/core/register_file.sv)
+- [RTL](../common/rtl/register_file.sv)
 - [Interface and design specification](docs/specifications/register_file.md)
 - [Self-checking testbench](verification/tb/register_file_tb.sv)
 - [Actual verification record](docs/experiments/register_file/verification.md)
@@ -121,8 +121,8 @@ Icarus Verilog 11.0 and XSim 2024.1.1 each passed 1114 behavioral checks, includ
 
 The combinational immediate generator accepts a 32-bit instr and three-bit imm_sel, and produces a 32-bit imm. It supports I, S, B, U and J format assembly and sign extension. B and J clear bit 0, U clears the low 12 bits, and IMM_NONE or an undefined select produces zero. The shared imm_sel_pkg establishes the decoder control encoding IMM_NONE=0, IMM_I/S/B/U/J=1/2/3/4/5.
 
-- [RTL](rtl/core/immediate_generator.sv)
-- [Shared immediate-select package](rtl/core/imm_sel_pkg.sv)
+- [RTL](../common/rtl/immediate_generator.sv)
+- [Shared immediate-select package](../common/rtl/imm_sel_pkg.sv)
 - [Interface and design specification](docs/specifications/immediate_generator.md)
 - [Self-checking testbench](verification/tb/immediate_generator_tb.sv)
 - [Actual verification record](docs/experiments/immediate_generator/verification.md)
@@ -148,8 +148,8 @@ Icarus Verilog 11.0 and XSim 2024.1.1 each passed all 205 behavioral checks, cov
 
 The combinational ALU accepts operands a and b and a four-bit alu_op. With XLEN=32 by default, it supports ADD, SUB, AND, OR, XOR, SLL, SRL, SRA, SLT and SLTU. Arithmetic retains the low XLEN result bits, signed and unsigned comparisons use the corresponding interpretations, and the effective shift amount depends on XLEN. The decoder and ALU share the operation constants in alu_op_pkg. Multiplication and division belong to the independent MDU.
 
-- [RTL](rtl/core/alu.sv)
-- [Shared ALU operation package](rtl/core/alu_op_pkg.sv)
+- [RTL](../common/rtl/alu.sv)
+- [Shared ALU operation package](../common/rtl/alu_op_pkg.sv)
 - [Interface and design specification](docs/specifications/alu.md)
 - [Self-checking testbench](verification/tb/alu_tb.sv)
 - [Actual verification record](docs/experiments/alu/verification.md)

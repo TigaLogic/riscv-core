@@ -14,16 +14,16 @@ v0.1 架构原有 imm_sel 信号尚未定义数值编码。本次新增 imm_sel_
 
 立即数拼接对应 RISC-V 标准的 [RV32I 立即数编码](https://docs.riscv.org/reference/isa/unpriv/rv32)。
 
-- [RTL](../../../rtl/core/immediate_generator.sv)
-- [共享立即数选择编码](../../../rtl/core/imm_sel_pkg.sv)
+- [RTL](../../../../common/rtl/immediate_generator.sv)
+- [共享立即数选择编码](../../../../common/rtl/imm_sel_pkg.sv)
 - [设计规范](../../specifications/immediate_generator.md)
 - [自检式 Testbench](../../../verification/tb/immediate_generator_tb.sv)
 - [v0.1 单周期数据通路](../../architecture/RV32IM_Single_Cycle_Datapath_v0.1.png)
 
 | 文件（相对 rv32im-single-cycle/） | 内容 |
 |---|---|
-| rtl/core/imm_sel_pkg.sv | 为后续 Decoder 提供共享立即数选择编码 |
-| rtl/core/immediate_generator.sv | 五种格式的组合生成及选择 |
+| ../common/rtl/imm_sel_pkg.sv | 为后续 Decoder 提供共享立即数选择编码 |
+| ../common/rtl/immediate_generator.sv | 五种格式的组合生成及选择 |
 | verification/tb/immediate_generator_tb.sv | 205 项立即数和控制编码自检 |
 | scripts/run_immgen_tb.sh | Icarus 编译、仿真、VCD 保存 |
 | scripts/run_immgen_xsim.sh、immgen_wave.tcl | XSim 仿真及 WDB/WCFG 保存 |

@@ -1,0 +1,36 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 25 11:55:06 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_high_fanout_nets -max_nets 15 -file fanout.rpt
+| Design       : rv32im_multicycle_system
+| Device       : xc7z020
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++------------------------------------+--------+-------------+
+| Net Name                           | Fanout | Driver Type |
++------------------------------------+--------+-------------+
+| core/gen_m.mdu/mul/SR[0]           |    290 | LUT1        |
+| core/controller/state_reg[1]_3[0]  |    118 | LUT5        |
+| core/controller/b_reg[2]           |    112 | LUT5        |
+| imem/ctrl[alu_op][0]               |    108 | LUT6        |
+| core/controller/b_reg[1]           |    102 | LUT5        |
+| core/retire[retire_instr][8]_alias |    101 | FDRE        |
+| core/retire[retire_instr][4]_alias |    100 | FDRE        |
+| core/retire[retire_instr][5]_alias |    100 | FDRE        |
+| core/retire[retire_instr][7]_alias |    100 | FDRE        |
+| core/retire[retire_instr][6]_alias |    100 | FDRE        |
+| core/controller/p_2_out            |     93 | LUT6        |
+| imem/retire[retire_instr][10]      |     91 | FDRE        |
+| imem/retire[retire_instr][9]       |     90 | FDRE        |
+| rst_n                              |     89 | PORT        |
+| imem/rdata_reg_1_2                 |     88 | LUT6        |
++------------------------------------+--------+-------------+
+
+

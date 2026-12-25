@@ -1,0 +1,103 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 25 11:25:55 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -delay_type max -max_paths 1 -input_pins -through [filter [get_nets -hierarchical] {NAME =~ *shift*}] -file shift.rpt
+| Design       : rv32im_multicycle_system
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             4.008ns  (required time - arrival time)
+  Source:                 core/gen_m.mdu/div_unit/remainder_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/gen_m.mdu/div_unit/result_reg[29]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (cpu_clk rise@10.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        5.921ns  (logic 2.722ns (45.974%)  route 3.199ns (54.026%))
+  Logic Levels:           11  (CARRY4=8 LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.067ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.540ns = ( 11.540 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.722ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=883, unset)          1.722     1.722    core/gen_m.mdu/div_unit/clk
+    SLICE_X72Y18         FDRE                                         r  core/gen_m.mdu/div_unit/remainder_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X72Y18         FDRE (Prop_fdre_C_Q)         0.456     2.178 f  core/gen_m.mdu/div_unit/remainder_reg[0]/Q
+                         net (fo=7, routed)           0.836     3.014    core/gen_m.mdu/div_unit/shifted[1]
+    SLICE_X72Y20                                                      f  core/gen_m.mdu/div_unit/result[4]_i_4/I2
+    SLICE_X72Y20         LUT3 (Prop_lut3_I2_O)        0.154     3.168 r  core/gen_m.mdu/div_unit/result[4]_i_4/O
+                         net (fo=1, routed)           0.490     3.658    core/gen_m.mdu/div_unit/result[4]_i_4_n_0
+    SLICE_X69Y21                                                      r  core/gen_m.mdu/div_unit/result_reg[4]_i_3/CYINIT
+    SLICE_X69Y21         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.783     4.441 r  core/gen_m.mdu/div_unit/result_reg[4]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     4.441    core/gen_m.mdu/div_unit/result_reg[4]_i_3_n_0
+    SLICE_X69Y22                                                      r  core/gen_m.mdu/div_unit/result_reg[8]_i_3/CI
+    SLICE_X69Y22         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.555 r  core/gen_m.mdu/div_unit/result_reg[8]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     4.555    core/gen_m.mdu/div_unit/result_reg[8]_i_3_n_0
+    SLICE_X69Y23                                                      r  core/gen_m.mdu/div_unit/result_reg[12]_i_3/CI
+    SLICE_X69Y23         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.669 r  core/gen_m.mdu/div_unit/result_reg[12]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     4.669    core/gen_m.mdu/div_unit/result_reg[12]_i_3_n_0
+    SLICE_X69Y24                                                      r  core/gen_m.mdu/div_unit/result_reg[16]_i_3/CI
+    SLICE_X69Y24         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.783 r  core/gen_m.mdu/div_unit/result_reg[16]_i_3/CO[3]
+                         net (fo=1, routed)           0.009     4.792    core/gen_m.mdu/div_unit/result_reg[16]_i_3_n_0
+    SLICE_X69Y25                                                      r  core/gen_m.mdu/div_unit/result_reg[20]_i_3/CI
+    SLICE_X69Y25         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.906 r  core/gen_m.mdu/div_unit/result_reg[20]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     4.906    core/gen_m.mdu/div_unit/result_reg[20]_i_3_n_0
+    SLICE_X69Y26                                                      r  core/gen_m.mdu/div_unit/result_reg[24]_i_3/CI
+    SLICE_X69Y26         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.020 r  core/gen_m.mdu/div_unit/result_reg[24]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     5.020    core/gen_m.mdu/div_unit/result_reg[24]_i_3_n_0
+    SLICE_X69Y27                                                      r  core/gen_m.mdu/div_unit/result_reg[28]_i_3/CI
+    SLICE_X69Y27         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.134 r  core/gen_m.mdu/div_unit/result_reg[28]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     5.134    core/gen_m.mdu/div_unit/result_reg[28]_i_3_n_0
+    SLICE_X69Y28                                                      r  core/gen_m.mdu/div_unit/result_reg[31]_i_4/CI
+    SLICE_X69Y28         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     5.356 r  core/gen_m.mdu/div_unit/result_reg[31]_i_4/O[0]
+                         net (fo=1, routed)           0.959     6.314    core/gen_m.mdu/div_unit/result1[29]
+    SLICE_X70Y28                                                      r  core/gen_m.mdu/div_unit/result[29]_i_2/I0
+    SLICE_X70Y28         LUT5 (Prop_lut5_I0_O)        0.299     6.613 r  core/gen_m.mdu/div_unit/result[29]_i_2/O
+                         net (fo=1, routed)           0.905     7.519    core/gen_m.mdu/div_unit/result[29]_i_2_n_0
+    SLICE_X65Y25                                                      r  core/gen_m.mdu/div_unit/result[29]_i_1/I2
+    SLICE_X65Y25         LUT6 (Prop_lut6_I2_O)        0.124     7.643 r  core/gen_m.mdu/div_unit/result[29]_i_1/O
+                         net (fo=1, routed)           0.000     7.643    core/gen_m.mdu/div_unit/result[29]_i_1_n_0
+    SLICE_X65Y25         FDRE                                         r  core/gen_m.mdu/div_unit/result_reg[29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=883, unset)          1.540    11.540    core/gen_m.mdu/div_unit/clk
+    SLICE_X65Y25         FDRE                                         r  core/gen_m.mdu/div_unit/result_reg[29]/C
+                         clock pessimism              0.115    11.655    
+                         clock uncertainty           -0.035    11.620    
+    SLICE_X65Y25         FDRE (Setup_fdre_C_D)        0.031    11.651    core/gen_m.mdu/div_unit/result_reg[29]
+  -------------------------------------------------------------------
+                         required time                         11.651    
+                         arrival time                          -7.643    
+  -------------------------------------------------------------------
+                         slack                                  4.008    
+
+
+
+

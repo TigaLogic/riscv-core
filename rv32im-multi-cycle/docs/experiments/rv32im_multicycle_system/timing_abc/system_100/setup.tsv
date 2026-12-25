@@ -1,0 +1,21 @@
+rank	start	end	clock	required_ns	slack_ns	delay_ns	logic_ns	route_ns	levels	primitives	cone
+1	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][26]	cpu_clk	10.000	-9.119	17.417	4.799	12.618	27	CARRY4=11 LUT3=2 LUT4=1 LUT5=1 LUT6=12	S-T
+2	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][0]	cpu_clk	10.000	-9.077	17.375	4.799	12.576	27	CARRY4=11 LUT3=2 LUT4=1 LUT5=1 LUT6=12	S-T
+3	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][12]	cpu_clk	10.000	-9.032	17.330	4.799	12.531	27	CARRY4=11 LUT3=2 LUT4=1 LUT5=1 LUT6=12	S-T
+4	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][21]	cpu_clk	10.000	-8.968	17.266	4.675	12.591	26	CARRY4=11 LUT3=1 LUT4=1 LUT5=1 LUT6=12	S-T
+5	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][2]	cpu_clk	10.000	-8.933	17.232	4.799	12.433	27	CARRY4=11 LUT3=2 LUT4=1 LUT5=1 LUT6=12	S-T
+6	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][24]	cpu_clk	10.000	-8.916	17.215	4.799	12.416	27	CARRY4=11 LUT3=2 LUT4=1 LUT5=1 LUT6=12	S-T
+7	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][4]	cpu_clk	10.000	-8.881	17.179	4.799	12.380	27	CARRY4=11 LUT3=2 LUT4=1 LUT5=1 LUT6=12	S-T
+8	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][7]	cpu_clk	10.000	-8.850	17.148	4.799	12.349	27	CARRY4=11 LUT3=2 LUT4=1 LUT5=1 LUT6=12	S-T
+9	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][11]	cpu_clk	10.000	-8.819	17.118	4.675	12.443	26	CARRY4=11 LUT3=1 LUT4=1 LUT5=1 LUT6=12	S-T
+10	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][8]	cpu_clk	10.000	-8.818	17.117	4.799	12.318	27	CARRY4=11 LUT3=2 LUT4=1 LUT5=1 LUT6=12	S-T
+11	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][29]	cpu_clk	10.000	-8.801	17.100	4.675	12.425	26	CARRY4=11 LUT3=1 LUT4=1 LUT5=1 LUT6=12	S-T
+12	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][27]	cpu_clk	10.000	-8.791	17.090	4.799	12.291	27	CARRY4=11 LUT3=2 LUT4=1 LUT5=1 LUT6=12	S-T
+13	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][5]	cpu_clk	10.000	-8.788	17.087	4.799	12.288	27	CARRY4=11 LUT3=2 LUT4=1 LUT5=1 LUT6=12	S-T
+14	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][14]	cpu_clk	10.000	-8.787	17.086	4.799	12.287	27	CARRY4=11 LUT3=2 LUT4=1 LUT5=1 LUT6=12	S-T
+15	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][10]	cpu_clk	10.000	-8.771	17.069	4.799	12.270	27	CARRY4=11 LUT3=2 LUT4=1 LUT5=1 LUT6=12	S-T
+16	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][9]	cpu_clk	10.000	-8.769	17.068	4.675	12.393	26	CARRY4=11 LUT3=1 LUT4=1 LUT5=1 LUT6=12	S-T
+17	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][19]	cpu_clk	10.000	-8.754	17.053	4.799	12.254	27	CARRY4=11 LUT3=2 LUT4=1 LUT5=1 LUT6=12	S-T
+18	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][20]	cpu_clk	10.000	-8.749	17.048	4.675	12.373	26	CARRY4=11 LUT3=1 LUT4=1 LUT5=1 LUT6=12	S-T
+19	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][3]	cpu_clk	10.000	-8.718	17.017	4.675	12.342	26	CARRY4=11 LUT3=1 LUT4=1 LUT5=1 LUT6=12	S-T
+20	imem/alu_result0_i_12_psbram_2_replica/C	retire[retire_mem_wdata][13]	cpu_clk	10.000	-8.690	16.989	4.799	12.190	27	CARRY4=11 LUT3=2 LUT4=1 LUT5=1 LUT6=12	S-T

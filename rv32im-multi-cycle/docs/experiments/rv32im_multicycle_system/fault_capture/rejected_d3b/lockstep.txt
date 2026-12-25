@@ -1,0 +1,28 @@
+
+****** xsim v2024.1.1 (64-bit)
+  **** SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+  **** IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+  **** SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+  **** Start of session at: Fri Dec 25 12:01:23 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/lockstep_tb/xsim_script.tcl
+# xsim {lockstep_tb} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+LOCKSTEP runs=6000 cycles=92213 commits=7903
+  cause 0: 115
+  cause 1: 3000
+  cause 2: 605
+  cause 3: 685
+  cause 4: 471
+  cause 5: 354
+  cause 6: 260
+  cause 7: 274
+  cause 8: 127
+  cause 9: 109
+PASS: lockstep
+$finish called at time : 1042131 ns : File "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/build/d3/lockstep_tb.sv" Line 96
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Dec 25 12:01:27 2026...

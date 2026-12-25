@@ -8,7 +8,7 @@ The arithmetic, comparison and shift semantics follow the [RV32I integer computa
 
 ## Parameters and interface
 
-Module: `rtl/core/alu.sv`.
+Module: `../common/rtl/alu.sv`.
 
 | Name | Direction / type | Meaning |
 |---|---|---|
@@ -22,7 +22,7 @@ The module is purely combinational. The v0.1 branch comparator and control logic
 
 ## Shared decoder control encoding
 
-The v0.1 architecture does not assign numeric ALU operation values. This implementation defines the following constants in `rtl/core/alu_op_pkg.sv`. The low three bits match the corresponding RV32I funct3; bit 3 distinguishes SUB and SRA when selected by a fully validated instruction. The future decoder must import the shared package and select the appropriate operation after opcode and funct-field validation.
+The v0.1 architecture does not assign numeric ALU operation values. This implementation defines the following constants in `../common/rtl/alu_op_pkg.sv`. The low three bits match the corresponding RV32I funct3; bit 3 distinguishes SUB and SRA when selected by a fully validated instruction. The future decoder must import the shared package and select the appropriate operation after opcode and funct-field validation.
 
 | Symbol | Encoding | Result |
 |---|---|---|

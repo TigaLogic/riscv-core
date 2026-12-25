@@ -1,0 +1,230 @@
+mnemonics add hit
+mnemonics addi hit
+mnemonics and hit
+mnemonics andi hit
+mnemonics auipc hit
+mnemonics beq hit
+mnemonics bge hit
+mnemonics bgeu hit
+mnemonics blt hit
+mnemonics bltu hit
+mnemonics bne hit
+mnemonics div hit
+mnemonics divu hit
+mnemonics fence hit
+mnemonics jal hit
+mnemonics jalr hit
+mnemonics lb hit
+mnemonics lbu hit
+mnemonics lh hit
+mnemonics lhu hit
+mnemonics lui hit
+mnemonics lw hit
+mnemonics mul hit
+mnemonics mulh hit
+mnemonics mulhsu hit
+mnemonics mulhu hit
+mnemonics or hit
+mnemonics ori hit
+mnemonics rem hit
+mnemonics remu hit
+mnemonics sb hit
+mnemonics sh hit
+mnemonics sll hit
+mnemonics slli hit
+mnemonics slt hit
+mnemonics slti hit
+mnemonics sltiu hit
+mnemonics sltu hit
+mnemonics sra hit
+mnemonics srai hit
+mnemonics srl hit
+mnemonics srli hit
+mnemonics sub hit
+mnemonics sw hit
+mnemonics xor hit
+mnemonics xori hit
+branches ('beq', False) hit
+branches ('beq', True) hit
+branches ('bge', False) hit
+branches ('bge', True) hit
+branches ('bgeu', False) hit
+branches ('bgeu', True) hit
+branches ('blt', False) hit
+branches ('blt', True) hit
+branches ('bltu', False) hit
+branches ('bltu', True) hit
+branches ('bne', False) hit
+branches ('bne', True) hit
+faults ('fault', 1) hit
+faults ('fault', 2) hit
+faults ('fault', 3) hit
+faults ('fault', 4) hit
+faults ('fault', 5) hit
+faults ('fault', 6) hit
+faults ('fault', 7) hit
+faults ('fault', 8) hit
+faults ('fault', 9) hit
+registers ('rd', 0) hit
+registers ('rd', 1) hit
+registers ('rd', 10) hit
+registers ('rd', 11) hit
+registers ('rd', 12) hit
+registers ('rd', 13) hit
+registers ('rd', 14) hit
+registers ('rd', 15) hit
+registers ('rd', 16) hit
+registers ('rd', 17) hit
+registers ('rd', 18) hit
+registers ('rd', 19) hit
+registers ('rd', 2) hit
+registers ('rd', 20) hit
+registers ('rd', 21) hit
+registers ('rd', 22) hit
+registers ('rd', 23) hit
+registers ('rd', 24) hit
+registers ('rd', 25) hit
+registers ('rd', 26) hit
+registers ('rd', 27) hit
+registers ('rd', 28) hit
+registers ('rd', 29) hit
+registers ('rd', 3) hit
+registers ('rd', 30) hit
+registers ('rd', 31) hit
+registers ('rd', 4) hit
+registers ('rd', 5) hit
+registers ('rd', 6) hit
+registers ('rd', 7) hit
+registers ('rd', 8) hit
+registers ('rd', 9) hit
+registers dependent hit
+registers rd_rs1 hit
+registers rd_rs2 hit
+registers same_sources hit
+registers wrap hit
+alu ('alu', 0) hit
+alu ('alu', 1) hit
+alu ('alu', 1431655765) hit
+alu ('alu', 2147483647) hit
+alu ('alu', 2147483648) hit
+alu ('alu', 2863311530) hit
+alu ('alu', 4294967295) hit
+alu ('sll', 0) hit
+alu ('sll', 31) hit
+alu ('sll', 32) hit
+alu ('sra', 0) hit
+alu ('sra', 31) hit
+alu ('sra', 32) hit
+alu ('srl', 0) hit
+alu ('srl', 31) hit
+alu ('srl', 32) hit
+immediates ('B', -4096) hit
+immediates ('B', 4094) hit
+immediates ('I', -2048) hit
+immediates ('I', 2047) hit
+immediates ('J', -1048576) hit
+immediates ('J', 1048574) hit
+immediates ('S', -2048) hit
+immediates ('S', 2047) hit
+immediates ('U', 524287) hit
+immediates ('U', 524288) hit
+targets backward hit
+targets discard_link hit
+targets forward hit
+targets jalr_same hit
+targets mask_bit0 hit
+targets untaken_bad_target hit
+memory ('addr', 65536) hit
+memory ('addr', 98303) hit
+memory ('lb', 0) hit
+memory ('lb', 1) hit
+memory ('lb', 2) hit
+memory ('lb', 3) hit
+memory ('lbu', 0) hit
+memory ('lbu', 1) hit
+memory ('lbu', 2) hit
+memory ('lbu', 3) hit
+memory ('lh', 0) hit
+memory ('lh', 2) hit
+memory ('lhu', 0) hit
+memory ('lhu', 2) hit
+memory ('lw', 0) hit
+memory ('sb', 0) hit
+memory ('sb', 1) hit
+memory ('sb', 2) hit
+memory ('sb', 3) hit
+memory ('sh', 0) hit
+memory ('sh', 2) hit
+memory ('sw', 0) hit
+m ('div', 13, 0, 4294967295) hit
+m ('div', 13, 3, 4) hit
+m ('div', 13, 4294967293, 4294967292) hit
+m ('div', 2147483648, 1, 2147483648) hit
+m ('div', 2147483648, 4294967295, 2147483648) hit
+m ('div', 4294967283, 0, 4294967295) hit
+m ('div', 4294967283, 3, 4294967292) hit
+m ('div', 4294967283, 4294967293, 4) hit
+m ('divu', 13, 0, 4294967295) hit
+m ('divu', 2147483648, 4294967295, 0) hit
+m ('divu', 4294967283, 0, 4294967295) hit
+m ('mulh', 4294967295, 4294967295, 0) hit
+m ('mulhsu', 4294967295, 4294967295, 4294967295) hit
+m ('mulhu', 4294967295, 4294967295, 4294967294) hit
+m ('rem', 13, 0, 13) hit
+m ('rem', 13, 3, 1) hit
+m ('rem', 13, 4294967293, 1) hit
+m ('rem', 2147483648, 1, 0) hit
+m ('rem', 2147483648, 4294967295, 0) hit
+m ('rem', 4294967283, 0, 4294967283) hit
+m ('rem', 4294967283, 3, 4294967295) hit
+m ('rem', 4294967283, 4294967293, 4294967295) hit
+m ('remu', 13, 0, 13) hit
+m ('remu', 2147483648, 4294967295, 2147483648) hit
+m ('remu', 4294967283, 0, 4294967283) hit
+m mul_div hit
+add 2176
+addi 18971
+and 2219
+andi 2268
+auipc 4546
+beq 2186
+bge 2274
+bgeu 2269
+blt 2188
+bltu 2241
+bne 4104
+div 2200
+divu 2125
+fence 2162
+jal 2232
+jalr 2161
+lb 2248
+lbu 2180
+lh 2182
+lhu 2208
+lui 6697
+lw 2320
+mul 2294
+mulh 2238
+mulhsu 2259
+mulhu 2245
+or 2187
+ori 2190
+rem 2201
+remu 2155
+sb 2216
+sh 2162
+sll 2211
+slli 2259
+slt 2132
+slti 2228
+sltiu 2223
+sltu 2235
+sra 2328
+srai 2206
+srl 2260
+srli 2257
+sub 2264
+sw 2188
+xor 2251
+xori 2158

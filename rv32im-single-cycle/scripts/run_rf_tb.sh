@@ -10,7 +10,7 @@ echo "Icarus output: $run_dir"
 
 iverilog -V > iverilog_version.log 2>&1
 iverilog -g2012 -Wall -s register_file_tb -o register_file_tb.vvp \
-    "$arch_dir/rtl/core/register_file.sv" \
+    "$arch_dir/../common/rtl/register_file.sv" \
     "$arch_dir/verification/tb/register_file_tb.sv" 2>&1 | tee iverilog_compile.log
 vvp register_file_tb.vvp +dump 2>&1 | tee iverilog_sim.log
 

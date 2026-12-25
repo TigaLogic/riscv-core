@@ -1,0 +1,219 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 25 11:54:25 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -delay_type min -from [all_registers] -to [all_registers] -max_paths 5 -input_pins -file internal_hold.rpt
+| Design       : rv32im_multicycle_system
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.151ns  (arrival time - required time)
+  Source:                 core/dp/pc_reg/pc_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            imem/rdata_reg_5/ADDRARDADDR[8]
+                            (rising edge-triggered cell RAMB36E1 clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.410ns  (logic 0.141ns (34.357%)  route 0.269ns (65.643%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.076ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.905ns
+    Source Clock Delay      (SCD):    0.595ns
+    Clock Pessimism Removal (CPR):    0.234ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=850, unset)          0.595     0.595    core/dp/pc_reg/clk
+    SLICE_X15Y6          FDRE                                         r  core/dp/pc_reg/pc_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y6          FDRE (Prop_fdre_C_Q)         0.141     0.736 r  core/dp/pc_reg/pc_reg[8]/Q
+                         net (fo=14, routed)          0.269     1.005    imem/debug_info[debug_pc][6]
+    RAMB36_X0Y1          RAMB36E1                                     r  imem/rdata_reg_5/ADDRARDADDR[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=850, unset)          0.905     0.905    imem/clk
+    RAMB36_X0Y1          RAMB36E1                                     r  imem/rdata_reg_5/CLKARDCLK
+                         clock pessimism             -0.234     0.671    
+    RAMB36_X0Y1          RAMB36E1 (Hold_ramb36e1_CLKARDCLK_ADDRARDADDR[8])
+                                                      0.183     0.854    imem/rdata_reg_5
+  -------------------------------------------------------------------
+                         required time                         -0.854    
+                         arrival time                           1.005    
+  -------------------------------------------------------------------
+                         slack                                  0.151    
+
+Slack (MET) :             0.159ns  (arrival time - required time)
+  Source:                 core/dp/pc_reg/pc_reg[11]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            imem/rdata_reg_4/ADDRARDADDR[11]
+                            (rising edge-triggered cell RAMB36E1 clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.400ns  (logic 0.141ns (35.228%)  route 0.259ns (64.772%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.058ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.904ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.253ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=850, unset)          0.593     0.593    core/dp/pc_reg/clk
+    SLICE_X23Y8          FDRE                                         r  core/dp/pc_reg/pc_reg[11]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X23Y8          FDRE (Prop_fdre_C_Q)         0.141     0.734 r  core/dp/pc_reg/pc_reg[11]/Q
+                         net (fo=14, routed)          0.259     0.993    imem/debug_info[debug_pc][9]
+    RAMB36_X1Y1          RAMB36E1                                     r  imem/rdata_reg_4/ADDRARDADDR[11]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=850, unset)          0.904     0.904    imem/clk
+    RAMB36_X1Y1          RAMB36E1                                     r  imem/rdata_reg_4/CLKARDCLK
+                         clock pessimism             -0.253     0.651    
+    RAMB36_X1Y1          RAMB36E1 (Hold_ramb36e1_CLKARDCLK_ADDRARDADDR[11])
+                                                      0.183     0.834    imem/rdata_reg_4
+  -------------------------------------------------------------------
+                         required time                         -0.834    
+                         arrival time                           0.993    
+  -------------------------------------------------------------------
+                         slack                                  0.159    
+
+Slack (MET) :             0.159ns  (arrival time - required time)
+  Source:                 core/dp/pc_reg/pc_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            imem/rdata_reg_5/ADDRARDADDR[4]
+                            (rising edge-triggered cell RAMB36E1 clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.420ns  (logic 0.164ns (39.078%)  route 0.256ns (60.922%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.077ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.905ns
+    Source Clock Delay      (SCD):    0.594ns
+    Clock Pessimism Removal (CPR):    0.234ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=850, unset)          0.594     0.594    core/dp/pc_reg/clk
+    SLICE_X14Y7          FDRE                                         r  core/dp/pc_reg/pc_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X14Y7          FDRE (Prop_fdre_C_Q)         0.164     0.758 r  core/dp/pc_reg/pc_reg[4]/Q
+                         net (fo=15, routed)          0.256     1.014    imem/debug_info[debug_pc][2]
+    RAMB36_X0Y1          RAMB36E1                                     r  imem/rdata_reg_5/ADDRARDADDR[4]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=850, unset)          0.905     0.905    imem/clk
+    RAMB36_X0Y1          RAMB36E1                                     r  imem/rdata_reg_5/CLKARDCLK
+                         clock pessimism             -0.234     0.671    
+    RAMB36_X0Y1          RAMB36E1 (Hold_ramb36e1_CLKARDCLK_ADDRARDADDR[4])
+                                                      0.183     0.854    imem/rdata_reg_5
+  -------------------------------------------------------------------
+                         required time                         -0.854    
+                         arrival time                           1.014    
+  -------------------------------------------------------------------
+                         slack                                  0.159    
+
+Slack (MET) :             0.161ns  (arrival time - required time)
+  Source:                 core/dp/aluout_reg[11]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/fault_info_reg[fault_addr][11]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.297ns  (logic 0.186ns (62.548%)  route 0.111ns (37.452%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.016ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.863ns
+    Source Clock Delay      (SCD):    0.594ns
+    Clock Pessimism Removal (CPR):    0.253ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=850, unset)          0.594     0.594    core/dp/clk
+    SLICE_X13Y8          FDRE                                         r  core/dp/aluout_reg[11]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X13Y8          FDRE (Prop_fdre_C_Q)         0.141     0.735 r  core/dp/aluout_reg[11]/Q
+                         net (fo=11, routed)          0.111     0.846    core/controller/pc_reg[31]_1[11]
+    SLICE_X12Y8                                                       r  core/controller/fault_info[fault_addr][11]_i_1/I3
+    SLICE_X12Y8          LUT6 (Prop_lut6_I3_O)        0.045     0.891 r  core/controller/fault_info[fault_addr][11]_i_1/O
+                         net (fo=1, routed)           0.000     0.891    core/p_1_in[11]
+    SLICE_X12Y8          FDRE                                         r  core/fault_info_reg[fault_addr][11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=850, unset)          0.863     0.863    core/clk
+    SLICE_X12Y8          FDRE                                         r  core/fault_info_reg[fault_addr][11]/C
+                         clock pessimism             -0.253     0.610    
+    SLICE_X12Y8          FDRE (Hold_fdre_C_D)         0.120     0.730    core/fault_info_reg[fault_addr][11]
+  -------------------------------------------------------------------
+                         required time                         -0.730    
+                         arrival time                           0.891    
+  -------------------------------------------------------------------
+                         slack                                  0.161    
+
+Slack (MET) :             0.169ns  (arrival time - required time)
+  Source:                 core/dp/pc_reg/pc_reg[14]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            imem/rdata_reg_4/ADDRARDADDR[14]
+                            (rising edge-triggered cell RAMB36E1 clocked by cpu_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.429ns  (logic 0.164ns (38.218%)  route 0.265ns (61.782%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.077ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.904ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.234ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=850, unset)          0.593     0.593    core/dp/pc_reg/clk
+    SLICE_X16Y9          FDRE                                         r  core/dp/pc_reg/pc_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X16Y9          FDRE (Prop_fdre_C_Q)         0.164     0.757 r  core/dp/pc_reg/pc_reg[14]/Q
+                         net (fo=15, routed)          0.265     1.022    imem/debug_info[debug_pc][12]
+    RAMB36_X1Y1          RAMB36E1                                     r  imem/rdata_reg_4/ADDRARDADDR[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=850, unset)          0.904     0.904    imem/clk
+    RAMB36_X1Y1          RAMB36E1                                     r  imem/rdata_reg_4/CLKARDCLK
+                         clock pessimism             -0.234     0.670    
+    RAMB36_X1Y1          RAMB36E1 (Hold_ramb36e1_CLKARDCLK_ADDRARDADDR[14])
+                                                      0.183     0.853    imem/rdata_reg_4
+  -------------------------------------------------------------------
+                         required time                         -0.853    
+                         arrival time                           1.022    
+  -------------------------------------------------------------------
+                         slack                                  0.169    
+
+
+
+

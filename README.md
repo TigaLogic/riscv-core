@@ -2,14 +2,14 @@
 
 # RISC-V Core
 
-Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020), with shared RTL gradually reused from `common/rtl/`.
+Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020), sharing the register file, ALU, immediate generator and their encoding packages in [common/rtl](common/rtl/).
 
 ## Architecture roadmap
 
 | Architecture | Status |
 |---|---|
 | [RV32IM single-cycle](rv32im-single-cycle/README.md) | Active, Instruction Memory (IMEM), Program Counter (PC), Instruction Fetch Integration, Register File (RF), Immediate Generator (ImmGen), Arithmetic Logic Unit (ALU), Instruction Decoder & Control Unit, Branch Unit, Next-PC Logic, Data Memory (DMEM) and Load/Store Unit (LSU) verified and synthesized; RV32I core integrated, functionally verified and system synthesis complete; standalone MDU and RV32IM core integration functionally verified and synthesized; PYNQ-Z2 FPGA implementation, bitstream generation and physical board validation complete |
-| RV32IM multi-cycle | Planned |
+| [RV32IM multi-cycle](rv32im-multi-cycle/README.md) | Complete. Retirement comparison passes for 224 programs in both simulators. The [50 MHz PYNQ-Z2 implementation](rv32im-multi-cycle/docs/experiments/pynq_z2_multicycle_top/verification.md) meets timing, and its self-test passes on the board. 100 MHz timing is not met. [Experiment index](rv32im-multi-cycle/docs/experiments/index.md) (Chinese) |
 | RV32IM pipeline | Planned |
 | RV64IM pipeline | Planned |
 
