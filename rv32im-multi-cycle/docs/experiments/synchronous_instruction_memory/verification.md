@@ -1,6 +1,6 @@
 # synchronous_instruction_memory — Step 04
 
-[ROM](../../../rtl/memory/synchronous_instruction_memory.sv) · [自检](../../../verification/tb/synchronous_instruction_memory_tb.sv) · [综合与复现记录](../memory.md)
+[ROM](../../../rtl/memory/synchronous_instruction_memory.sv) · [自检](../../../verification/tb/synchronous_instruction_memory_tb.sv) · [综合与复现记录](../memory/verification.md)
 
 默认 AW=13，容量 8192 × 32 bit。word_addr 是本地字索引，取值 0 到 0x1FFF。取指请求在 S_IF_REQ 的结束沿采样当时的地址。rdata 在该沿的非阻塞赋值生效后更新，IR 在 S_IF_CAPTURE 结束沿采样。连续请求每拍可以返回一个字。en=0 时保持上一次输出。
 

@@ -2,7 +2,7 @@
 
 **评审决定：建议批准一次只改地址窗口判断的对照实验。** 100 MHz 的 System 整体建立余量为 −9.119 ns，内部为 −8.327 ns。50 MHz 整体为 −0.998 ns，内部为 −0.351 ns。四次实现全部布通，没有一个测试频点通过完整时序。首要问题是指令相关控制穿过共享 ALU 和访存检查，再影响写入许可及故障捕获。单独修改上界比较可能有利于 50 MHz，不能据此承诺 100 MHz。
 
-[逐条排名与 RTL 归属](critical_paths.md) · [原始记录与复现](reproduction.md) · [阶段 C 计划与回归门槛](plan.md) · [前次 Step 14 基线](../step14_baseline/verification.md)
+[逐条排名与 RTL 归属](critical_paths.md) · [复跑比对](reproduction.tsv) · [阶段 C 计划与回归门槛](plan.md) · [前次 Step 14 基线](../step14_baseline/verification.md)
 
 ## A. 当前设计与可比性
 

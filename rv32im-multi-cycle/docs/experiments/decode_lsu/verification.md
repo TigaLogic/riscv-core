@@ -1,6 +1,6 @@
 # Step 03 — Decoder & LSU 验证记录
 
-从 rv32im-multi-cycle/ 执行。源码清单 [rtl.f](../../scripts/rtl.f) 先编译编码包，然后按依赖顺序读取 Lab 01 译码和 LSU 及 Lab 02 适配层。控制包回归已将临时译码声明替换为真实模块。保留 Step 01 的脚本入口，三个自检共用 [run_unit_tb.sh](../../scripts/run_unit_tb.sh)。
+从 rv32im-multi-cycle/ 执行。源码清单 [rtl.f](../../../scripts/rtl.f) 先编译编码包，然后按依赖顺序读取 Lab 01 译码和 LSU 及 Lab 02 适配层。控制包回归已将临时译码声明替换为真实模块。保留 Step 01 的脚本入口，三个自检共用 [run_unit_tb.sh](../../../scripts/run_unit_tb.sh)。
 
 ~~~bash
 for sim in iverilog xsim; do
@@ -19,14 +19,14 @@ vivado -mode batch -source "$script"
 | 自检 | Icarus 11.0 | XSim 2024.1.1 |
 |---|---|---|
 | control_pkg_tb | PASS | PASS |
-| [multicycle_decoder_tb](multicycle_decoder/verification.md) | 135172/135172 | 135172/135172 |
-| [multicycle_lsu_tb](multicycle_lsu/verification.md) | 898/898 | 898/898 |
+| [multicycle_decoder_tb](../multicycle_decoder/verification.md) | 135172/135172 | 135172/135172 |
+| [multicycle_lsu_tb](../multicycle_lsu/verification.md) | 898/898 | 898/898 |
 
 六次运行通过编译、展开与自检，无仿真警告或错误。脚本检查阶段返回码和完整 PASS 行。译码向量每条同时校验两种配置，只计一次。输出位于 build/模块名/仿真器/run.*/ 下，Icarus 使用 compile.log、simulation.log，XSim 使用 xvlog.log、xelab.log、xsim.log。
 
 ## 独立综合
 
-Vivado 2024.1.1，xc7z020clg400-1。[Tcl](../../scripts/synth_decode_lsu.tcl) 用独立内存工程分别综合三个配置。检查 ENABLE_M 的两种实际参数绑定及三个完成标记。结果来自本次 build/decode_lsu/synth/run.bpvNUlN7/ 中的 vivado.log、各顶层的 *_utilization.rpt 与 *_paths.rpt。
+Vivado 2024.1.1，xc7z020clg400-1。[Tcl](../../../scripts/synth_decode_lsu.tcl) 用独立内存工程分别综合三个配置。检查 ENABLE_M 的两种实际参数绑定及三个完成标记。结果来自本次 build/decode_lsu/synth/run.bpvNUlN7/ 中的 vivado.log、各顶层的 *_utilization.rpt 与 *_paths.rpt。
 
 | 配置 | Slice LUT | 最大输入至输出路径估计 (ns) |
 |---|---:|---:|

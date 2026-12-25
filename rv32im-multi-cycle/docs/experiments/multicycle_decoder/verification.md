@@ -1,6 +1,6 @@
 # multicycle_decoder — Step 03
 
-[RTL](../../../rtl/core/multicycle_decoder.sv) · [独立参考表与自检](../../../verification/tb/multicycle_decoder_tb.sv) · [运行命令和综合结果](../decode_lsu.md)
+[RTL](../../../rtl/core/multicycle_decoder.sv) · [独立参考表与自检](../../../verification/tb/multicycle_decoder_tb.sv) · [运行命令和综合结果](../decode_lsu/verification.md)
 
 ## 译码契约
 

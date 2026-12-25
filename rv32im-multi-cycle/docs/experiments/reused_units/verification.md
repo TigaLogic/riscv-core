@@ -1,6 +1,6 @@
 # Step 02 — register_file、alu、immediate_generator
 
-三个模块按 [rtl.f](../../scripts/rtl.f) 引用 common/rtl 源码，沿用原始操作编码、自检平台与独立综合 Tcl。无需复制 RTL 或增加适配模块。后续数据通路连接约定及测试边界见 [register_file](register_file/verification.md)、[alu](alu/verification.md)、[immediate_generator](immediate_generator/verification.md)。
+三个模块按 [rtl.f](../../../scripts/rtl.f) 引用 common/rtl 源码，沿用原始操作编码、自检平台与独立综合 Tcl。无需复制 RTL 或增加适配模块。后续数据通路连接约定及测试边界见 [register_file](../register_file/verification.md)、[alu](../alu/verification.md)、[immediate_generator](../immediate_generator/verification.md)。
 
 ## 复现
 
@@ -42,7 +42,7 @@ XSim 查看 xvlog.log、xelab.log、xsim.log。Icarus 查看 compile.log 和 sim
 
 ## 共享路径回归
 
-三个模块与 alu_op_pkg、imm_sel_pkg 已迁入 [common/rtl](../../../common/rtl/)，逐字节比对迁移前的 Git HEAD 一致。迁移后重跑上方五条命令，双仿真器、自检计数与控制包回归均通过，三个独立综合成功。
+三个模块与 alu_op_pkg、imm_sel_pkg 已迁入 [common/rtl](../../../../common/rtl/)，逐字节比对迁移前的 Git HEAD 一致。迁移后重跑上方五条命令，双仿真器、自检计数与控制包回归均通过，三个独立综合成功。
 
 在 Lab 01 的独立副本中执行 run_pynq_z2_regression.sh，Icarus 与 XSim 各通过 15 组、19359 项检查。run_pynq_z2_tb.sh 使用 Icarus 时钟模型与 XSim 6.25 MHz Clocking Wizard 各通过 27 项并核对 392 行轨迹。XSim 提示 next_pc_logic_tb 的 opcode 端口未连接。原始汇总和板级日志在 rv32im-single-cycle/build/shared-rtl.cD0PJqFH/ 下。
 

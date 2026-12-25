@@ -16,7 +16,7 @@ Step 01 冻结基线。来源为用户提供的 Lab02_Architecture_Spec_and_RTL_
 
 System 额外接受 IMEM_INIT_FILE、DMEM_INIT_FILE，默认为空字符串，分别传至两块存储器的 INIT_FILE。System 将同一组参数传至 Core 和物理地址转换逻辑，不采用两套独立配置。
 
-[Step 07](../experiments/rv32i_integration.md) 使用默认 RV32I 配置。[Step 11](../experiments/multicycle_mdu.md) 接通 MDU。ENABLE_M=0 时所有 M 编码均在 ID 判非法，ENABLE_M=1 时合法 M 请求进入 START。基准 MMIO 尚未接入。
+[Step 07](../experiments/rv32i_integration/verification.md) 使用默认 RV32I 配置。[Step 11](../experiments/multicycle_mdu/verification.md) 接通 MDU。ENABLE_M=0 时所有 M 编码均在 ID 判非法，ENABLE_M=1 时合法 M 请求进入 START。基准 MMIO 尚未接入。
 
 ## 数据与控制边界
 
@@ -36,7 +36,7 @@ Core 按当前 PC 计算 fetch_valid。data_valid 在 EX_MEM 使用当前 alu_re
 
 ## 存储与 LSU
 
-[同步存储器验证](../experiments/memory.md)。两模块的 AW 分别默认取 IMEM_ADDR_WIDTH 和 DMEM_ADDR_WIDTH，仿真接受 1–30 位本地字索引，实际容量受器件和系统地址窗口限制。INIT_FILE 为空时跳过加载。非空路径由运行目录解析，使用 $readmemh 的 32 位十六进制字格式，@ 后的索引为本地字序号。例如 @1fff 对应默认 ROM 的 0x7FFC 或 RAM 的 0x17FFC。文件必须存在，未覆盖位置不得假定为零。两块均无复位端口，首个有效请求之前的读输出无效。
+[同步存储器验证](../experiments/memory/verification.md)。两模块的 AW 分别默认取 IMEM_ADDR_WIDTH 和 DMEM_ADDR_WIDTH，仿真接受 1–30 位本地字索引，实际容量受器件和系统地址窗口限制。INIT_FILE 为空时跳过加载。非空路径由运行目录解析，使用 $readmemh 的 32 位十六进制字格式，@ 后的索引为本地字序号。例如 @1fff 对应默认 ROM 的 0x7FFC 或 RAM 的 0x17FFC。文件必须存在，未覆盖位置不得假定为零。两块均无复位端口，首个有效请求之前的读输出无效。
 
 - IMEM 只取指，0x00000000–0x00007FFF。DMEM 只读写数据，0x00010000–0x00017FFF。可选 MMIO 窗口 0x10000000–0x100000FF。开启后仅允许规定偏移、方向及对齐的字访问，读请求锁存响应选择，延迟与 RAM 相同，禁止双选。
 - 容量为 2^(AW+2) 字节。检查自然对齐、窗口互斥及上界不超过 2^32。DMEM 基址必须按窗口大小对齐，Core 比较 bit 31:AW+2 判定范围，跨界访问必然错位并优先报错位故障。IMEM 仍以 33 位计算整个访问的范围。合法后才取 (addr−BASE)>>2 的低 AW 位。DMEM 最后合法字为 0x17FFC，0x18000 访问失败。只检查低地址位会产生别名。
@@ -70,10 +70,10 @@ PC、InstrPC、IR、A、B、ALUOut、MDR、MDUResult 各 32 位，独立写使�
 
 一次只接受一个请求。E0 上升沿 start 且空闲且 rst_n 时锁存 A/B 和 op，op 等于 M 指令 funct3。op[2] 选择唯一执行单元。忙时忽略新请求，START 遇忙保持且不发脉冲。完成沿寄存 result，done 拉高一拍且 busy 清零，保持结果至下一次完成。CPU 在下一沿采样 done，再下一沿写回。WAIT 禁止取指和写回。
 
-[multiplier_dsp](../../rtl/core/multiplier_dsp.sv) 使用 clk、rst_n、start、op[2:0]、a/b[31:0]，输出 busy、done、result[31:0]。同步复位取消请求并清零输出。仅接受 op[2]=0，完成沿仍拒绝新请求，下一沿可重发。[逐拍自检与综合](../experiments/multiplier_dsp.md)
+[multiplier_dsp](../../rtl/core/multiplier_dsp.sv) 使用 clk、rst_n、start、op[2:0]、a/b[31:0]，输出 busy、done、result[31:0]。同步复位取消请求并清零输出。仅接受 op[2]=0，完成沿仍拒绝新请求，下一沿可重发。[逐拍自检与综合](../experiments/multiplier_dsp/verification.md)
 
 - MUL/MULH/MULHSU/MULHU：按操作符号扩展至 33 位，高 17 位有符号、低 16 位补零为 17 位。E1 捕获四个 17×17 部分积，E2 先符号扩展至 66 位再按 0/16/16/32 位移位并两两相加，E3 合并，E4 选低 32 或 [63:32] 并完成，E5 捕获。仅部分积使用乘法运算符。目标 10 周期。
-[divider_iterative](../../rtl/core/divider_iterative.sv) 采用 clk、rst_n、start、op[2:0]、a/b[31:0] 和 busy、done、result[31:0]。同步低有效复位优先，取消运算并清零输出。空闲时接受 op[2]=1，忙时至 E33 完成沿均忽略新请求。完成后下一沿可重发，连续特殊请求可连续逐拍返回结果。[逐拍自检与综合](../experiments/divider_iterative.md)
+[divider_iterative](../../rtl/core/divider_iterative.sv) 采用 clk、rst_n、start、op[2:0]、a/b[31:0] 和 busy、done、result[31:0]。同步低有效复位优先，取消运算并清零输出。空闲时接受 op[2]=1，忙时至 E33 完成沿均忽略新请求。完成后下一沿可重发，连续特殊请求可连续逐拍返回结果。[逐拍自检与综合](../experiments/divider_iterative/verification.md)
 
 - DIV/DIVU/REM/REMU：E0 锁存符号和绝对值，Q 为被除数幅值、33 位 R 清零。E1–E32 每拍将 Q 最高位移入 R，与零扩展除数比较，够减则减并送商位 1，否则保留移入值并送 0。E33 使用最后一轮新值修正符号并完成，E34 捕获。商向零截断，余数同被除数符号。禁止组合除法和取模。目标 39 周期。
 - 除零返回全 1 商和原被除数余数。有符号最小值除以 −1 返回原值和零余数。两类在 E0 寄存完成，WAIT 一拍，共 6 周期，正常提交。

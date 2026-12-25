@@ -16,11 +16,11 @@ for sim in xsim iverilog; do
 done
 ~~~
 
-[运行脚本](../../scripts/run_rv32i_regression.sh) 在 build/rv32i_regression/仿真器/run.*/ 保存各程序的 .S、.o、.bin、合并镜像 images.txt、仿真日志、trace.txt 和 comparison.log。此次运行目录后缀分别为 run.0PdYbcXP 和 run.MPYB9TLo。程序编号按生成顺序从零开始。比较器首个差异会列出程序名、字段号、期望和实际事件，缺失及多余事件也会失败。
+[运行脚本](../../../scripts/run_rv32i_regression.sh) 在 build/rv32i_regression/仿真器/run.*/ 保存各程序的 .S、.o、.bin、合并镜像 images.txt、仿真日志、trace.txt 和 comparison.log。此次运行目录后缀分别为 run.0PdYbcXP 和 run.MPYB9TLo。程序编号按生成顺序从零开始。比较器首个差异会列出程序名、字段号、期望和实际事件，缺失及多余事件也会失败。
 
-[监视器](../../verification/tb/rv32i_regression_tb.sv) 在提交上升沿的非阻塞更新前采样。提交行依次为程序编号、拍数、顺序号、PC、指令、下一 PC、写使能、目的寄存器、写回值、有效地址、读掩码、写掩码、读字、写字。前两列十进制，后续数字十六进制。停止行依次为编号、拍数、halt、原因、故障 PC、指令、故障地址、指令有效位、数据首字和尾字。
+[监视器](../../../verification/tb/rv32i_regression_tb.sv) 在提交上升沿的非阻塞更新前采样。提交行依次为程序编号、拍数、顺序号、PC、指令、下一 PC、写使能、目的寄存器、写回值、有效地址、读掩码、写掩码、读字、写字。前两列十进制，后续数字十六进制。停止行依次为编号、拍数、halt、原因、故障 PC、指令、故障地址、指令有效位、数据首字和尾字。
 
-[Python 参考](../../verification/programs/rv32i_regression.py) 按汇编源操作数解释程序，从 GNU 汇编镜像读取期望指令字，独立计算下一 PC、寄存器与小端存储器状态。每个程序先写后读通用寄存器，x0 固定为零。首尾数据字分别初始化为 0x80ff7f01 和 0x12345678。检查有效访存地址、加载原始字及写选通字节。另在内存中分别翻转顺序、PC、指令、写回值、有效写字节和停止原因，比较器均拒绝，未选通字节的变化按掩码忽略。
+[Python 参考](../../../verification/programs/rv32i_regression.py) 按汇编源操作数解释程序，从 GNU 汇编镜像读取期望指令字，独立计算下一 PC、寄存器与小端存储器状态。每个程序先写后读通用寄存器，x0 固定为零。首尾数据字分别初始化为 0x80ff7f01 和 0x12345678。检查有效访存地址、加载原始字及写选通字节。另在内存中分别翻转顺序、PC、指令、写回值、有效写字节和停止原因，比较器均拒绝，未选通字节的变化按掩码忽略。
 
 ## 覆盖与结果
 

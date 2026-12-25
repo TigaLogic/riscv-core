@@ -4,4 +4,4 @@ Lab 02 通过 [rtl.f](../../../scripts/rtl.f) 直接引用 [immediate_generator.
 
 [原始自检](../../../../rv32im-single-cycle/verification/tb/immediate_generator_tb.sv) 覆盖 I/S 的 −2048 至 2047 边界、B 的 −4096 和 4094、J 的 −1048576 和 1048574、U 的高位及低 12 位补零。另检查分散字段、相同指令切换格式、NONE、保留及未知选择和恢复。XSim 与 Icarus 各通过 205 项。
 
-[运行命令与本次综合结果](../reused_units.md)
+[运行命令与本次综合结果](../reused_units/verification.md)
