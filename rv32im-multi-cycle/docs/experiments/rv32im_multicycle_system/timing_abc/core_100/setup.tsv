@@ -1,0 +1,21 @@
+rank	start	end	clock	required_ns	slack_ns	delay_ns	logic_ns	route_ns	levels	primitives	cone
+1	dp/instr_reg[1]_replica/C	dmem_wdata[0]	cpu_clk	10.000	-10.369	18.682	4.068	14.614	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-W
+2	dp/instr_reg[1]_replica/C	retire[retire_mem_wdata][0]	cpu_clk	10.000	-10.369	18.682	4.068	14.614	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-T
+3	dp/instr_reg[1]_replica/C	dmem_wdata[21]	cpu_clk	10.000	-10.349	18.662	4.068	14.594	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-W
+4	dp/instr_reg[1]_replica/C	retire[retire_mem_wdata][21]	cpu_clk	10.000	-10.349	18.662	4.068	14.594	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-T
+5	dp/instr_reg[1]_replica/C	dmem_wdata[28]	cpu_clk	10.000	-10.343	18.656	4.068	14.588	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-W
+6	dp/instr_reg[1]_replica/C	retire[retire_mem_wdata][28]	cpu_clk	10.000	-10.343	18.656	4.068	14.588	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-T
+7	dp/instr_reg[1]_replica/C	dmem_wdata[27]	cpu_clk	10.000	-10.337	18.651	4.068	14.583	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-W
+8	dp/instr_reg[1]_replica/C	retire[retire_mem_wdata][27]	cpu_clk	10.000	-10.337	18.651	4.068	14.583	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-T
+9	dp/instr_reg[1]_replica/C	dmem_wdata[1]	cpu_clk	10.000	-10.312	18.625	4.068	14.557	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-W
+10	dp/instr_reg[1]_replica/C	retire[retire_mem_wdata][1]	cpu_clk	10.000	-10.312	18.625	4.068	14.557	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-T
+11	dp/instr_reg[1]_replica/C	dmem_wdata[4]	cpu_clk	10.000	-10.255	18.569	4.068	14.501	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-W
+12	dp/instr_reg[1]_replica/C	retire[retire_mem_wdata][4]	cpu_clk	10.000	-10.255	18.569	4.068	14.501	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-T
+13	dp/instr_reg[1]_replica/C	dmem_wdata[24]	cpu_clk	10.000	-10.246	18.560	4.068	14.492	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-W
+14	dp/instr_reg[1]_replica/C	retire[retire_mem_wdata][24]	cpu_clk	10.000	-10.246	18.560	4.068	14.492	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-T
+15	dp/instr_reg[1]_replica/C	dmem_wdata[26]	cpu_clk	10.000	-10.243	18.557	4.068	14.489	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-W
+16	dp/instr_reg[1]_replica/C	retire[retire_mem_wdata][26]	cpu_clk	10.000	-10.243	18.557	4.068	14.489	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-T
+17	dp/instr_reg[1]_replica/C	dmem_wdata[3]	cpu_clk	10.000	-10.240	18.554	4.068	14.486	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-W
+18	dp/instr_reg[1]_replica/C	retire[retire_mem_wdata][3]	cpu_clk	10.000	-10.240	18.554	4.068	14.486	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-T
+19	dp/instr_reg[1]_replica/C	dmem_wdata[7]	cpu_clk	10.000	-10.237	18.551	4.068	14.483	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-W
+20	dp/instr_reg[1]_replica/C	retire[retire_mem_wdata][7]	cpu_clk	10.000	-10.237	18.551	4.068	14.483	24	CARRY4=5 LUT3=2 LUT4=1 LUT5=1 LUT6=15	C-T

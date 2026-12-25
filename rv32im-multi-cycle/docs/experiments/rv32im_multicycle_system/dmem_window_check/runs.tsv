@@ -1,0 +1,6 @@
+core_50	build/step14_route/run.XvuIaifx/rv32im_multicycle_core_50MHz
+core_100	build/step14_route/run.FNADik2T/rv32im_multicycle_core_100MHz
+system_50	build/step14_route/run.hhixLQuX/rv32im_multicycle_system_50MHz
+system_100	build/step14_route/run.HBbN5p0H/rv32im_multicycle_system_100MHz
+rv32im_xsim	build/rv32im_regression/xsim/run.MJMnHtlj
+rv32im_iverilog	build/rv32im_regression/iverilog/run.F1A3oSTS

@@ -10,15 +10,15 @@ mkdir -p verification/programs
 cp "$arch_dir/verification/programs/rv32i_core_test.hex" "$arch_dir/verification/programs/rv32i_core_expected.txt" verification/programs/
 echo "XSim output: $run_dir"
 
-xvlog -sv "$arch_dir/rtl/core/alu_op_pkg.sv" \
-    "$arch_dir/rtl/core/imm_sel_pkg.sv" \
+xvlog -sv "$arch_dir/../common/rtl/alu_op_pkg.sv" \
+    "$arch_dir/../common/rtl/imm_sel_pkg.sv" \
     "$arch_dir/rtl/core/decode_ctrl_pkg.sv" \
     "$arch_dir/rtl/core/core_status_pkg.sv" \
     "$arch_dir/rtl/core/program_counter.sv" \
     "$arch_dir/rtl/core/instruction_decoder.sv" \
-    "$arch_dir/rtl/core/register_file.sv" \
-    "$arch_dir/rtl/core/immediate_generator.sv" \
-    "$arch_dir/rtl/core/alu.sv" \
+    "$arch_dir/../common/rtl/register_file.sv" \
+    "$arch_dir/../common/rtl/immediate_generator.sv" \
+    "$arch_dir/../common/rtl/alu.sv" \
     "$arch_dir/rtl/core/branch_unit.sv" \
     "$arch_dir/rtl/core/next_pc_logic.sv" \
     "$arch_dir/rtl/core/load_store_unit.sv" \

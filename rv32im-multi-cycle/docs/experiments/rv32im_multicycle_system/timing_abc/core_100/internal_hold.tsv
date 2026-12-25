@@ -1,0 +1,21 @@
+rank	start	end	clock	required_ns	slack_ns	delay_ns	logic_ns	route_ns	levels	primitives	cone
+1	gen_m.mdu/mul/sum_lo_reg[13]/C	gen_m.mdu/mul/product_reg[13]/D	cpu_clk	0.000	0.057	0.326	0.148	0.178	0	wire	internal
+2	gen_m.mdu/mul/product_reg[23]/C	gen_m.mdu/mul/result_reg[23]/D	cpu_clk	0.000	0.090	0.459	0.190	0.269	1	LUT3=1	internal
+3	gen_m.mdu/mul/sum_hi_reg[38]/C	gen_m.mdu/mul/product_reg[40]/D	cpu_clk	0.000	0.094	0.461	0.378	0.083	3	CARRY4=2 LUT2=1	internal
+4	gen_m.mdu/mul/product_reg[20]/C	gen_m.mdu/mul/result_reg[20]/D	cpu_clk	0.000	0.099	0.453	0.186	0.267	1	LUT3=1	internal
+5	gen_m.mdu/mul/product_reg[16]/C	gen_m.mdu/mul/result_reg[16]/D	cpu_clk	0.000	0.099	0.453	0.186	0.267	1	LUT3=1	internal
+6	gen_m.mdu/mul/sum_hi_reg[38]/C	gen_m.mdu/mul/product_reg[42]/D	cpu_clk	0.000	0.105	0.472	0.389	0.083	3	CARRY4=2 LUT2=1	internal
+7	gen_m.mdu/mul/lh_reg/CLK	gen_m.mdu/mul/sum_hi_reg[37]/D	cpu_clk	0.000	0.117	0.434	0.236	0.198	2	CARRY4=1 LUT2=1	internal
+8	gen_m.mdu/mul/result_reg[3]/C	gen_m.mdu/held_result_reg[3]/D	cpu_clk	0.000	0.122	0.505	0.247	0.258	1	LUT6=1	internal
+9	gen_m.mdu/mul/product_reg[31]/C	gen_m.mdu/mul/result_reg[31]/D	cpu_clk	0.000	0.122	0.491	0.190	0.301	1	LUT3=1	internal
+10	dp/pc_reg/pc_reg[20]/C	fault_info_reg[fault_pc][20]/D	cpu_clk	0.000	0.123	0.469	0.186	0.283	1	LUT3=1	internal
+11	gen_m.mdu/mul/product_reg[25]/C	gen_m.mdu/mul/result_reg[25]/D	cpu_clk	0.000	0.128	0.521	0.189	0.332	1	LUT3=1	internal
+12	gen_m.mdu/mul/sum_hi_reg[38]/C	gen_m.mdu/mul/product_reg[41]/D	cpu_clk	0.000	0.130	0.497	0.414	0.083	3	CARRY4=2 LUT2=1	internal
+13	gen_m.mdu/mul/sum_hi_reg[38]/C	gen_m.mdu/mul/product_reg[43]/D	cpu_clk	0.000	0.130	0.497	0.414	0.083	3	CARRY4=2 LUT2=1	internal
+14	gen_m.mdu/mul/sum_hi_reg[38]/C	gen_m.mdu/mul/product_reg[44]/D	cpu_clk	0.000	0.133	0.500	0.417	0.083	4	CARRY4=3 LUT2=1	internal
+15	gen_m.mdu/mul/product_reg[17]/C	gen_m.mdu/mul/result_reg[17]/D	cpu_clk	0.000	0.136	0.506	0.187	0.319	1	LUT3=1	internal
+16	dp/pc_reg/pc_reg[27]/C	fault_info_reg[fault_pc][27]/D	cpu_clk	0.000	0.138	0.509	0.192	0.317	1	LUT3=1	internal
+17	dp/aluout_reg[6]/C	fault_info_reg[fault_addr][6]/D	cpu_clk	0.000	0.141	0.521	0.186	0.335	1	LUT6=1	internal
+18	dp/b_reg[13]/C	gen_m.mdu/mul/ll_reg/B[13]	cpu_clk	0.000	0.142	0.591	0.164	0.427	0	wire	internal
+19	gen_m.mdu/mul/sum_hi_reg[38]/C	gen_m.mdu/mul/product_reg[46]/D	cpu_clk	0.000	0.144	0.511	0.428	0.083	4	CARRY4=3 LUT2=1	internal
+20	gen_m.mdu/mul/lh_reg/CLK	gen_m.mdu/mul/sum_hi_reg[26]/D	cpu_clk	0.000	0.146	0.405	0.126	0.279	0	wire	internal

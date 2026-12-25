@@ -20,8 +20,10 @@ cd "$run_dir"
 cp "$arch_dir"/verification/programs/pynq_z2_self_test{.hex,_expected.txt} .
 echo "Board simulation: $run_dir"
 sources=(
-    "$arch_dir"/rtl/core/{alu_op_pkg,mdu_op_pkg,imm_sel_pkg,decode_ctrl_pkg,core_status_pkg}.sv
-    "$arch_dir"/rtl/core/{program_counter,instruction_decoder,rv32im_instruction_decoder,register_file,immediate_generator,alu,mdu,branch_unit,next_pc_logic,load_store_unit,rv32im_core}.sv
+    "$arch_dir"/../common/rtl/{alu_op_pkg,imm_sel_pkg}.sv
+    "$arch_dir"/rtl/core/{mdu_op_pkg,decode_ctrl_pkg,core_status_pkg}.sv
+    "$arch_dir"/../common/rtl/{register_file,immediate_generator,alu}.sv
+    "$arch_dir"/rtl/core/{program_counter,instruction_decoder,rv32im_instruction_decoder,mdu,branch_unit,next_pc_logic,load_store_unit,rv32im_core}.sv
     "$arch_dir"/rtl/memory/{instruction_memory,data_memory}.sv
     "$arch_dir"/rtl/top/{rv32im_system_top,pynq_z2_top}.sv
     "$arch_dir"/verification/tb/pynq_z2_top_tb.sv

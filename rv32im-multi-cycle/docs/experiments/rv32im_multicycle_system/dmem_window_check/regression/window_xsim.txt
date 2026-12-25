@@ -1,0 +1,109 @@
+Output: /home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/build/rv32im_multicycle_core_window/xsim/run.WxCqFllW
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/common/rtl/alu_op_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/common/rtl/imm_sel_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/mdu_op_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/decode_ctrl_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/rtl/core/control_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/rtl/core/multiplier_dsp.sv" into library work
+INFO: [VRFC 10-311] analyzing module multiplier_dsp
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/rtl/core/divider_iterative.sv" into library work
+INFO: [VRFC 10-311] analyzing module divider_iterative
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/rtl/core/multicycle_mdu.sv" into library work
+INFO: [VRFC 10-311] analyzing module multicycle_mdu
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/common/rtl/register_file.sv" into library work
+INFO: [VRFC 10-311] analyzing module register_file
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/common/rtl/alu.sv" into library work
+INFO: [VRFC 10-311] analyzing module alu
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/common/rtl/immediate_generator.sv" into library work
+INFO: [VRFC 10-311] analyzing module immediate_generator
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/instruction_decoder.sv" into library work
+INFO: [VRFC 10-311] analyzing module instruction_decoder
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/rv32im_instruction_decoder.sv" into library work
+INFO: [VRFC 10-311] analyzing module rv32im_instruction_decoder
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/load_store_unit.sv" into library work
+INFO: [VRFC 10-311] analyzing module load_store_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/rtl/core/multicycle_decoder.sv" into library work
+INFO: [VRFC 10-311] analyzing module multicycle_decoder
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/rtl/core/multicycle_lsu.sv" into library work
+INFO: [VRFC 10-311] analyzing module multicycle_lsu
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/rtl/memory/synchronous_instruction_memory.sv" into library work
+INFO: [VRFC 10-311] analyzing module synchronous_instruction_memory
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/rtl/memory/synchronous_data_memory.sv" into library work
+INFO: [VRFC 10-311] analyzing module synchronous_data_memory
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-single-cycle/rtl/core/program_counter.sv" into library work
+INFO: [VRFC 10-311] analyzing module program_counter
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/rtl/core/datapath.sv" into library work
+INFO: [VRFC 10-311] analyzing module datapath
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/rtl/core/control_unit.sv" into library work
+INFO: [VRFC 10-311] analyzing module control_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/rtl/core/rv32im_multicycle_core.sv" into library work
+INFO: [VRFC 10-311] analyzing module rv32im_multicycle_core
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/rtl/top/rv32im_multicycle_system.sv" into library work
+INFO: [VRFC 10-311] analyzing module rv32im_multicycle_system
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/verification/tb/rv32im_multicycle_core_window_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module window_checker
+INFO: [VRFC 10-311] analyzing module rv32im_multicycle_core_window_tb
+Vivado Simulator v2024.1.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/shane/tool/Xilinx/Vivado/2024.1/bin/unwrapped/lnx64.o/xelab rv32im_multicycle_core_window_tb -debug typical -s rv32im_multicycle_core_window_sim -log xelab.log 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.control_pkg
+Compiling package work.alu_op_pkg
+Compiling package work.decode_ctrl_pkg
+Compiling package work.mdu_op_pkg
+Compiling package work.imm_sel_pkg
+Compiling module work.instruction_decoder
+Compiling module work.rv32im_instruction_decoder
+Compiling module work.multicycle_decoder(ENABLE_M=1'b0...
+Compiling module work.control_unit
+Compiling module work.program_counter
+Compiling module work.register_file
+Compiling module work.immediate_generator
+Compiling module work.alu_default
+Compiling module work.load_store_unit
+Compiling module work.multicycle_lsu
+Compiling module work.datapath(RESET_PC=32'b0)
+Compiling module work.rv32im_multicycle_core(RESET_PC=...
+Compiling module work.window_checker_default
+Compiling module work.rv32im_multicycle_core(RESET_PC=...
+Compiling module work.window_checker(BASE=32'b11111111...
+Compiling module work.program_counter(RESET_VECTOR=32'...
+Compiling module work.datapath(RESET_PC=32'b1000000000...
+Compiling module work.rv32im_multicycle_core(RESET_PC=...
+Compiling module work.window_checker(BASE=32'b0,IBASE=...
+Compiling module work.rv32im_multicycle_core(RESET_PC=...
+Compiling module work.window_checker(BASE=32'b01000,AW...
+Compiling module work.rv32im_multicycle_core(RESET_PC=...
+Compiling module work.window_checker(BASE=32'b10000000...
+Compiling module work.rv32im_multicycle_core_window_tb
+Built simulation snapshot rv32im_multicycle_core_window_sim
+
+****** xsim v2024.1.1 (64-bit)
+  **** SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+  **** IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+  **** SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+  **** Start of session at: Fri Dec 25 11:52:10 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/rv32im_multicycle_core_window_sim/xsim_script.tcl
+# xsim {rv32im_multicycle_core_window_sim} -autoloadwcfg -tclbatch {run.tcl} -onerror quit
+Time resolution is 1 ps
+source run.tcl
+## run all
+WINDOW base=00010000 aw=13 checks=54270 accepted=10411 crossings=13
+WINDOW base=fffffff0 aw=2 checks=54270 accepted=10307 crossings=1119
+WINDOW base=00000000 aw=13 checks=54270 accepted=10499 crossings=13
+WINDOW base=00000008 aw=1 checks=54270 accepted=10171 crossings=2232
+WINDOW base=80000000 aw=29 checks=54270 accepted=15855 crossings=22
+PASS: DMEM window matches the 33-bit reference in 5 configurations
+$finish called at time : 54270 ns : File "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/verification/tb/rv32im_multicycle_core_window_tb.sv" Line 129
+## quit
+INFO: [Common 17-206] Exiting xsim at Fri Dec 25 11:52:15 2026...

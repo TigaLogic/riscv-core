@@ -12,14 +12,14 @@
 
 接口采用 v0.1 数据通路的 rs1、rs2、rd、wb_data、rs1_data 和 rs2_data 信号。reg_write 输入接收未来 core 控制逻辑的最终写使能 rf_we，以便与 Decoder 和 Write-back 集成。
 
-- [RTL](../../../rtl/core/register_file.sv)
+- [RTL](../../../../common/rtl/register_file.sv)
 - [设计规范](../../specifications/register_file.md)
 - [自检式 Testbench](../../../verification/tb/register_file_tb.sv)
 - [v0.1 单周期数据通路](../../architecture/RV32IM_Single_Cycle_Datapath_v0.1.png)
 
 | 文件（相对 rv32im-single-cycle/） | 内容 |
 |---|---|
-| rtl/core/register_file.sv | 32 个整数寄存器的 2R/1W 实现 |
+| ../common/rtl/register_file.sv | 32 个整数寄存器的 2R/1W 实现 |
 | verification/tb/register_file_tb.sv | 1114 项双读端口、写入和保持自检 |
 | scripts/run_rf_tb.sh | Icarus 编译、仿真及 VCD 保存 |
 | scripts/run_rf_xsim.sh、rf_wave.tcl | XSim 仿真、WDB/WCFG 保存 |

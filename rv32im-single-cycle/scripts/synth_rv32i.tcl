@@ -2,15 +2,15 @@
 set arch_dir [file normalize [file join [file dirname [info script]] ..]]
 set image [file join $arch_dir verification programs rv32i_core_test.hex]
 read_verilog -sv [list \
-    [file join $arch_dir rtl core alu_op_pkg.sv] \
-    [file join $arch_dir rtl core imm_sel_pkg.sv] \
+    [file join $arch_dir .. common rtl alu_op_pkg.sv] \
+    [file join $arch_dir .. common rtl imm_sel_pkg.sv] \
     [file join $arch_dir rtl core decode_ctrl_pkg.sv] \
     [file join $arch_dir rtl core core_status_pkg.sv] \
     [file join $arch_dir rtl core program_counter.sv] \
     [file join $arch_dir rtl core instruction_decoder.sv] \
-    [file join $arch_dir rtl core register_file.sv] \
-    [file join $arch_dir rtl core immediate_generator.sv] \
-    [file join $arch_dir rtl core alu.sv] \
+    [file join $arch_dir .. common rtl register_file.sv] \
+    [file join $arch_dir .. common rtl immediate_generator.sv] \
+    [file join $arch_dir .. common rtl alu.sv] \
     [file join $arch_dir rtl core branch_unit.sv] \
     [file join $arch_dir rtl core next_pc_logic.sv] \
     [file join $arch_dir rtl core load_store_unit.sv] \

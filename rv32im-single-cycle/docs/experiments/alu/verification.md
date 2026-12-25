@@ -14,16 +14,16 @@ ADD 和 SUB 保留低 XLEN 位；有符号及无符号比较分别按二补码�
 
 新增 alu_op_pkg 定义共享控制编码。ALU_ADD/SUB/AND/OR/XOR/SLL/SRL/SRA/SLT/SLTU 分别为十六进制 0/8/7/6/4/1/5/D/2/3，低三位与对应 RV32I funct3 一致，后续 Decoder 在校验操作码和功能位后直接复用这些常量。保留选择值输出零。
 
-- [ALU RTL](../../../rtl/core/alu.sv)
-- [共享 ALU 控制编码](../../../rtl/core/alu_op_pkg.sv)
+- [ALU RTL](../../../../common/rtl/alu.sv)
+- [共享 ALU 控制编码](../../../../common/rtl/alu_op_pkg.sv)
 - [设计规范](../../specifications/alu.md)
 - [自检式 Testbench](../../../verification/tb/alu_tb.sv)
 - [v0.1 单周期数据通路](../../architecture/RV32IM_Single_Cycle_Datapath_v0.1.png)
 
 | 文件（相对 rv32im-single-cycle/） | 内容 |
 |---|---|
-| rtl/core/alu_op_pkg.sv | 共享 ALU 操作选择编码 |
-| rtl/core/alu.sv | 参数化整数算术逻辑单元 |
+| ../common/rtl/alu_op_pkg.sv | 共享 ALU 操作选择编码 |
+| ../common/rtl/alu.sv | 参数化整数算术逻辑单元 |
 | verification/tb/alu_tb.sv | 四种位宽、1534 项自检 |
 | scripts/run_alu_tb.sh | Icarus 编译、功能仿真及 VCD |
 | scripts/run_alu_xsim.sh、alu_wave.tcl | XSim 自检及 WDB/WCFG |
