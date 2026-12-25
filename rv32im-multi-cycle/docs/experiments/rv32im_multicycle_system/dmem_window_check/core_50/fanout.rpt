@@ -1,0 +1,36 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 25 11:53:59 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_high_fanout_nets -max_nets 15 -file fanout.rpt
+| Design       : rv32im_multicycle_core
+| Device       : xc7z020
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++------------------------------------+--------+-------------+
+| Net Name                           | Fanout | Driver Type |
++------------------------------------+--------+-------------+
+| gen_m.mdu/mul/SR[0]                |    275 | LUT1        |
+| controller/b_reg[4]_2[1]           |    113 | LUT6        |
+| controller/b_reg[4]_2[0]           |    109 | LUT6        |
+| dp/rf/b_reg[2][0]                  |    108 | LUT4        |
+| dp/Q[7]                            |    103 | FDRE        |
+| dp/pc_reg/fault_info_reg[fault][0] |    102 | LUT5        |
+| dp/Q[10]                           |    102 | FDRE        |
+| dp/Q[9]                            |    102 | FDRE        |
+| dp/Q[11]                           |    101 | FDRE        |
+| dp/Q[8]                            |    101 | FDRE        |
+| controller/ctrl[alu_op][0]         |     99 | LUT6        |
+| controller/alu_b[0]                |     98 | LUT6        |
+| dp/rf/p_0_in                       |     88 | LUT6        |
+| dp/Q[13]                           |     84 | FDRE        |
+| rst_n                              |     83 | PORT        |
++------------------------------------+--------+-------------+
+
+

@@ -1,0 +1,42 @@
+#-----------------------------------------------------------
+# xsim v2024.1.1 (64-bit)
+# SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+# IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+# SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+# Start of session at: Fri Dec 25 12:10:55 2026
+# Process ID: 787848
+# Current directory: /home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/build/fault_capture/run.PJPa9b4s
+# Command line: xsim -mode tcl -source {xsim.dir/lockstep/xsim_script.tcl}
+# Log file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/build/fault_capture/run.PJPa9b4s/xsim.log
+# Journal file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/build/fault_capture/run.PJPa9b4s/xsim.jou
+# Running On        :shane-Alienware-16X-Aurora-AC16251
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.5 LTS
+# Processor Detail  :Intel(R) Core(TM) Ultra 9 275HX
+# CPU Frequency     :2678.944 MHz
+# CPU Physical cores:24
+# CPU Logical cores :24
+# Host memory       :33073 MB
+# Swap memory       :8192 MB
+# Total Virtual     :41266 MB
+# Available Virtual :28024 MB
+#-----------------------------------------------------------
+source xsim.dir/lockstep/xsim_script.tcl
+# xsim {lockstep} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+LOCKSTEP runs=6000 cycles=92213 commits=7903
+  cause 0: 115
+  cause 1: 3000
+  cause 2: 605
+  cause 3: 685
+  cause 4: 471
+  cause 5: 354
+  cause 6: 260
+  cause 7: 274
+  cause 8: 127
+  cause 9: 109
+PASS: lockstep
+$finish called at time : 1042131 ns : File "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/docs/experiments/rv32im_multicycle_system/fault_capture/equivalence/lockstep_tb.sv" Line 96
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Dec 25 12:10:58 2026...

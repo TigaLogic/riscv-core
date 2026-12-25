@@ -8,8 +8,8 @@ run_dir="$(mktemp -d "$arch_dir/build/immediate_generator/xsim/run.XXXXXXXX")"
 cd "$run_dir"
 echo "XSim output: $run_dir"
 
-xvlog -sv "$arch_dir/rtl/core/imm_sel_pkg.sv" \
-    "$arch_dir/rtl/core/immediate_generator.sv" \
+xvlog -sv "$arch_dir/../common/rtl/imm_sel_pkg.sv" \
+    "$arch_dir/../common/rtl/immediate_generator.sv" \
     "$arch_dir/verification/tb/immediate_generator_tb.sv" -log xvlog.log
 xelab immediate_generator_tb -debug typical -s immediate_generator_tb_sim -log xelab.log
 xsim immediate_generator_tb_sim -tclbatch "$arch_dir/scripts/immgen_wave.tcl" \

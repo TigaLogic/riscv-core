@@ -8,7 +8,7 @@ run_dir="$(mktemp -d "$arch_dir/build/register_file/xsim/run.XXXXXXXX")"
 cd "$run_dir"
 echo "XSim output: $run_dir"
 
-xvlog -sv "$arch_dir/rtl/core/register_file.sv" \
+xvlog -sv "$arch_dir/../common/rtl/register_file.sv" \
     "$arch_dir/verification/tb/register_file_tb.sv" -log xvlog.log
 xelab register_file_tb -debug typical -s register_file_tb_sim -log xelab.log
 xsim register_file_tb_sim -tclbatch "$arch_dir/scripts/rf_wave.tcl" \

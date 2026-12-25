@@ -1,0 +1,62 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 25 12:21:16 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_clocks -file clocks.rpt
+| Design       : pynq_z2_multicycle_top
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Report
+
+
+Attributes
+  P: Propagated
+  G: Generated
+  A: Auto-derived
+  R: Renamed
+  V: Virtual
+  I: Inverted
+  S: Pin phase-shifted with Latency mode
+
+Clock                                Period(ns)  Waveform(ns)    Attributes  Sources
+sysclk                               8.000       {0.000 4.000}   P           {sysclk}
+clk_out1_pynq_z2_multicycle_clk_wiz  20.000      {0.000 10.000}  P,G,A       {clocking_unit/inst/mmcm_adv_inst/CLKOUT0}
+clkfbout_pynq_z2_multicycle_clk_wiz  8.000       {0.000 4.000}   P,G,A       {clocking_unit/inst/mmcm_adv_inst/CLKFBOUT}
+
+
+====================================================
+Generated Clocks
+====================================================
+
+Generated Clock     : clk_out1_pynq_z2_multicycle_clk_wiz
+Master Source       : clocking_unit/inst/mmcm_adv_inst/CLKIN1
+Master Clock        : sysclk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 6.000 12.000}
+Generated Sources   : {clocking_unit/inst/mmcm_adv_inst/CLKOUT0}
+
+Generated Clock     : clkfbout_pynq_z2_multicycle_clk_wiz
+Master Source       : clocking_unit/inst/mmcm_adv_inst/CLKIN1
+Master Clock        : sysclk
+Multiply By         : 1
+Generated Sources   : {clocking_unit/inst/mmcm_adv_inst/CLKFBOUT}
+
+
+
+====================================================
+User Uncertainty
+====================================================
+
+
+
+====================================================
+User Jitter
+====================================================
+
+Clock   Jitter(ns)
+sysclk  0.080
+

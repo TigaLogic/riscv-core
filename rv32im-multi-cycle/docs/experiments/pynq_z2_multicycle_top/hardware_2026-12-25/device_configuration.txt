@@ -1,0 +1,13 @@
+Selected lines from device_after.rpt (rv32im-multi-cycle/build/pynq_z2/programming/run.cXD1T0bT)
+PART                                                                string        true       xc7z020
+IDCODE                                                              string        true       00100011011100100111000010010011
+PROGRAM.FILE                                                        string        false      /home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/build/pynq_z2/implementation/run.50MHz.vgFqXBfj/pynq_z2_multicycle_top.bit
+PARTIAL_PROBES.FILES                                                string*       false      
+REGISTER.CONFIG_STATUS.BIT00_CRC_ERROR                              string        true       0
+REGISTER.CONFIG_STATUS.BIT04_END_OF_STARTUP_(EOS)_STATUS            string        true       1
+REGISTER.CONFIG_STATUS.BIT05_GTS_CFG_B_STATUS                       string        true       1
+REGISTER.CONFIG_STATUS.BIT06_GWE_STATUS                             string        true       1
+REGISTER.CONFIG_STATUS.BIT12_INIT_B_PIN                             string        true       1
+REGISTER.CONFIG_STATUS.BIT14_DONE_PIN                               string        true       1
+REGISTER.CONFIG_STATUS.BIT15_IDCODE_ERROR                           string        true       0
+REGISTER.IR.BIT5_DONE                                               string        true       1

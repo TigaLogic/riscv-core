@@ -6,7 +6,7 @@ The immediate generator implements the ImmGen block in RV32IM Single-Cycle Archi
 
 ## Interface
 
-Module: `rtl/core/immediate_generator.sv`.
+Module: `../common/rtl/immediate_generator.sv`.
 
 | Name | Direction / type | Description |
 |---|---|---|
@@ -18,7 +18,7 @@ The output is combinational. There are no clock, reset, enable or state register
 
 ## Shared decoder control encoding
 
-The v0.1 architecture names imm_sel without specifying its numerical encoding. This implementation establishes the following three-bit control encoding in `rtl/core/imm_sel_pkg.sv`. The immediate generator and its testbench import the package; the future decoder must import the same constants.
+The v0.1 architecture names imm_sel without specifying its numerical encoding. This implementation establishes the following three-bit control encoding in `../common/rtl/imm_sel_pkg.sv`. The immediate generator and its testbench import the package; the future decoder must import the same constants.
 
 | Symbol | Encoding | Selected immediate |
 |---|---|---|

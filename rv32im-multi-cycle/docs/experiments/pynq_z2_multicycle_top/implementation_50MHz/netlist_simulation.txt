@@ -1,0 +1,19 @@
+
+****** xsim v2024.1.1 (64-bit)
+  **** SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+  **** IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+  **** SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+  **** Start of session at: Fri Dec 25 12:21:41 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/netlist/xsim_script.tcl
+# xsim {netlist} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+CHECK: power-up self-test (LED=1010)
+CHECK: self-test after button restart (LED=1010)
+PASS: routed netlist board self-test
+$finish called at time : 88136100 ps : File "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/verification/tb/pynq_z2_multicycle_netlist_tb.sv" Line 26
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Dec 25 12:21:45 2026...

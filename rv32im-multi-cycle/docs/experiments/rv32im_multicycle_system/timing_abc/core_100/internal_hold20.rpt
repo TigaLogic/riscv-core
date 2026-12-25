@@ -1,0 +1,911 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 25 11:26:09 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -delay_type min -max_paths 20 -nworst 1 -from [all_registers] -to [all_registers] -input_pins -file internal_hold20.rpt
+| Design       : rv32im_multicycle_core
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.057ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/sum_lo_reg[13]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/product_reg[13]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.326ns  (logic 0.148ns (45.395%)  route 0.178ns (54.605%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.262ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.824ns
+    Source Clock Delay      (SCD):    0.562ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.562     0.562    gen_m.mdu/mul/clk
+    SLICE_X36Y48         FDRE                                         r  gen_m.mdu/mul/sum_lo_reg[13]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X36Y48         FDRE (Prop_fdre_C_Q)         0.148     0.710 r  gen_m.mdu/mul/sum_lo_reg[13]/Q
+                         net (fo=1, routed)           0.178     0.888    gen_m.mdu/mul/sum_lo[13]
+    SLICE_X36Y51         FDRE                                         r  gen_m.mdu/mul/product_reg[13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.824     0.824    gen_m.mdu/mul/clk
+    SLICE_X36Y51         FDRE                                         r  gen_m.mdu/mul/product_reg[13]/C
+                         clock pessimism              0.000     0.824    
+    SLICE_X36Y51         FDRE (Hold_fdre_C_D)         0.007     0.831    gen_m.mdu/mul/product_reg[13]
+  -------------------------------------------------------------------
+                         required time                         -0.831    
+                         arrival time                           0.888    
+  -------------------------------------------------------------------
+                         slack                                  0.057    
+
+Slack (MET) :             0.090ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/product_reg[23]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/result_reg[23]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.459ns  (logic 0.190ns (41.427%)  route 0.269ns (58.573%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.262ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.823ns
+    Source Clock Delay      (SCD):    0.561ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.561     0.561    gen_m.mdu/mul/clk
+    SLICE_X37Y45         FDRE                                         r  gen_m.mdu/mul/product_reg[23]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y45         FDRE (Prop_fdre_C_Q)         0.141     0.702 r  gen_m.mdu/mul/product_reg[23]/Q
+                         net (fo=1, routed)           0.269     0.971    gen_m.mdu/mul/product[23]
+    SLICE_X39Y53                                                      r  gen_m.mdu/mul/result[23]_i_1/I2
+    SLICE_X39Y53         LUT3 (Prop_lut3_I2_O)        0.049     1.020 r  gen_m.mdu/mul/result[23]_i_1/O
+                         net (fo=1, routed)           0.000     1.020    gen_m.mdu/mul/result[23]_i_1_n_0
+    SLICE_X39Y53         FDRE                                         r  gen_m.mdu/mul/result_reg[23]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.823     0.823    gen_m.mdu/mul/clk
+    SLICE_X39Y53         FDRE                                         r  gen_m.mdu/mul/result_reg[23]/C
+                         clock pessimism              0.000     0.823    
+    SLICE_X39Y53         FDRE (Hold_fdre_C_D)         0.107     0.930    gen_m.mdu/mul/result_reg[23]
+  -------------------------------------------------------------------
+                         required time                         -0.930    
+                         arrival time                           1.020    
+  -------------------------------------------------------------------
+                         slack                                  0.090    
+
+Slack (MET) :             0.094ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/sum_hi_reg[38]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/product_reg[40]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.461ns  (logic 0.378ns (82.032%)  route 0.083ns (17.968%))
+  Logic Levels:           3  (CARRY4=2 LUT2=1)
+  Clock Path Skew:        0.262ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.824ns
+    Source Clock Delay      (SCD):    0.562ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.562     0.562    gen_m.mdu/mul/clk
+    SLICE_X36Y49         FDRE                                         r  gen_m.mdu/mul/sum_hi_reg[38]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X36Y49         FDRE (Prop_fdre_C_Q)         0.164     0.726 r  gen_m.mdu/mul/sum_hi_reg[38]/Q
+                         net (fo=1, routed)           0.082     0.808    gen_m.mdu/mul/sum_hi[38]
+    SLICE_X37Y49                                                      r  gen_m.mdu/mul/product[39]_i_3/I1
+    SLICE_X37Y49         LUT2 (Prop_lut2_I1_O)        0.045     0.853 r  gen_m.mdu/mul/product[39]_i_3/O
+                         net (fo=1, routed)           0.000     0.853    gen_m.mdu/mul/product[39]_i_3_n_0
+    SLICE_X37Y49                                                      r  gen_m.mdu/mul/product_reg[39]_i_1/S[2]
+    SLICE_X37Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.115     0.968 r  gen_m.mdu/mul/product_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     0.969    gen_m.mdu/mul/product_reg[39]_i_1_n_0
+    SLICE_X37Y50                                                      r  gen_m.mdu/mul/product_reg[43]_i_1/CI
+    SLICE_X37Y50         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.054     1.023 r  gen_m.mdu/mul/product_reg[43]_i_1/O[0]
+                         net (fo=1, routed)           0.000     1.023    gen_m.mdu/mul/product_reg[43]_i_1_n_7
+    SLICE_X37Y50         FDRE                                         r  gen_m.mdu/mul/product_reg[40]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.824     0.824    gen_m.mdu/mul/clk
+    SLICE_X37Y50         FDRE                                         r  gen_m.mdu/mul/product_reg[40]/C
+                         clock pessimism              0.000     0.824    
+    SLICE_X37Y50         FDRE (Hold_fdre_C_D)         0.105     0.929    gen_m.mdu/mul/product_reg[40]
+  -------------------------------------------------------------------
+                         required time                         -0.929    
+                         arrival time                           1.023    
+  -------------------------------------------------------------------
+                         slack                                  0.094    
+
+Slack (MET) :             0.099ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/product_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/result_reg[20]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.453ns  (logic 0.186ns (41.092%)  route 0.267ns (58.908%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.262ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.823ns
+    Source Clock Delay      (SCD):    0.561ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.561     0.561    gen_m.mdu/mul/clk
+    SLICE_X37Y45         FDRE                                         r  gen_m.mdu/mul/product_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y45         FDRE (Prop_fdre_C_Q)         0.141     0.702 r  gen_m.mdu/mul/product_reg[20]/Q
+                         net (fo=1, routed)           0.267     0.969    gen_m.mdu/mul/product[20]
+    SLICE_X39Y53                                                      r  gen_m.mdu/mul/result[20]_i_1/I2
+    SLICE_X39Y53         LUT3 (Prop_lut3_I2_O)        0.045     1.014 r  gen_m.mdu/mul/result[20]_i_1/O
+                         net (fo=1, routed)           0.000     1.014    gen_m.mdu/mul/result[20]_i_1_n_0
+    SLICE_X39Y53         FDRE                                         r  gen_m.mdu/mul/result_reg[20]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.823     0.823    gen_m.mdu/mul/clk
+    SLICE_X39Y53         FDRE                                         r  gen_m.mdu/mul/result_reg[20]/C
+                         clock pessimism              0.000     0.823    
+    SLICE_X39Y53         FDRE (Hold_fdre_C_D)         0.092     0.915    gen_m.mdu/mul/result_reg[20]
+  -------------------------------------------------------------------
+                         required time                         -0.915    
+                         arrival time                           1.014    
+  -------------------------------------------------------------------
+                         slack                                  0.099    
+
+Slack (MET) :             0.099ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/product_reg[16]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/result_reg[16]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.453ns  (logic 0.186ns (41.038%)  route 0.267ns (58.962%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.263ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.824ns
+    Source Clock Delay      (SCD):    0.561ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.561     0.561    gen_m.mdu/mul/clk
+    SLICE_X37Y44         FDRE                                         r  gen_m.mdu/mul/product_reg[16]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y44         FDRE (Prop_fdre_C_Q)         0.141     0.702 r  gen_m.mdu/mul/product_reg[16]/Q
+                         net (fo=1, routed)           0.267     0.969    gen_m.mdu/mul/product[16]
+    SLICE_X39Y52                                                      r  gen_m.mdu/mul/result[16]_i_1/I2
+    SLICE_X39Y52         LUT3 (Prop_lut3_I2_O)        0.045     1.014 r  gen_m.mdu/mul/result[16]_i_1/O
+                         net (fo=1, routed)           0.000     1.014    gen_m.mdu/mul/result[16]_i_1_n_0
+    SLICE_X39Y52         FDRE                                         r  gen_m.mdu/mul/result_reg[16]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.824     0.824    gen_m.mdu/mul/clk
+    SLICE_X39Y52         FDRE                                         r  gen_m.mdu/mul/result_reg[16]/C
+                         clock pessimism              0.000     0.824    
+    SLICE_X39Y52         FDRE (Hold_fdre_C_D)         0.091     0.915    gen_m.mdu/mul/result_reg[16]
+  -------------------------------------------------------------------
+                         required time                         -0.915    
+                         arrival time                           1.014    
+  -------------------------------------------------------------------
+                         slack                                  0.099    
+
+Slack (MET) :             0.105ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/sum_hi_reg[38]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/product_reg[42]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.472ns  (logic 0.389ns (82.451%)  route 0.083ns (17.549%))
+  Logic Levels:           3  (CARRY4=2 LUT2=1)
+  Clock Path Skew:        0.262ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.824ns
+    Source Clock Delay      (SCD):    0.562ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.562     0.562    gen_m.mdu/mul/clk
+    SLICE_X36Y49         FDRE                                         r  gen_m.mdu/mul/sum_hi_reg[38]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X36Y49         FDRE (Prop_fdre_C_Q)         0.164     0.726 r  gen_m.mdu/mul/sum_hi_reg[38]/Q
+                         net (fo=1, routed)           0.082     0.808    gen_m.mdu/mul/sum_hi[38]
+    SLICE_X37Y49                                                      r  gen_m.mdu/mul/product[39]_i_3/I1
+    SLICE_X37Y49         LUT2 (Prop_lut2_I1_O)        0.045     0.853 r  gen_m.mdu/mul/product[39]_i_3/O
+                         net (fo=1, routed)           0.000     0.853    gen_m.mdu/mul/product[39]_i_3_n_0
+    SLICE_X37Y49                                                      r  gen_m.mdu/mul/product_reg[39]_i_1/S[2]
+    SLICE_X37Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.115     0.968 r  gen_m.mdu/mul/product_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     0.969    gen_m.mdu/mul/product_reg[39]_i_1_n_0
+    SLICE_X37Y50                                                      r  gen_m.mdu/mul/product_reg[43]_i_1/CI
+    SLICE_X37Y50         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.065     1.034 r  gen_m.mdu/mul/product_reg[43]_i_1/O[2]
+                         net (fo=1, routed)           0.000     1.034    gen_m.mdu/mul/product_reg[43]_i_1_n_5
+    SLICE_X37Y50         FDRE                                         r  gen_m.mdu/mul/product_reg[42]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.824     0.824    gen_m.mdu/mul/clk
+    SLICE_X37Y50         FDRE                                         r  gen_m.mdu/mul/product_reg[42]/C
+                         clock pessimism              0.000     0.824    
+    SLICE_X37Y50         FDRE (Hold_fdre_C_D)         0.105     0.929    gen_m.mdu/mul/product_reg[42]
+  -------------------------------------------------------------------
+                         required time                         -0.929    
+                         arrival time                           1.034    
+  -------------------------------------------------------------------
+                         slack                                  0.105    
+
+Slack (MET) :             0.117ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/lh_reg/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/sum_hi_reg[37]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.434ns  (logic 0.236ns (54.413%)  route 0.198ns (45.587%))
+  Logic Levels:           2  (CARRY4=1 LUT2=1)
+  Clock Path Skew:        0.182ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.829ns
+    Source Clock Delay      (SCD):    0.647ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.647     0.647    gen_m.mdu/mul/clk
+    DSP48_X2Y21          DSP48E1                                      r  gen_m.mdu/mul/lh_reg/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X2Y21          DSP48E1 (Prop_dsp48e1_CLK_P[21])
+                                                      0.126     0.773 r  gen_m.mdu/mul/lh_reg/P[21]
+                         net (fo=2, routed)           0.198     0.970    gen_m.mdu/mul/lh_reg_n_84
+    SLICE_X36Y49                                                      r  gen_m.mdu/mul/sum_hi[38]_i_3/I0
+    SLICE_X36Y49         LUT2 (Prop_lut2_I0_O)        0.045     1.015 r  gen_m.mdu/mul/sum_hi[38]_i_3/O
+                         net (fo=1, routed)           0.000     1.015    gen_m.mdu/mul/sum_hi[38]_i_3_n_0
+    SLICE_X36Y49                                                      r  gen_m.mdu/mul/sum_hi_reg[38]_i_1/S[2]
+    SLICE_X36Y49         CARRY4 (Prop_carry4_S[2]_O[2])
+                                                      0.065     1.080 r  gen_m.mdu/mul/sum_hi_reg[38]_i_1/O[2]
+                         net (fo=1, routed)           0.000     1.080    gen_m.mdu/mul/sum_hi_reg[38]_i_1_n_5
+    SLICE_X36Y49         FDRE                                         r  gen_m.mdu/mul/sum_hi_reg[37]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.829     0.829    gen_m.mdu/mul/clk
+    SLICE_X36Y49         FDRE                                         r  gen_m.mdu/mul/sum_hi_reg[37]/C
+                         clock pessimism              0.000     0.829    
+    SLICE_X36Y49         FDRE (Hold_fdre_C_D)         0.134     0.963    gen_m.mdu/mul/sum_hi_reg[37]
+  -------------------------------------------------------------------
+                         required time                         -0.963    
+                         arrival time                           1.080    
+  -------------------------------------------------------------------
+                         slack                                  0.117    
+
+Slack (MET) :             0.122ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/result_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/held_result_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.505ns  (logic 0.247ns (48.954%)  route 0.258ns (51.046%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.262ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.824ns
+    Source Clock Delay      (SCD):    0.562ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.562     0.562    gen_m.mdu/mul/clk
+    SLICE_X38Y49         FDRE                                         r  gen_m.mdu/mul/result_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y49         FDRE (Prop_fdre_C_Q)         0.148     0.710 r  gen_m.mdu/mul/result_reg[3]/Q
+                         net (fo=1, routed)           0.258     0.968    gen_m.mdu/div_unit/held_result_reg[31][3]
+    SLICE_X38Y52                                                      r  gen_m.mdu/div_unit/held_result[3]_i_1/I1
+    SLICE_X38Y52         LUT6 (Prop_lut6_I1_O)        0.099     1.067 r  gen_m.mdu/div_unit/held_result[3]_i_1/O
+                         net (fo=2, routed)           0.000     1.067    gen_m.mdu/result_reg[31][3]
+    SLICE_X38Y52         FDRE                                         r  gen_m.mdu/held_result_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.824     0.824    gen_m.mdu/clk
+    SLICE_X38Y52         FDRE                                         r  gen_m.mdu/held_result_reg[3]/C
+                         clock pessimism              0.000     0.824    
+    SLICE_X38Y52         FDRE (Hold_fdre_C_D)         0.121     0.945    gen_m.mdu/held_result_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -0.945    
+                         arrival time                           1.067    
+  -------------------------------------------------------------------
+                         slack                                  0.122    
+
+Slack (MET) :             0.122ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/product_reg[31]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/result_reg[31]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.491ns  (logic 0.190ns (38.690%)  route 0.301ns (61.310%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.262ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.824ns
+    Source Clock Delay      (SCD):    0.562ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.562     0.562    gen_m.mdu/mul/clk
+    SLICE_X37Y47         FDRE                                         r  gen_m.mdu/mul/product_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y47         FDRE (Prop_fdre_C_Q)         0.141     0.703 r  gen_m.mdu/mul/product_reg[31]/Q
+                         net (fo=1, routed)           0.301     1.004    gen_m.mdu/mul/product[31]
+    SLICE_X35Y55                                                      r  gen_m.mdu/mul/result[31]_i_1/I2
+    SLICE_X35Y55         LUT3 (Prop_lut3_I2_O)        0.049     1.053 r  gen_m.mdu/mul/result[31]_i_1/O
+                         net (fo=1, routed)           0.000     1.053    gen_m.mdu/mul/result[31]_i_1_n_0
+    SLICE_X35Y55         FDRE                                         r  gen_m.mdu/mul/result_reg[31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.824     0.824    gen_m.mdu/mul/clk
+    SLICE_X35Y55         FDRE                                         r  gen_m.mdu/mul/result_reg[31]/C
+                         clock pessimism              0.000     0.824    
+    SLICE_X35Y55         FDRE (Hold_fdre_C_D)         0.107     0.931    gen_m.mdu/mul/result_reg[31]
+  -------------------------------------------------------------------
+                         required time                         -0.931    
+                         arrival time                           1.053    
+  -------------------------------------------------------------------
+                         slack                                  0.122    
+
+Slack (MET) :             0.123ns  (arrival time - required time)
+  Source:                 dp/pc_reg/pc_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            fault_info_reg[fault_pc][20]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.469ns  (logic 0.186ns (39.644%)  route 0.283ns (60.356%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.255ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.813ns
+    Source Clock Delay      (SCD):    0.553ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.553     0.553    dp/pc_reg/clk
+    SLICE_X49Y59         FDRE                                         r  dp/pc_reg/pc_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X49Y59         FDRE (Prop_fdre_C_Q)         0.141     0.694 r  dp/pc_reg/pc_reg[20]/Q
+                         net (fo=6, routed)           0.283     0.977    dp/pc_reg/pc_reg[31]_0[20]
+    SLICE_X51Y65                                                      r  dp/pc_reg/fault_info[fault_pc][20]_i_1/I2
+    SLICE_X51Y65         LUT3 (Prop_lut3_I2_O)        0.045     1.022 r  dp/pc_reg/fault_info[fault_pc][20]_i_1/O
+                         net (fo=1, routed)           0.000     1.022    p_0_out[20]
+    SLICE_X51Y65         FDRE                                         r  fault_info_reg[fault_pc][20]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.813     0.813    clk
+    SLICE_X51Y65         FDRE                                         r  fault_info_reg[fault_pc][20]/C
+                         clock pessimism             -0.005     0.808    
+    SLICE_X51Y65         FDRE (Hold_fdre_C_D)         0.091     0.899    fault_info_reg[fault_pc][20]
+  -------------------------------------------------------------------
+                         required time                         -0.899    
+                         arrival time                           1.022    
+  -------------------------------------------------------------------
+                         slack                                  0.123    
+
+Slack (MET) :             0.128ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/product_reg[25]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/result_reg[25]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.521ns  (logic 0.189ns (36.267%)  route 0.332ns (63.733%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.262ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.823ns
+    Source Clock Delay      (SCD):    0.561ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.561     0.561    gen_m.mdu/mul/clk
+    SLICE_X37Y46         FDRE                                         r  gen_m.mdu/mul/product_reg[25]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y46         FDRE (Prop_fdre_C_Q)         0.141     0.702 r  gen_m.mdu/mul/product_reg[25]/Q
+                         net (fo=1, routed)           0.332     1.034    gen_m.mdu/mul/product[25]
+    SLICE_X38Y55                                                      r  gen_m.mdu/mul/result[25]_i_1/I2
+    SLICE_X38Y55         LUT3 (Prop_lut3_I2_O)        0.048     1.082 r  gen_m.mdu/mul/result[25]_i_1/O
+                         net (fo=1, routed)           0.000     1.082    gen_m.mdu/mul/result[25]_i_1_n_0
+    SLICE_X38Y55         FDRE                                         r  gen_m.mdu/mul/result_reg[25]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.823     0.823    gen_m.mdu/mul/clk
+    SLICE_X38Y55         FDRE                                         r  gen_m.mdu/mul/result_reg[25]/C
+                         clock pessimism              0.000     0.823    
+    SLICE_X38Y55         FDRE (Hold_fdre_C_D)         0.131     0.954    gen_m.mdu/mul/result_reg[25]
+  -------------------------------------------------------------------
+                         required time                         -0.954    
+                         arrival time                           1.082    
+  -------------------------------------------------------------------
+                         slack                                  0.128    
+
+Slack (MET) :             0.130ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/sum_hi_reg[38]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/product_reg[41]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.497ns  (logic 0.414ns (83.334%)  route 0.083ns (16.666%))
+  Logic Levels:           3  (CARRY4=2 LUT2=1)
+  Clock Path Skew:        0.262ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.824ns
+    Source Clock Delay      (SCD):    0.562ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.562     0.562    gen_m.mdu/mul/clk
+    SLICE_X36Y49         FDRE                                         r  gen_m.mdu/mul/sum_hi_reg[38]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X36Y49         FDRE (Prop_fdre_C_Q)         0.164     0.726 r  gen_m.mdu/mul/sum_hi_reg[38]/Q
+                         net (fo=1, routed)           0.082     0.808    gen_m.mdu/mul/sum_hi[38]
+    SLICE_X37Y49                                                      r  gen_m.mdu/mul/product[39]_i_3/I1
+    SLICE_X37Y49         LUT2 (Prop_lut2_I1_O)        0.045     0.853 r  gen_m.mdu/mul/product[39]_i_3/O
+                         net (fo=1, routed)           0.000     0.853    gen_m.mdu/mul/product[39]_i_3_n_0
+    SLICE_X37Y49                                                      r  gen_m.mdu/mul/product_reg[39]_i_1/S[2]
+    SLICE_X37Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.115     0.968 r  gen_m.mdu/mul/product_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     0.969    gen_m.mdu/mul/product_reg[39]_i_1_n_0
+    SLICE_X37Y50                                                      r  gen_m.mdu/mul/product_reg[43]_i_1/CI
+    SLICE_X37Y50         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.090     1.059 r  gen_m.mdu/mul/product_reg[43]_i_1/O[1]
+                         net (fo=1, routed)           0.000     1.059    gen_m.mdu/mul/product_reg[43]_i_1_n_6
+    SLICE_X37Y50         FDRE                                         r  gen_m.mdu/mul/product_reg[41]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.824     0.824    gen_m.mdu/mul/clk
+    SLICE_X37Y50         FDRE                                         r  gen_m.mdu/mul/product_reg[41]/C
+                         clock pessimism              0.000     0.824    
+    SLICE_X37Y50         FDRE (Hold_fdre_C_D)         0.105     0.929    gen_m.mdu/mul/product_reg[41]
+  -------------------------------------------------------------------
+                         required time                         -0.929    
+                         arrival time                           1.059    
+  -------------------------------------------------------------------
+                         slack                                  0.130    
+
+Slack (MET) :             0.130ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/sum_hi_reg[38]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/product_reg[43]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.497ns  (logic 0.414ns (83.334%)  route 0.083ns (16.666%))
+  Logic Levels:           3  (CARRY4=2 LUT2=1)
+  Clock Path Skew:        0.262ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.824ns
+    Source Clock Delay      (SCD):    0.562ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.562     0.562    gen_m.mdu/mul/clk
+    SLICE_X36Y49         FDRE                                         r  gen_m.mdu/mul/sum_hi_reg[38]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X36Y49         FDRE (Prop_fdre_C_Q)         0.164     0.726 r  gen_m.mdu/mul/sum_hi_reg[38]/Q
+                         net (fo=1, routed)           0.082     0.808    gen_m.mdu/mul/sum_hi[38]
+    SLICE_X37Y49                                                      r  gen_m.mdu/mul/product[39]_i_3/I1
+    SLICE_X37Y49         LUT2 (Prop_lut2_I1_O)        0.045     0.853 r  gen_m.mdu/mul/product[39]_i_3/O
+                         net (fo=1, routed)           0.000     0.853    gen_m.mdu/mul/product[39]_i_3_n_0
+    SLICE_X37Y49                                                      r  gen_m.mdu/mul/product_reg[39]_i_1/S[2]
+    SLICE_X37Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.115     0.968 r  gen_m.mdu/mul/product_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     0.969    gen_m.mdu/mul/product_reg[39]_i_1_n_0
+    SLICE_X37Y50                                                      r  gen_m.mdu/mul/product_reg[43]_i_1/CI
+    SLICE_X37Y50         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.090     1.059 r  gen_m.mdu/mul/product_reg[43]_i_1/O[3]
+                         net (fo=1, routed)           0.000     1.059    gen_m.mdu/mul/product_reg[43]_i_1_n_4
+    SLICE_X37Y50         FDRE                                         r  gen_m.mdu/mul/product_reg[43]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.824     0.824    gen_m.mdu/mul/clk
+    SLICE_X37Y50         FDRE                                         r  gen_m.mdu/mul/product_reg[43]/C
+                         clock pessimism              0.000     0.824    
+    SLICE_X37Y50         FDRE (Hold_fdre_C_D)         0.105     0.929    gen_m.mdu/mul/product_reg[43]
+  -------------------------------------------------------------------
+                         required time                         -0.929    
+                         arrival time                           1.059    
+  -------------------------------------------------------------------
+                         slack                                  0.130    
+
+Slack (MET) :             0.133ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/sum_hi_reg[38]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/product_reg[44]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.500ns  (logic 0.417ns (83.434%)  route 0.083ns (16.566%))
+  Logic Levels:           4  (CARRY4=3 LUT2=1)
+  Clock Path Skew:        0.262ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.824ns
+    Source Clock Delay      (SCD):    0.562ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.562     0.562    gen_m.mdu/mul/clk
+    SLICE_X36Y49         FDRE                                         r  gen_m.mdu/mul/sum_hi_reg[38]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X36Y49         FDRE (Prop_fdre_C_Q)         0.164     0.726 r  gen_m.mdu/mul/sum_hi_reg[38]/Q
+                         net (fo=1, routed)           0.082     0.808    gen_m.mdu/mul/sum_hi[38]
+    SLICE_X37Y49                                                      r  gen_m.mdu/mul/product[39]_i_3/I1
+    SLICE_X37Y49         LUT2 (Prop_lut2_I1_O)        0.045     0.853 r  gen_m.mdu/mul/product[39]_i_3/O
+                         net (fo=1, routed)           0.000     0.853    gen_m.mdu/mul/product[39]_i_3_n_0
+    SLICE_X37Y49                                                      r  gen_m.mdu/mul/product_reg[39]_i_1/S[2]
+    SLICE_X37Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.115     0.968 r  gen_m.mdu/mul/product_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     0.969    gen_m.mdu/mul/product_reg[39]_i_1_n_0
+    SLICE_X37Y50                                                      r  gen_m.mdu/mul/product_reg[43]_i_1/CI
+    SLICE_X37Y50         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.039     1.008 r  gen_m.mdu/mul/product_reg[43]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     1.008    gen_m.mdu/mul/product_reg[43]_i_1_n_0
+    SLICE_X37Y51                                                      r  gen_m.mdu/mul/product_reg[47]_i_1/CI
+    SLICE_X37Y51         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.054     1.062 r  gen_m.mdu/mul/product_reg[47]_i_1/O[0]
+                         net (fo=1, routed)           0.000     1.062    gen_m.mdu/mul/product_reg[47]_i_1_n_7
+    SLICE_X37Y51         FDRE                                         r  gen_m.mdu/mul/product_reg[44]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.824     0.824    gen_m.mdu/mul/clk
+    SLICE_X37Y51         FDRE                                         r  gen_m.mdu/mul/product_reg[44]/C
+                         clock pessimism              0.000     0.824    
+    SLICE_X37Y51         FDRE (Hold_fdre_C_D)         0.105     0.929    gen_m.mdu/mul/product_reg[44]
+  -------------------------------------------------------------------
+                         required time                         -0.929    
+                         arrival time                           1.062    
+  -------------------------------------------------------------------
+                         slack                                  0.133    
+
+Slack (MET) :             0.136ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/product_reg[17]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/result_reg[17]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.506ns  (logic 0.187ns (36.983%)  route 0.319ns (63.017%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.263ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.824ns
+    Source Clock Delay      (SCD):    0.561ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.561     0.561    gen_m.mdu/mul/clk
+    SLICE_X37Y44         FDRE                                         r  gen_m.mdu/mul/product_reg[17]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y44         FDRE (Prop_fdre_C_Q)         0.141     0.702 r  gen_m.mdu/mul/product_reg[17]/Q
+                         net (fo=1, routed)           0.319     1.021    gen_m.mdu/mul/product[17]
+    SLICE_X39Y52                                                      r  gen_m.mdu/mul/result[17]_i_1/I2
+    SLICE_X39Y52         LUT3 (Prop_lut3_I2_O)        0.046     1.067 r  gen_m.mdu/mul/result[17]_i_1/O
+                         net (fo=1, routed)           0.000     1.067    gen_m.mdu/mul/result[17]_i_1_n_0
+    SLICE_X39Y52         FDRE                                         r  gen_m.mdu/mul/result_reg[17]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.824     0.824    gen_m.mdu/mul/clk
+    SLICE_X39Y52         FDRE                                         r  gen_m.mdu/mul/result_reg[17]/C
+                         clock pessimism              0.000     0.824    
+    SLICE_X39Y52         FDRE (Hold_fdre_C_D)         0.107     0.931    gen_m.mdu/mul/result_reg[17]
+  -------------------------------------------------------------------
+                         required time                         -0.931    
+                         arrival time                           1.067    
+  -------------------------------------------------------------------
+                         slack                                  0.136    
+
+Slack (MET) :             0.138ns  (arrival time - required time)
+  Source:                 dp/pc_reg/pc_reg[27]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            fault_info_reg[fault_pc][27]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.509ns  (logic 0.192ns (37.690%)  route 0.317ns (62.310%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.264ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.818ns
+    Source Clock Delay      (SCD):    0.549ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.549     0.549    dp/pc_reg/clk
+    SLICE_X51Y61         FDRE                                         r  dp/pc_reg/pc_reg[27]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y61         FDRE (Prop_fdre_C_Q)         0.141     0.690 r  dp/pc_reg/pc_reg[27]/Q
+                         net (fo=6, routed)           0.317     1.007    dp/pc_reg/pc_reg[31]_0[27]
+    SLICE_X49Y65                                                      r  dp/pc_reg/fault_info[fault_pc][27]_i_1/I2
+    SLICE_X49Y65         LUT3 (Prop_lut3_I2_O)        0.051     1.058 r  dp/pc_reg/fault_info[fault_pc][27]_i_1/O
+                         net (fo=1, routed)           0.000     1.058    p_0_out[27]
+    SLICE_X49Y65         FDRE                                         r  fault_info_reg[fault_pc][27]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.818     0.818    clk
+    SLICE_X49Y65         FDRE                                         r  fault_info_reg[fault_pc][27]/C
+                         clock pessimism             -0.005     0.813    
+    SLICE_X49Y65         FDRE (Hold_fdre_C_D)         0.107     0.920    fault_info_reg[fault_pc][27]
+  -------------------------------------------------------------------
+                         required time                         -0.920    
+                         arrival time                           1.058    
+  -------------------------------------------------------------------
+                         slack                                  0.138    
+
+Slack (MET) :             0.141ns  (arrival time - required time)
+  Source:                 dp/aluout_reg[6]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            fault_info_reg[fault_addr][6]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.521ns  (logic 0.186ns (35.726%)  route 0.335ns (64.274%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.288ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.844ns
+    Source Clock Delay      (SCD):    0.551ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.551     0.551    dp/clk
+    SLICE_X48Y62         FDRE                                         r  dp/aluout_reg[6]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X48Y62         FDRE (Prop_fdre_C_Q)         0.141     0.692 r  dp/aluout_reg[6]/Q
+                         net (fo=4, routed)           0.335     1.027    controller/fault_info_reg[fault_addr][31]_0[6]
+    SLICE_X57Y60                                                      r  controller/fault_info[fault_addr][6]_i_1/I2
+    SLICE_X57Y60         LUT6 (Prop_lut6_I2_O)        0.045     1.072 r  controller/fault_info[fault_addr][6]_i_1/O
+                         net (fo=1, routed)           0.000     1.072    controller_n_158
+    SLICE_X57Y60         FDRE                                         r  fault_info_reg[fault_addr][6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.844     0.844    clk
+    SLICE_X57Y60         FDRE                                         r  fault_info_reg[fault_addr][6]/C
+                         clock pessimism             -0.005     0.839    
+    SLICE_X57Y60         FDRE (Hold_fdre_C_D)         0.092     0.931    fault_info_reg[fault_addr][6]
+  -------------------------------------------------------------------
+                         required time                         -0.931    
+                         arrival time                           1.072    
+  -------------------------------------------------------------------
+                         slack                                  0.141    
+
+Slack (MET) :             0.142ns  (arrival time - required time)
+  Source:                 dp/b_reg[13]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/ll_reg/B[13]
+                            (rising edge-triggered cell DSP48E1 clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.591ns  (logic 0.164ns (27.758%)  route 0.427ns (72.242%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.367ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.920ns
+    Source Clock Delay      (SCD):    0.553ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.553     0.553    dp/clk
+    SLICE_X38Y60         FDRE                                         r  dp/b_reg[13]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y60         FDRE (Prop_fdre_C_Q)         0.164     0.717 r  dp/b_reg[13]/Q
+                         net (fo=8, routed)           0.427     1.144    gen_m.mdu/mul/b[13]
+    DSP48_X2Y19          DSP48E1                                      r  gen_m.mdu/mul/ll_reg/B[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.920     0.920    gen_m.mdu/mul/clk
+    DSP48_X2Y19          DSP48E1                                      r  gen_m.mdu/mul/ll_reg/CLK
+                         clock pessimism              0.000     0.920    
+    DSP48_X2Y19          DSP48E1 (Hold_dsp48e1_CLK_B[13])
+                                                      0.082     1.002    gen_m.mdu/mul/ll_reg
+  -------------------------------------------------------------------
+                         required time                         -1.002    
+                         arrival time                           1.144    
+  -------------------------------------------------------------------
+                         slack                                  0.142    
+
+Slack (MET) :             0.144ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/sum_hi_reg[38]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/product_reg[46]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.511ns  (logic 0.428ns (83.791%)  route 0.083ns (16.209%))
+  Logic Levels:           4  (CARRY4=3 LUT2=1)
+  Clock Path Skew:        0.262ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.824ns
+    Source Clock Delay      (SCD):    0.562ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.562     0.562    gen_m.mdu/mul/clk
+    SLICE_X36Y49         FDRE                                         r  gen_m.mdu/mul/sum_hi_reg[38]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X36Y49         FDRE (Prop_fdre_C_Q)         0.164     0.726 r  gen_m.mdu/mul/sum_hi_reg[38]/Q
+                         net (fo=1, routed)           0.082     0.808    gen_m.mdu/mul/sum_hi[38]
+    SLICE_X37Y49                                                      r  gen_m.mdu/mul/product[39]_i_3/I1
+    SLICE_X37Y49         LUT2 (Prop_lut2_I1_O)        0.045     0.853 r  gen_m.mdu/mul/product[39]_i_3/O
+                         net (fo=1, routed)           0.000     0.853    gen_m.mdu/mul/product[39]_i_3_n_0
+    SLICE_X37Y49                                                      r  gen_m.mdu/mul/product_reg[39]_i_1/S[2]
+    SLICE_X37Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.115     0.968 r  gen_m.mdu/mul/product_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     0.969    gen_m.mdu/mul/product_reg[39]_i_1_n_0
+    SLICE_X37Y50                                                      r  gen_m.mdu/mul/product_reg[43]_i_1/CI
+    SLICE_X37Y50         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.039     1.008 r  gen_m.mdu/mul/product_reg[43]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     1.008    gen_m.mdu/mul/product_reg[43]_i_1_n_0
+    SLICE_X37Y51                                                      r  gen_m.mdu/mul/product_reg[47]_i_1/CI
+    SLICE_X37Y51         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.065     1.073 r  gen_m.mdu/mul/product_reg[47]_i_1/O[2]
+                         net (fo=1, routed)           0.000     1.073    gen_m.mdu/mul/product_reg[47]_i_1_n_5
+    SLICE_X37Y51         FDRE                                         r  gen_m.mdu/mul/product_reg[46]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.824     0.824    gen_m.mdu/mul/clk
+    SLICE_X37Y51         FDRE                                         r  gen_m.mdu/mul/product_reg[46]/C
+                         clock pessimism              0.000     0.824    
+    SLICE_X37Y51         FDRE (Hold_fdre_C_D)         0.105     0.929    gen_m.mdu/mul/product_reg[46]
+  -------------------------------------------------------------------
+                         required time                         -0.929    
+                         arrival time                           1.073    
+  -------------------------------------------------------------------
+                         slack                                  0.144    
+
+Slack (MET) :             0.146ns  (arrival time - required time)
+  Source:                 gen_m.mdu/mul/lh_reg/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_m.mdu/mul/sum_hi_reg[26]/D
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (cpu_clk rise@0.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        0.405ns  (logic 0.126ns (31.078%)  route 0.279ns (68.922%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.181ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.828ns
+    Source Clock Delay      (SCD):    0.647ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.647     0.647    gen_m.mdu/mul/clk
+    DSP48_X2Y21          DSP48E1                                      r  gen_m.mdu/mul/lh_reg/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X2Y21          DSP48E1 (Prop_dsp48e1_CLK_P[10])
+                                                      0.126     0.773 r  gen_m.mdu/mul/lh_reg/P[10]
+                         net (fo=1, routed)           0.279     1.052    gen_m.mdu/mul/lh_reg_n_95
+    SLICE_X37Y46         FDRE                                         r  gen_m.mdu/mul/sum_hi_reg[26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=897, unset)          0.828     0.828    gen_m.mdu/mul/clk
+    SLICE_X37Y46         FDRE                                         r  gen_m.mdu/mul/sum_hi_reg[26]/C
+                         clock pessimism              0.000     0.828    
+    SLICE_X37Y46         FDRE (Hold_fdre_C_D)         0.078     0.906    gen_m.mdu/mul/sum_hi_reg[26]
+  -------------------------------------------------------------------
+                         required time                         -0.906    
+                         arrival time                           1.052    
+  -------------------------------------------------------------------
+                         slack                                  0.146    
+
+
+
+
