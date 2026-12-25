@@ -4,7 +4,7 @@
 
 ## PYNQ-Z2 — 50 MHz 板级实现
 
-板级顶层提供 50 MHz 时钟、按钮复位、看门狗和 LED 状态。布线后建立余量 +0.876 ns，保持余量 +0.088 ns，全部约束和 DRC 通过，Bitstream 已生成。板级仿真在 XSim 和 Icarus 上通过，布线后网表的自检结果为 PASS。尚未烧录或上板。
+板级顶层提供 50 MHz 时钟、按钮复位、看门狗和 LED 状态。布线后建立余量 +0.876 ns，保持余量 +0.088 ns，全部约束和 DRC 通过，Bitstream 已生成。板级仿真在 XSim 和 Icarus 上通过，布线后网表的自检结果为 PASS。2026-12-25 通过 JTAG 烧录，用户确认 PASS 灯和 BTN0 重启正常。
 
 [规范](docs/specifications/pynq_z2_multicycle_top.md) · [仿真与实现结果](docs/experiments/pynq_z2_multicycle_top/verification.md) · [自检程序](verification/programs/pynq_z2_self_test.S)
 
@@ -226,4 +226,4 @@ bash scripts/run_control_pkg_tb.sh iverilog
 
 XSim 2024.1.1 与 Icarus 11.0 均通过配置、编码、字段布局和端口检查。每次运行在 build/control_pkg/ 下创建独立目录。[验证记录](docs/experiments/control_pkg/verification.md)
 
-后续验收包括 PYNQ-Z2（xc7z020clg400-1）上板测试和 100 MHz 时序。
+PYNQ-Z2（xc7z020clg400-1）50 MHz 上板自检已通过，100 MHz 时序未通过。
