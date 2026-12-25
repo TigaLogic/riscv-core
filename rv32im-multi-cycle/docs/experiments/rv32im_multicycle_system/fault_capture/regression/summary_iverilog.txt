@@ -1,0 +1,24 @@
+rv32im_multicycle_core_window iverilog exit=0 PASS: DMEM window matches the 33-bit reference in 5 configurations
+rv32im_multicycle_core iverilog exit=0 PASS: RV32I Core side-effect guards
+rv32im_multicycle_system iverilog exit=0 PASS: RV32I System 23 commits, 129 cycles, 8 loads, 3 stores, EBREAK
+rv32im_integration iverilog exit=0 PASS: RV32IM System 21 commits, 306 cycles, 16 M instructions, EBREAK
+control_pkg iverilog exit=0 PASS: control_pkg contract checks
+control_unit iverilog exit=0 PASS: control_unit state and side-effect checks
+datapath iverilog exit=0 PASS: datapath control and capture checks
+multicycle_decoder iverilog exit=0 PASS: 135172 decoder vectors, both M configurations
+multicycle_lsu iverilog exit=0 PASS: 898 LSU checks
+synchronous_instruction_memory iverilog exit=0 PASS: 10 synchronous IMEM cycles
+synchronous_data_memory iverilog exit=0 PASS: 64 synchronous DMEM cycles
+multicycle_mdu iverilog exit=0 PASS: multicycle_mdu dispatch, timing, result hold and reset
+multiplier_dsp iverilog exit=0 PASS: multiplier_dsp 4 operations, 400 directed, 4096 random, 4 reset cancellations
+divider_iterative iverilog exit=0 PASS: divider_iterative 4 operations, 400 directed, 4096 random, 4 reset cancellations
+rv32i_regression iverilog exit=0 PASS: 49 cases, 277 commits, 1437 cycles, 38 mnemonics, 12 branch outcomes
+reused_units iverilog exit=0 PASS: iverilog register_file, alu, immediate_generator
+rv32im_regression iverilog exit=0 PASS: RV32IM trace, memory, coverage
+same trace.txt
+same cases.json
+same images.txt
+same results.tsv
+same suite.txt
+same bins.txt
+same edges.txt
