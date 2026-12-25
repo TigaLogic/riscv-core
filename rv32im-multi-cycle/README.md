@@ -4,7 +4,7 @@
 
 ## PYNQ-Z2 — 50 MHz board implementation
 
-The board top adds a 50 MHz clock, button reset, watchdog and LED status. Routed setup slack is +0.876 ns and hold slack is +0.088 ns. All constraints and DRC pass, and the bitstream is generated. Board simulation passes in XSim and Icarus, and the self-test passes on the routed netlist. The board has not been programmed or tested.
+The board top adds a 50 MHz clock, button reset, watchdog and LED status. Routed setup slack is +0.876 ns and hold slack is +0.088 ns. All constraints and DRC pass, and the bitstream is generated. Board simulation passes in XSim and Icarus, and the self-test passes on the routed netlist. On 2026-12-25 the bitstream was programmed over JTAG. The user confirmed the PASS LEDs and the BTN0 restart.
 
 [Specification](docs/specifications/pynq_z2_multicycle_top.md) · [Simulation and implementation results](docs/experiments/pynq_z2_multicycle_top/verification.md) · [Self-test program](verification/programs/pynq_z2_self_test.S)
 
@@ -226,4 +226,4 @@ bash scripts/run_control_pkg_tb.sh iverilog
 
 XSim 2024.1.1 and Icarus 11.0 passed the configuration, encoding, layout and port checks. Each invocation writes to a fresh directory under build/control_pkg/. [Verification record](docs/experiments/control_pkg/verification.md)
 
-Later gates include on-board tests on PYNQ-Z2 (xc7z020clg400-1) and 100 MHz timing.
+The 50 MHz on-board self-test on PYNQ-Z2 (xc7z020clg400-1) passes. 100 MHz timing is not met.
