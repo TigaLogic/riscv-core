@@ -2,9 +2,20 @@
 
 # Lab 02 — RV32IM Multi-Cycle CPU
 
+## PYNQ-Z2 — 50 MHz board implementation
+
+The board top adds a 50 MHz clock, button reset, watchdog and LED status. Routed setup slack is +0.876 ns and hold slack is +0.088 ns. All constraints and DRC pass, and the bitstream is generated. Board simulation passes in XSim and Icarus, and the self-test passes on the routed netlist. The board has not been programmed or tested.
+
+[Specification](docs/specifications/pynq_z2_multicycle_top.md) · [Simulation and implementation results](docs/experiments/pynq_z2_multicycle_top/verification.md) · [Self-test program](verification/programs/pynq_z2_self_test.S)
+
+~~~bash
+bash scripts/run_pynq_z2_tb.sh iverilog
+bash scripts/run_pynq_z2_impl.sh 50
+~~~
+
 ## D3 — decoupled first-fault capture
 
-The Core records candidate fault metadata every cycle until the first fault, so the late fault decision drives only the sticky bit and cause. Behavior and cycle counts are unchanged, and traces for all 224 programs match the baseline. The System meets full timing at 50 MHz in an out-of-context route, with +1.325 ns setup and +0.054 ns hold slack. 100 MHz still fails setup by 5.646 ns. A second change to the controller grants was withdrawn because timing got worse. Board implementation has not been run.
+The Core records candidate fault metadata every cycle until the first fault, so the late fault decision drives only the sticky bit and cause. Behavior and cycle counts are unchanged, and traces for all 224 programs match the baseline. The System meets full timing at 50 MHz in an out-of-context route, with +1.325 ns setup and +0.054 ns hold slack. 100 MHz still fails setup by 5.646 ns. A second change to the controller grants was withdrawn because timing got worse.
 
 [Change, checks and routed comparison](docs/experiments/rv32im_multicycle_system/fault_capture/verification.md)
 
@@ -215,4 +226,4 @@ bash scripts/run_control_pkg_tb.sh iverilog
 
 XSim 2024.1.1 and Icarus 11.0 passed the configuration, encoding, layout and port checks. Each invocation writes to a fresh directory under build/control_pkg/. [Verification record](docs/experiments/control_pkg/verification.md)
 
-Later gates include routed timing and board tests on PYNQ-Z2 (xc7z020clg400-1).
+Later gates include on-board tests on PYNQ-Z2 (xc7z020clg400-1) and 100 MHz timing.

@@ -1,0 +1,645 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Fri Dec 25 12:21:14 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -delay_type min -max_paths 10 -input_pins -file hold.rpt
+| Design       : pynq_z2_multicycle_top
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.088ns  (arrival time - required time)
+  Source:                 system/core/dp/aluout_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            system/dmem/mem_reg_1_1/ADDRARDADDR[12]
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_pynq_z2_multicycle_clk_wiz
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns - clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns)
+  Data Path Delay:        0.578ns  (logic 0.141ns (24.381%)  route 0.437ns (75.619%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.307ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.882ns
+    Source Clock Delay      (SCD):    -0.686ns
+    Clock Pessimism Removal (CPR):    -0.504ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.219     0.219 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.440     0.659    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.613    -1.954 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.696    -1.257    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026    -1.231 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.546    -0.686    system/core/dp/clk_out1
+    SLICE_X52Y23         FDRE                                         r  system/core/dp/aluout_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X52Y23         FDRE (Prop_fdre_C_Q)         0.141    -0.545 r  system/core/dp/aluout_reg[12]/Q
+                         net (fo=10, routed)          0.437    -0.107    system/dmem/mem_reg_3_1_1[10]
+    RAMB36_X2Y4          RAMB36E1                                     r  system/dmem/mem_reg_1_1/ADDRARDADDR[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.406     0.406 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.480     0.886    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.407    -2.521 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.752    -1.769    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029    -1.740 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.857    -0.882    system/dmem/clk_out1
+    RAMB36_X2Y4          RAMB36E1                                     r  system/dmem/mem_reg_1_1/CLKARDCLK
+                         clock pessimism              0.504    -0.379    
+    RAMB36_X2Y4          RAMB36E1 (Hold_ramb36e1_CLKARDCLK_ADDRARDADDR[12])
+                                                      0.183    -0.196    system/dmem/mem_reg_1_1
+  -------------------------------------------------------------------
+                         required time                          0.196    
+                         arrival time                          -0.107    
+  -------------------------------------------------------------------
+                         slack                                  0.088    
+
+Slack (MET) :             0.121ns  (arrival time - required time)
+  Source:                 system/core/dp/aluout_reg[22]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            system/core/dp/pc_reg/pc_reg[22]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_pynq_z2_multicycle_clk_wiz
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns - clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns)
+  Data Path Delay:        0.469ns  (logic 0.186ns (39.621%)  route 0.283ns (60.379%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.256ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.931ns
+    Source Clock Delay      (SCD):    -0.684ns
+    Clock Pessimism Removal (CPR):    -0.504ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.219     0.219 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.440     0.659    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.613    -1.954 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.696    -1.257    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026    -1.231 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.548    -0.684    system/core/dp/clk_out1
+    SLICE_X49Y25         FDRE                                         r  system/core/dp/aluout_reg[22]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X49Y25         FDRE (Prop_fdre_C_Q)         0.141    -0.543 r  system/core/dp/aluout_reg[22]/Q
+                         net (fo=3, routed)           0.283    -0.259    system/core/controller/pc_reg[31]_0[22]
+    SLICE_X51Y25                                                      r  system/core/controller/pc[22]_i_1/I2
+    SLICE_X51Y25         LUT4 (Prop_lut4_I2_O)        0.045    -0.214 r  system/core/controller/pc[22]_i_1/O
+                         net (fo=1, routed)           0.000    -0.214    system/core/dp/pc_reg/pc_reg[31]_0[21]
+    SLICE_X51Y25         FDRE                                         r  system/core/dp/pc_reg/pc_reg[22]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.406     0.406 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.480     0.886    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.407    -2.521 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.752    -1.769    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029    -1.740 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.809    -0.931    system/core/dp/pc_reg/clk_out1
+    SLICE_X51Y25         FDRE                                         r  system/core/dp/pc_reg/pc_reg[22]/C
+                         clock pessimism              0.504    -0.427    
+    SLICE_X51Y25         FDRE (Hold_fdre_C_D)         0.092    -0.335    system/core/dp/pc_reg/pc_reg[22]
+  -------------------------------------------------------------------
+                         required time                          0.335    
+                         arrival time                          -0.214    
+  -------------------------------------------------------------------
+                         slack                                  0.121    
+
+Slack (MET) :             0.122ns  (arrival time - required time)
+  Source:                 button_reset_pipe_reg[0]/C
+                            (rising edge-triggered cell FDPE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            button_reset_pipe_reg[1]/D
+                            (rising edge-triggered cell FDPE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_pynq_z2_multicycle_clk_wiz
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns - clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns)
+  Data Path Delay:        0.197ns  (logic 0.141ns (71.611%)  route 0.056ns (28.389%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.000ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.781ns
+    Source Clock Delay      (SCD):    -0.545ns
+    Clock Pessimism Removal (CPR):    -0.236ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.219     0.219 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.440     0.659    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.613    -1.954 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.696    -1.257    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026    -1.231 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.686    -0.545    cpu_clk
+    SLICE_X103Y136       FDPE                                         r  button_reset_pipe_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X103Y136       FDPE (Prop_fdpe_C_Q)         0.141    -0.404 r  button_reset_pipe_reg[0]/Q
+                         net (fo=1, routed)           0.056    -0.348    button_reset_pipe[0]
+    SLICE_X103Y136       FDPE                                         r  button_reset_pipe_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.406     0.406 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.480     0.886    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.407    -2.521 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.752    -1.769    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029    -1.740 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.959    -0.781    cpu_clk
+    SLICE_X103Y136       FDPE                                         r  button_reset_pipe_reg[1]/C
+                         clock pessimism              0.236    -0.545    
+    SLICE_X103Y136       FDPE (Hold_fdpe_C_D)         0.075    -0.470    button_reset_pipe_reg[1]
+  -------------------------------------------------------------------
+                         required time                          0.470    
+                         arrival time                          -0.348    
+  -------------------------------------------------------------------
+                         slack                                  0.122    
+
+Slack (MET) :             0.130ns  (arrival time - required time)
+  Source:                 system/core/dp/aluout_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            system/core/dp/pc_reg/pc_reg[8]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_pynq_z2_multicycle_clk_wiz
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns - clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns)
+  Data Path Delay:        0.477ns  (logic 0.186ns (38.975%)  route 0.291ns (61.025%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.255ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.928ns
+    Source Clock Delay      (SCD):    -0.680ns
+    Clock Pessimism Removal (CPR):    -0.504ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.219     0.219 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.440     0.659    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.613    -1.954 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.696    -1.257    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026    -1.231 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.552    -0.680    system/core/dp/clk_out1
+    SLICE_X45Y22         FDRE                                         r  system/core/dp/aluout_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X45Y22         FDRE (Prop_fdre_C_Q)         0.141    -0.539 r  system/core/dp/aluout_reg[8]/Q
+                         net (fo=10, routed)          0.291    -0.247    system/core/controller/pc_reg[31]_0[8]
+    SLICE_X53Y22                                                      r  system/core/controller/pc[8]_i_1/I2
+    SLICE_X53Y22         LUT4 (Prop_lut4_I2_O)        0.045    -0.202 r  system/core/controller/pc[8]_i_1/O
+                         net (fo=1, routed)           0.000    -0.202    system/core/dp/pc_reg/pc_reg[31]_0[7]
+    SLICE_X53Y22         FDRE                                         r  system/core/dp/pc_reg/pc_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.406     0.406 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.480     0.886    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.407    -2.521 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.752    -1.769    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029    -1.740 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.812    -0.928    system/core/dp/pc_reg/clk_out1
+    SLICE_X53Y22         FDRE                                         r  system/core/dp/pc_reg/pc_reg[8]/C
+                         clock pessimism              0.504    -0.424    
+    SLICE_X53Y22         FDRE (Hold_fdre_C_D)         0.092    -0.332    system/core/dp/pc_reg/pc_reg[8]
+  -------------------------------------------------------------------
+                         required time                          0.332    
+                         arrival time                          -0.202    
+  -------------------------------------------------------------------
+                         slack                                  0.130    
+
+Slack (MET) :             0.131ns  (arrival time - required time)
+  Source:                 lock_reset_pipe_reg[0]/C
+                            (rising edge-triggered cell FDPE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            lock_reset_pipe_reg[1]/D
+                            (rising edge-triggered cell FDPE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_pynq_z2_multicycle_clk_wiz
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns - clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns)
+  Data Path Delay:        0.206ns  (logic 0.141ns (68.336%)  route 0.065ns (31.664%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.000ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.891ns
+    Source Clock Delay      (SCD):    -0.650ns
+    Clock Pessimism Removal (CPR):    -0.241ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.219     0.219 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.440     0.659    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.613    -1.954 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.696    -1.257    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026    -1.231 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.582    -0.650    cpu_clk
+    SLICE_X64Y37         FDPE                                         r  lock_reset_pipe_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X64Y37         FDPE (Prop_fdpe_C_Q)         0.141    -0.509 r  lock_reset_pipe_reg[0]/Q
+                         net (fo=1, routed)           0.065    -0.443    lock_reset_pipe[0]
+    SLICE_X64Y37         FDPE                                         r  lock_reset_pipe_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.406     0.406 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.480     0.886    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.407    -2.521 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.752    -1.769    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029    -1.740 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.849    -0.891    cpu_clk
+    SLICE_X64Y37         FDPE                                         r  lock_reset_pipe_reg[1]/C
+                         clock pessimism              0.241    -0.650    
+    SLICE_X64Y37         FDPE (Hold_fdpe_C_D)         0.075    -0.575    lock_reset_pipe_reg[1]
+  -------------------------------------------------------------------
+                         required time                          0.575    
+                         arrival time                          -0.443    
+  -------------------------------------------------------------------
+                         slack                                  0.131    
+
+Slack (MET) :             0.140ns  (arrival time - required time)
+  Source:                 system/core/gen_m.mdu/mul/result_reg[18]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            system/core/gen_m.mdu/held_result_reg[18]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_pynq_z2_multicycle_clk_wiz
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns - clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns)
+  Data Path Delay:        0.273ns  (logic 0.186ns (68.106%)  route 0.087ns (31.894%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.917ns
+    Source Clock Delay      (SCD):    -0.673ns
+    Clock Pessimism Removal (CPR):    -0.257ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.219     0.219 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.440     0.659    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.613    -1.954 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.696    -1.257    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026    -1.231 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.559    -0.673    system/core/gen_m.mdu/mul/clk_out1
+    SLICE_X33Y33         FDRE                                         r  system/core/gen_m.mdu/mul/result_reg[18]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X33Y33         FDRE (Prop_fdre_C_Q)         0.141    -0.532 r  system/core/gen_m.mdu/mul/result_reg[18]/Q
+                         net (fo=1, routed)           0.087    -0.444    system/core/gen_m.mdu/div_unit/held_result_reg[31][18]
+    SLICE_X32Y33                                                      r  system/core/gen_m.mdu/div_unit/held_result[18]_i_1/I1
+    SLICE_X32Y33         LUT6 (Prop_lut6_I1_O)        0.045    -0.399 r  system/core/gen_m.mdu/div_unit/held_result[18]_i_1/O
+                         net (fo=2, routed)           0.000    -0.399    system/core/gen_m.mdu/result_reg[31][18]
+    SLICE_X32Y33         FDRE                                         r  system/core/gen_m.mdu/held_result_reg[18]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.406     0.406 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.480     0.886    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.407    -2.521 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.752    -1.769    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029    -1.740 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.823    -0.917    system/core/gen_m.mdu/clk_out1
+    SLICE_X32Y33         FDRE                                         r  system/core/gen_m.mdu/held_result_reg[18]/C
+                         clock pessimism              0.257    -0.660    
+    SLICE_X32Y33         FDRE (Hold_fdre_C_D)         0.120    -0.540    system/core/gen_m.mdu/held_result_reg[18]
+  -------------------------------------------------------------------
+                         required time                          0.540    
+                         arrival time                          -0.399    
+  -------------------------------------------------------------------
+                         slack                                  0.140    
+
+Slack (MET) :             0.140ns  (arrival time - required time)
+  Source:                 system/core/gen_m.mdu/mul/result_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            system/core/gen_m.mdu/held_result_reg[12]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_pynq_z2_multicycle_clk_wiz
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns - clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns)
+  Data Path Delay:        0.273ns  (logic 0.186ns (68.106%)  route 0.087ns (31.894%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.918ns
+    Source Clock Delay      (SCD):    -0.674ns
+    Clock Pessimism Removal (CPR):    -0.257ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.219     0.219 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.440     0.659    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.613    -1.954 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.696    -1.257    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026    -1.231 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.558    -0.674    system/core/gen_m.mdu/mul/clk_out1
+    SLICE_X33Y32         FDRE                                         r  system/core/gen_m.mdu/mul/result_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X33Y32         FDRE (Prop_fdre_C_Q)         0.141    -0.533 r  system/core/gen_m.mdu/mul/result_reg[12]/Q
+                         net (fo=1, routed)           0.087    -0.445    system/core/gen_m.mdu/div_unit/held_result_reg[31][12]
+    SLICE_X32Y32                                                      r  system/core/gen_m.mdu/div_unit/held_result[12]_i_1/I1
+    SLICE_X32Y32         LUT6 (Prop_lut6_I1_O)        0.045    -0.400 r  system/core/gen_m.mdu/div_unit/held_result[12]_i_1/O
+                         net (fo=2, routed)           0.000    -0.400    system/core/gen_m.mdu/result_reg[31][12]
+    SLICE_X32Y32         FDRE                                         r  system/core/gen_m.mdu/held_result_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.406     0.406 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.480     0.886    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.407    -2.521 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.752    -1.769    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029    -1.740 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.822    -0.918    system/core/gen_m.mdu/clk_out1
+    SLICE_X32Y32         FDRE                                         r  system/core/gen_m.mdu/held_result_reg[12]/C
+                         clock pessimism              0.257    -0.661    
+    SLICE_X32Y32         FDRE (Hold_fdre_C_D)         0.120    -0.541    system/core/gen_m.mdu/held_result_reg[12]
+  -------------------------------------------------------------------
+                         required time                          0.541    
+                         arrival time                          -0.400    
+  -------------------------------------------------------------------
+                         slack                                  0.140    
+
+Slack (MET) :             0.141ns  (arrival time - required time)
+  Source:                 system/core/dp/aluout_reg[14]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            system/dmem/mem_reg_1_1/ADDRARDADDR[14]
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_pynq_z2_multicycle_clk_wiz
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns - clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns)
+  Data Path Delay:        0.630ns  (logic 0.141ns (22.363%)  route 0.489ns (77.637%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.307ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.882ns
+    Source Clock Delay      (SCD):    -0.686ns
+    Clock Pessimism Removal (CPR):    -0.504ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.219     0.219 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.440     0.659    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.613    -1.954 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.696    -1.257    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026    -1.231 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.546    -0.686    system/core/dp/clk_out1
+    SLICE_X52Y23         FDRE                                         r  system/core/dp/aluout_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X52Y23         FDRE (Prop_fdre_C_Q)         0.141    -0.545 r  system/core/dp/aluout_reg[14]/Q
+                         net (fo=10, routed)          0.489    -0.055    system/dmem/mem_reg_3_1_1[12]
+    RAMB36_X2Y4          RAMB36E1                                     r  system/dmem/mem_reg_1_1/ADDRARDADDR[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.406     0.406 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.480     0.886    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.407    -2.521 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.752    -1.769    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029    -1.740 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.857    -0.882    system/dmem/clk_out1
+    RAMB36_X2Y4          RAMB36E1                                     r  system/dmem/mem_reg_1_1/CLKARDCLK
+                         clock pessimism              0.504    -0.379    
+    RAMB36_X2Y4          RAMB36E1 (Hold_ramb36e1_CLKARDCLK_ADDRARDADDR[14])
+                                                      0.183    -0.196    system/dmem/mem_reg_1_1
+  -------------------------------------------------------------------
+                         required time                          0.196    
+                         arrival time                          -0.055    
+  -------------------------------------------------------------------
+                         slack                                  0.141    
+
+Slack (MET) :             0.143ns  (arrival time - required time)
+  Source:                 system/core/dp/aluout_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            system/dmem/mem_reg_2_0/ADDRARDADDR[12]
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_pynq_z2_multicycle_clk_wiz
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns - clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns)
+  Data Path Delay:        0.424ns  (logic 0.141ns (33.256%)  route 0.283ns (66.744%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.098ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.862ns
+    Source Clock Delay      (SCD):    -0.686ns
+    Clock Pessimism Removal (CPR):    -0.275ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.219     0.219 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.440     0.659    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.613    -1.954 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.696    -1.257    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026    -1.231 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.546    -0.686    system/core/dp/clk_out1
+    SLICE_X52Y23         FDRE                                         r  system/core/dp/aluout_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X52Y23         FDRE (Prop_fdre_C_Q)         0.141    -0.545 r  system/core/dp/aluout_reg[12]/Q
+                         net (fo=10, routed)          0.283    -0.262    system/dmem/mem_reg_3_1_1[10]
+    RAMB36_X3Y4          RAMB36E1                                     r  system/dmem/mem_reg_2_0/ADDRARDADDR[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.406     0.406 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.480     0.886    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.407    -2.521 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.752    -1.769    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029    -1.740 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.877    -0.862    system/dmem/clk_out1
+    RAMB36_X3Y4          RAMB36E1                                     r  system/dmem/mem_reg_2_0/CLKARDCLK
+                         clock pessimism              0.275    -0.587    
+    RAMB36_X3Y4          RAMB36E1 (Hold_ramb36e1_CLKARDCLK_ADDRARDADDR[12])
+                                                      0.183    -0.404    system/dmem/mem_reg_2_0
+  -------------------------------------------------------------------
+                         required time                          0.404    
+                         arrival time                          -0.262    
+  -------------------------------------------------------------------
+                         slack                                  0.143    
+
+Slack (MET) :             0.158ns  (arrival time - required time)
+  Source:                 system/core/dp/aluout_reg[31]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            system/core/dp/pc_reg/pc_reg[31]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_multicycle_clk_wiz  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_pynq_z2_multicycle_clk_wiz
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns - clk_out1_pynq_z2_multicycle_clk_wiz rise@0.000ns)
+  Data Path Delay:        0.263ns  (logic 0.186ns (70.628%)  route 0.077ns (29.372%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.931ns
+    Source Clock Delay      (SCD):    -0.687ns
+    Clock Pessimism Removal (CPR):    -0.257ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.219     0.219 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.440     0.659    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.613    -1.954 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.696    -1.257    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026    -1.231 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.545    -0.687    system/core/dp/clk_out1
+    SLICE_X52Y24         FDRE                                         r  system/core/dp/aluout_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X52Y24         FDRE (Prop_fdre_C_Q)         0.141    -0.546 r  system/core/dp/aluout_reg[31]/Q
+                         net (fo=3, routed)           0.077    -0.468    system/core/controller/pc_reg[31]_0[31]
+    SLICE_X53Y24                                                      r  system/core/controller/pc[31]_i_2/I2
+    SLICE_X53Y24         LUT4 (Prop_lut4_I2_O)        0.045    -0.423 r  system/core/controller/pc[31]_i_2/O
+                         net (fo=1, routed)           0.000    -0.423    system/core/dp/pc_reg/pc_reg[31]_0[29]
+    SLICE_X53Y24         FDRE                                         r  system/core/dp/pc_reg/pc_reg[31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_multicycle_clk_wiz rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  sysclk (IN)
+                         net (fo=0)                   0.000     0.000    clocking_unit/inst/clk_in1
+    H16                                                               r  clocking_unit/inst/clkin1_ibufg/I
+    H16                  IBUF (Prop_ibuf_I_O)         0.406     0.406 r  clocking_unit/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           0.480     0.886    clocking_unit/inst/clk_in1_pynq_z2_multicycle_clk_wiz
+    MMCME2_ADV_X1Y2                                                   r  clocking_unit/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.407    -2.521 r  clocking_unit/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.752    -1.769    clocking_unit/inst/clk_out1_pynq_z2_multicycle_clk_wiz
+    BUFGCTRL_X0Y16                                                    r  clocking_unit/inst/clkout1_buf/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029    -1.740 r  clocking_unit/inst/clkout1_buf/O
+                         net (fo=772, routed)         0.809    -0.931    system/core/dp/pc_reg/clk_out1
+    SLICE_X53Y24         FDRE                                         r  system/core/dp/pc_reg/pc_reg[31]/C
+                         clock pessimism              0.257    -0.674    
+    SLICE_X53Y24         FDRE (Hold_fdre_C_D)         0.092    -0.582    system/core/dp/pc_reg/pc_reg[31]
+  -------------------------------------------------------------------
+                         required time                          0.582    
+                         arrival time                          -0.423    
+  -------------------------------------------------------------------
+                         slack                                  0.158    
+
+
+
+
