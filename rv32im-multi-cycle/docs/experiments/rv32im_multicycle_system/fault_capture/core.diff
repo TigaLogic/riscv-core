@@ -1,0 +1,54 @@
+diff --git a/rv32im-multi-cycle/rtl/core/rv32im_multicycle_core.sv b/rv32im-multi-cycle/rtl/core/rv32im_multicycle_core.sv
+index fdef933..d91b2b2 100644
+--- a/rv32im-multi-cycle/rtl/core/rv32im_multicycle_core.sv
++++ b/rv32im-multi-cycle/rtl/core/rv32im_multicycle_core.sv
+@@ -34,6 +34,7 @@ module rv32im_multicycle_core #(
+     ctrl_t ctrl;
+     state_t state, next_state;
+     fault_cause_t fault_event;
++    fault_t first_fault;
+     retire_t payload;
+     logic [31:0] pc, instr_pc, instr, alu_result, aluout;
+     logic [31:0] candidate_addr;
+@@ -125,24 +126,28 @@ module rv32im_multicycle_core #(
+         retire.retire_order = order_q;
+     end
+ 
++    // Track the candidate metadata until the first fault stops the capture.
++    // Its enable is registered, so the late fault decision drives only the
++    // sticky bit and cause. Hide the candidate until a fault is recorded.
+     // The physical PC has already advanced on all non-fetch faults.
+     always_ff @(posedge clk) begin
+         if (!rst_n)
+-            fault_info <= '0;
+-        else if (!fault_info.fault && fault_event != NONE) begin
+-            fault_info.fault <= 1'b1;
+-            fault_info.fault_cause <= fault_event;
+-            fault_info.fault_pc <= (state == S_IF_REQ) ? pc : instr_pc;
+-            fault_info.fault_instr_valid <= (state != S_IF_REQ);
+-            fault_info.fault_instr <= (state == S_IF_REQ) ? 32'b0 : instr;
++            first_fault.fault <= 1'b0;
++        else if (!first_fault.fault) begin
++            first_fault.fault <= (fault_event != NONE);
++            first_fault.fault_cause <= fault_event;
++            first_fault.fault_pc <= (state == S_IF_REQ) ? pc : instr_pc;
++            first_fault.fault_instr_valid <= (state != S_IF_REQ);
++            first_fault.fault_instr <= (state == S_IF_REQ) ? 32'b0 : instr;
+             case (state)
+-                S_IF_REQ: fault_info.fault_addr <= pc;
+-                S_EX_MEM: fault_info.fault_addr <= alu_result;
+-                S_MEM_RD_REQ, S_MEM_WR, S_EX_BRANCH: fault_info.fault_addr <= aluout;
+-                S_EX_JAL: fault_info.fault_addr <= alu_result;
+-                S_EX_JALR: fault_info.fault_addr <= {alu_result[31:1],1'b0};
+-                default: fault_info.fault_addr <= 0;
++                S_IF_REQ: first_fault.fault_addr <= pc;
++                S_EX_MEM: first_fault.fault_addr <= alu_result;
++                S_MEM_RD_REQ, S_MEM_WR, S_EX_BRANCH: first_fault.fault_addr <= aluout;
++                S_EX_JAL: first_fault.fault_addr <= alu_result;
++                S_EX_JALR: first_fault.fault_addr <= {alu_result[31:1],1'b0};
++                default: first_fault.fault_addr <= 0;
+             endcase
+         end
+     end
++    assign fault_info = first_fault.fault ? first_fault : '0;
+ endmodule

@@ -1,0 +1,5 @@
+check	scope	failing_endpoints	worst_ns	total_negative_ns
+max	all	612	-8.137	-2586.961
+max	internal	469	-6.595	-1523.636
+min	all	74	-1.132	-72.763
+min	internal	0	0.131	0.000

@@ -2,6 +2,16 @@
 
 # Lab 02 — RV32IM 多周期 CPU
 
+## D3 — 首次故障捕获解耦
+
+Core 在首次故障前每拍预存故障信息，晚到的故障判断只驱动故障标志和原因。行为和拍数不变，224 个程序的轨迹与基线一致。System 在 50 MHz 的独立布线中通过完整时序，建立余量 +1.325 ns，保持余量 +0.054 ns。100 MHz 仍未通过，建立余量 −5.646 ns。另一项控制器授权改写因时序变差已撤回。尚未进行板级实现。
+
+[修改、验证与布线对比](docs/experiments/rv32im_multicycle_system/fault_capture/verification.md)
+
+~~~bash
+bash docs/experiments/rv32im_multicycle_system/fault_capture/equivalence/run.sh
+~~~
+
 ## D1 — DMEM 高位窗口比较
 
 DMEM 范围检查改为只比较地址高位，要求基址按窗口大小对齐，未对齐的配置在综合时报错。224 个程序的提交轨迹与基线一致，拍数不变。System 建立余量在 50 MHz 由 −0.998 变为 +0.148 ns，100 MHz 由 −9.119 变为 −5.556 ns。50 MHz 另有一条 rst_n 输入保持违例（−0.145 ns），两个频点均未通过完整时序。

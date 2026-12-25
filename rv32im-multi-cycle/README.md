@@ -2,6 +2,16 @@
 
 # Lab 02 — RV32IM Multi-Cycle CPU
 
+## D3 — decoupled first-fault capture
+
+The Core records candidate fault metadata every cycle until the first fault, so the late fault decision drives only the sticky bit and cause. Behavior and cycle counts are unchanged, and traces for all 224 programs match the baseline. The System meets full timing at 50 MHz in an out-of-context route, with +1.325 ns setup and +0.054 ns hold slack. 100 MHz still fails setup by 5.646 ns. A second change to the controller grants was withdrawn because timing got worse. Board implementation has not been run.
+
+[Change, checks and routed comparison](docs/experiments/rv32im_multicycle_system/fault_capture/verification.md)
+
+~~~bash
+bash docs/experiments/rv32im_multicycle_system/fault_capture/equivalence/run.sh
+~~~
+
 ## D1 — upper-bit DMEM window check
 
 The DMEM range check now compares only the upper address bits. The base must be aligned to the window size, and synthesis rejects configurations that are not. Retirement traces for all 224 programs match the baseline, with unchanged cycle counts. System setup slack moved from −0.998 to +0.148 ns at 50 MHz and from −9.119 to −5.556 ns at 100 MHz. The 50 MHz run has one hold violation on the rst_n input (−0.145 ns), so neither target meets full timing.

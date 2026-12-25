@@ -80,7 +80,7 @@ PC、InstrPC、IR、A、B、ALUOut、MDR、MDUResult 各 32 位，独立写使�
 
 ## 故障与提交
 
-同步低有效 rst_n 复位优先，回到 IF_REQ，清除故障及序号并取消 MDU。复位有效、当拍故障或停止期间禁止取指、数据请求、写掩码、寄存器写、MDU 启动及提交。首次 fault_info 锁存至复位。取指失败使用当前 PC 作 fault_pc 和 fault_addr，fault_instr_valid=0。其余指令故障保存 InstrPC、IR 和相关有效地址或目标，fault_instr_valid=1。非法状态触发 INTERNAL_STATE，禁止副作用。
+同步低有效 rst_n 复位优先，回到 IF_REQ，清除故障及序号并取消 MDU。复位有效、当拍故障或停止期间禁止取指、数据请求、写掩码、寄存器写、MDU 启动及提交。首次 fault_info 锁存至复位。Core 在故障前每拍更新内部候选信息，记录故障前 fault_info 输出全零。取指失败使用当前 PC 作 fault_pc 和 fault_addr，fault_instr_valid=0。其余指令故障保存 InstrPC、IR 和相关有效地址或目标，fault_instr_valid=1。非法状态触发 INTERNAL_STATE，禁止副作用。
 
 对齐优先于越界。仅检查实际跳转目标，JALR 清 bit0 后检查 bit1。未对齐禁止跳转、链接及提交。对齐且越界的跳转先提交，下一次取指报错。ECALL、EBREAK 分别停止，无提交。专用板测由成功签名 x31=0x600DCAFE 加预期 EBREAK 判定 PASS。
 
