@@ -1,6 +1,6 @@
 # multicycle_mdu 与 rv32im_multicycle_system — Step 11
 
-[MDU](../../rtl/core/multicycle_mdu.sv) · [Core](../../rtl/core/rv32im_multicycle_core.sv) · [封装自检](../../verification/tb/multicycle_mdu_tb.sv) · [整核自检](../../verification/tb/rv32im_integration_tb.sv) · [RV32IM 程序](../../verification/programs/step11_mdu.S)
+[MDU](../../../rtl/core/multicycle_mdu.sv) · [Core](../../../rtl/core/rv32im_multicycle_core.sv) · [封装自检](../../../verification/tb/multicycle_mdu_tb.sv) · [整核自检](../../../verification/tb/rv32im_integration_tb.sv) · [RV32IM 程序](../../../verification/programs/step11_mdu.S)
 
 ## 配置与握手
 
@@ -23,7 +23,7 @@ XSim 2024.1.1 和 Icarus Verilog 11.0 各完成一次带取消的前缀及一次
 - 封装检查八种运算、唯一分派、忙时切换操作码及输入、跨单元结果保持、紧邻重发、连续早完成、复位与启动同拍、乘法完成沿和除法中途取消。
 - System 使用 RV32IM/ILP32 GNU 汇编镜像。逐拍检查 16 次启动、16 次结果捕获、16 次 M 提交，等待期间 IR、A、B 和原有结果寄存器保持。核对指令字、PC、下一 PC、顺序、写回以及无访存副作用。MUL → DIV 和 DIV → ADD 检查相关写回，MUL 写 x0 时核对内部乘积 −12、禁止 RF 写且照常提交。
 - 启动完整程序前，在首次普通 DIV 的 WAIT 中施加同步复位，检查清除 busy、done 和提交序号，立即从复位地址重跑。后续逐拍检查未见取消请求的迟到结果或写回。
-- 默认配置的 Core 对八个 M 编码逐一检查非法指令停止和无副作用。两种仿真器各通过 10 个单元或集成入口及 49 个 RV32I 程序。RV32I 每次回归核对 277 次提交、1437 个正常周期、38 种指令和 12 种分支结果。[Step 12](rv32im_regression/verification.md) 补充整核定向、随机差分及功能覆盖记录。
+- 默认配置的 Core 对八个 M 编码逐一检查非法指令停止和无副作用。两种仿真器各通过 10 个单元或集成入口及 49 个 RV32I 程序。RV32I 每次回归核对 277 次提交、1437 个正常周期、38 种指令和 12 种分支结果。[Step 12](../rv32im_regression/verification.md) 补充整核定向、随机差分及功能覆盖记录。
 
 ## 复现
 

@@ -1,6 +1,6 @@
 # multicycle_lsu — Step 03
 
-[RTL](../../../rtl/core/multicycle_lsu.sv) · [译码与 LSU 联合自检](../../../verification/tb/multicycle_lsu_tb.sv) · [运行命令和综合结果](../decode_lsu.md)
+[RTL](../../../rtl/core/multicycle_lsu.sv) · [译码与 LSU 联合自检](../../../verification/tb/multicycle_lsu_tb.sv) · [运行命令和综合结果](../decode_lsu/verification.md)
 
 ## 多周期接线
 

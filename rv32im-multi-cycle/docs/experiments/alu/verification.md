@@ -4,4 +4,4 @@ Lab 02 通过 [rtl.f](../../../scripts/rtl.f) 直接引用 [alu.sv](../../../../
 
 [原始自检](../../../../rv32im-single-cycle/verification/tb/alu_tb.sv) 每项同时比较 XLEN=32、64、5、1。覆盖 ADD、SUB、AND、OR、XOR、SLL、SRL、SRA、SLT、SLTU，含加减回绕、带符号极值、移位量 0/31/32、算术右移符号填充及非法控制恢复。XSim 与 Icarus 各通过 1534 项。综合使用默认 XLEN=32。
 
-[运行命令与本次综合结果](../reused_units.md)
+[运行命令与本次综合结果](../reused_units/verification.md)

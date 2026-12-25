@@ -1,6 +1,6 @@
 # multiplier_dsp — Step 09 独立验证
 
-[RTL](../../rtl/core/multiplier_dsp.sv) · [自检平台](../../verification/tb/multiplier_dsp_tb.sv) · [综合脚本](../../scripts/synth_multiplier_dsp.tcl)
+[RTL](../../../rtl/core/multiplier_dsp.sv) · [自检平台](../../../verification/tb/multiplier_dsp_tb.sv) · [综合脚本](../../../scripts/synth_multiplier_dsp.tcl)
 
 ## 接口与逐拍行为
 

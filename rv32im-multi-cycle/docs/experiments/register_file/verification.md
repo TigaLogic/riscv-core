@@ -4,4 +4,4 @@ Lab 02 通过 [rtl.f](../../../scripts/rtl.f) 直接引用 [register_file.sv](..
 
 [原始自检](../../../../rv32im-single-cycle/verification/tb/register_file_tb.sv) 先检查未写入时的 x0，再通过写口初始化所有普通寄存器。覆盖 1024 对有序读地址、禁止写、同址双读、连续改写、下降沿和写入前后可见性。每项同时核对两个端口。XSim 与 Icarus 各通过 1114 项。
 
-[运行命令与本次综合结果](../reused_units.md)
+[运行命令与本次综合结果](../reused_units/verification.md)

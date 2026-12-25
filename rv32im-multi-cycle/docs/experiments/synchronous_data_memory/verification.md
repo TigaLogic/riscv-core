@@ -1,6 +1,6 @@
 # synchronous_data_memory — Step 04
 
-[RAM](../../../rtl/memory/synchronous_data_memory.sv) · [自检](../../../verification/tb/synchronous_data_memory_tb.sv) · [综合与复现记录](../memory.md)
+[RAM](../../../rtl/memory/synchronous_data_memory.sv) · [自检](../../../verification/tb/synchronous_data_memory_tb.sv) · [综合与复现记录](../memory/verification.md)
 
 默认 AW=13，容量 8192 × 32 bit。en=1 且 wstrb=0 表示同步读取整个字。任一写掩码置位时，上升沿输出完整旧字，并在同一沿更新选中的字节。连续的同址读在下一个上升沿后返回合并结果。通道 0 对应最低地址和最低 8 位。en=0 时保持输出并禁止写入，即使测试主动拉高全部写掩码。CPU 复位由上层关闭 en，已提交的存储保留。
 

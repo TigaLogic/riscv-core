@@ -1,6 +1,6 @@
 # divider_iterative — Step 10 独立验证
 
-[RTL](../../rtl/core/divider_iterative.sv) · [自检平台](../../verification/tb/divider_iterative_tb.sv) · [综合脚本](../../scripts/synth_divider_iterative.tcl)
+[RTL](../../../rtl/core/divider_iterative.sv) · [自检平台](../../../verification/tb/divider_iterative_tb.sv) · [综合脚本](../../../scripts/synth_divider_iterative.tcl)
 
 ## 实现与握手
 
@@ -13,7 +13,7 @@
 | E33 | 使用 E32 已更新的 Q 和 R，选择幅值并修正符号，寄存 result | 0 / 1 |
 | 特殊 E0 | 除零时商全一、余数为原被除数。有符号最小值除以 −1 时商为 0x80000000、余数为零 | 0 / 1 |
 
-有符号商向零截断，符号取两个输入符号异或，余数符号跟随被除数。无符号模式下 0x80000000 与 0xffffffff 走完整 32 轮。完成后 result 保持至下一次完成或复位。完成的下一沿可接受新请求，连续特殊请求可逐沿完成，每个有效沿对应一笔结果。[Step 11 整核验证](multicycle_mdu.md) 实测普通路径 39 拍、特殊路径 6 拍。
+有符号商向零截断，符号取两个输入符号异或，余数符号跟随被除数。无符号模式下 0x80000000 与 0xffffffff 走完整 32 轮。完成后 result 保持至下一次完成或复位。完成的下一沿可接受新请求，连续特殊请求可逐沿完成，每个有效沿对应一笔结果。[Step 11 整核验证](../multicycle_mdu/verification.md) 实测普通路径 39 拍、特殊路径 6 拍。
 
 ## 复现
 
