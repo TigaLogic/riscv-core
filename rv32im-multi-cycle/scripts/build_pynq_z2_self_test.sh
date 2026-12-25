@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Build the board self-test image. The last output line is its directory.
+set -euo pipefail
+arch_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+programs="$arch_dir/verification/programs"
+mkdir -p "$arch_dir/build/pynq_z2/program"
+run_dir="$(mktemp -d "$arch_dir/build/pynq_z2/program/run.XXXXXXXX")"
+cd "$run_dir"
+riscv64-unknown-elf-as -march=rv32im -mabi=ilp32 -o program.o "$programs/pynq_z2_self_test.S"
+riscv64-unknown-elf-ld -m elf32lriscv -Ttext=0 --no-relax -e _start -o program.elf program.o
+riscv64-unknown-elf-objcopy -O binary -j .text program.elf program.bin
+riscv64-unknown-elf-objdump -d -M no-aliases program.elf > disassembly.txt
+riscv64-unknown-elf-nm program.elf > symbols.txt
+python3 -B "$programs/pynq_z2_self_test.py"
+echo "$run_dir"

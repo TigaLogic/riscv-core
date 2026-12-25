@@ -2,9 +2,20 @@
 
 # Lab 02 — RV32IM 多周期 CPU
 
+## PYNQ-Z2 — 50 MHz 板级实现
+
+板级顶层提供 50 MHz 时钟、按钮复位、看门狗和 LED 状态。布线后建立余量 +0.876 ns，保持余量 +0.088 ns，全部约束和 DRC 通过，Bitstream 已生成。板级仿真在 XSim 和 Icarus 上通过，布线后网表的自检结果为 PASS。尚未烧录或上板。
+
+[规范](docs/specifications/pynq_z2_multicycle_top.md) · [仿真与实现结果](docs/experiments/pynq_z2_multicycle_top/verification.md) · [自检程序](verification/programs/pynq_z2_self_test.S)
+
+~~~bash
+bash scripts/run_pynq_z2_tb.sh iverilog
+bash scripts/run_pynq_z2_impl.sh 50
+~~~
+
 ## D3 — 首次故障捕获解耦
 
-Core 在首次故障前每拍预存故障信息，晚到的故障判断只驱动故障标志和原因。行为和拍数不变，224 个程序的轨迹与基线一致。System 在 50 MHz 的独立布线中通过完整时序，建立余量 +1.325 ns，保持余量 +0.054 ns。100 MHz 仍未通过，建立余量 −5.646 ns。另一项控制器授权改写因时序变差已撤回。尚未进行板级实现。
+Core 在首次故障前每拍预存故障信息，晚到的故障判断只驱动故障标志和原因。行为和拍数不变，224 个程序的轨迹与基线一致。System 在 50 MHz 的独立布线中通过完整时序，建立余量 +1.325 ns，保持余量 +0.054 ns。100 MHz 仍未通过，建立余量 −5.646 ns。另一项控制器授权改写因时序变差已撤回。
 
 [修改、验证与布线对比](docs/experiments/rv32im_multicycle_system/fault_capture/verification.md)
 
@@ -215,4 +226,4 @@ bash scripts/run_control_pkg_tb.sh iverilog
 
 XSim 2024.1.1 与 Icarus 11.0 均通过配置、编码、字段布局和端口检查。每次运行在 build/control_pkg/ 下创建独立目录。[验证记录](docs/experiments/control_pkg/verification.md)
 
-后续验收包括布线时序和 PYNQ-Z2（xc7z020clg400-1）板级测试。
+后续验收包括 PYNQ-Z2（xc7z020clg400-1）上板测试和 100 MHz 时序。

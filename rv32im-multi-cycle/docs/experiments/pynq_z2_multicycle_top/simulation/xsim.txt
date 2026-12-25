@@ -1,0 +1,81 @@
+#-----------------------------------------------------------
+# xsim v2024.1.1 (64-bit)
+# SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+# IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+# SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+# Start of session at: Fri Dec 25 12:23:14 2026
+# Process ID: 836734
+# Current directory: /home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/build/pynq_z2/xsim/run.Oj4In3hz
+# Command line: xsim -log simulation.log -mode tcl -source {xsim.dir/board/xsim_script.tcl}
+# Log file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/build/pynq_z2/xsim/run.Oj4In3hz/simulation.log
+# Journal file: /home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/build/pynq_z2/xsim/run.Oj4In3hz/xsim.jou
+# Running On        :shane-Alienware-16X-Aurora-AC16251
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.5 LTS
+# Processor Detail  :Intel(R) Core(TM) Ultra 9 275HX
+# CPU Frequency     :1850.036 MHz
+# CPU Physical cores:24
+# CPU Logical cores :24
+# Host memory       :33073 MB
+# Swap memory       :8192 MB
+# Total Virtual     :41266 MB
+# Available Virtual :27900 MB
+#-----------------------------------------------------------
+source xsim.dir/board/xsim_script.tcl
+# xsim {board} -testplusarg period=20 -wdb {board.wdb} -autoloadwcfg -tclbatch {run.tcl} -onerror quit
+Time resolution is 1 ps
+source run.tcl
+## log_wave /pynq_z2_multicycle_top_tb/*
+## log_wave /pynq_z2_multicycle_top_tb/dut/*
+## run all
+CHECK 1: reset, LEDs off (LED=0000)
+CPU clock period: 20.000 ns
+CHECK 2: CPU running (LED=1001)
+CHECK 3: self-test passed (LED=1010)
+CHECK 4: PASS stays on (LED=1010)
+CHECK 5: reset, LEDs off (LED=0000)
+CHECK 6: CPU running (LED=1001)
+CHECK 7: reset, LEDs off (LED=0000)
+CHECK 8: CPU running (LED=1001)
+CHECK 9: self-test passed after restart (LED=1010)
+CHECK 10: PASS stays on (LED=1010)
+CHECK 11: lost lock, LEDs off (LED=0000)
+CHECK 12: reset, LEDs off (LED=0000)
+CHECK 13: CPU running (LED=1001)
+CHECK 14: self-test failure routine (LED=1100)
+CHECK 15: FAIL stays on (LED=1100)
+CHECK 16: reset, LEDs off (LED=0000)
+CHECK 17: CPU running (LED=1001)
+CHECK 18: EBREAK without signature (LED=1100)
+CHECK 19: FAIL stays on (LED=1100)
+CHECK 20: reset, LEDs off (LED=0000)
+CHECK 21: CPU running (LED=1001)
+CHECK 22: ECALL (LED=1100)
+CHECK 23: FAIL stays on (LED=1100)
+CHECK 24: reset, LEDs off (LED=0000)
+CHECK 25: CPU running (LED=1001)
+CHECK 26: illegal instruction (LED=1100)
+CHECK 27: FAIL stays on (LED=1100)
+CHECK 28: reset, LEDs off (LED=0000)
+CHECK 29: CPU running (LED=1001)
+CHECK 30: signature with ECALL (LED=1100)
+CHECK 31: FAIL stays on (LED=1100)
+CHECK 32: reset, LEDs off (LED=0000)
+CHECK 33: CPU running (LED=1001)
+CHECK 34: overwritten signature (LED=1100)
+CHECK 35: FAIL stays on (LED=1100)
+CHECK 36: reset, LEDs off (LED=0000)
+CHECK 37: CPU running (LED=1001)
+CHECK 38: signature followed by EBREAK (LED=1010)
+CHECK 39: reset, LEDs off (LED=0000)
+CHECK 40: CPU running (LED=1001)
+CHECK 41: watchdog timeout (LED=1100)
+CHECK 42: reset, LEDs off (LED=0000)
+CHECK 43: CPU running (LED=1001)
+CHECK 44: self-test passed after failures (LED=1010)
+CHECK 45: PASS stays on (LED=1010)
+PASS: pynq_z2_multicycle_top 45 LED checks, 969 traced commits
+$finish called at time : 1446486 ns : File "/home/shane/Desktop/digital_ic/riscv-core/rv32im-multi-cycle/verification/tb/pynq_z2_multicycle_top_tb.sv" Line 206
+run: Time (s): cpu = 00:00:00.47 ; elapsed = 00:00:06 . Memory (MB): peak = 1447.719 ; gain = 0.000 ; free physical = 7319 ; free virtual = 26487
+## quit
+INFO: [Common 17-206] Exiting xsim at Fri Dec 25 12:23:22 2026...
