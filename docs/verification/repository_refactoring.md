@@ -2,6 +2,8 @@
 
 基线为 `0888c1dbb5659aab1a58d52eadf3ece225b89b72` 加本地工作区。使用 Icarus 11.0、Vivado 和 XSim 2024.1.1，PYNQ-Z2，xc7z020clg400-1。记录对应 refactor/repository-architecture 工作树。迁移关系、源文件依赖及复现方法见[架构文档](../development/repository_architecture.md)。
 
+2026-12-30 改写合并提交标题后，基线提交 `0888c1dbb5659aab1a58d52eadf3ece225b89b72` 对应现在的 `fe1a7ebecae81a37a4d2a30c3d454bfb96dd7b4c`（v0.2.0），文件内容不变。仓库文档和原始记录中的旧哈希保持原样。
+
 ## 使用正式路径的复验
 
 移除兼容链接前后，两个核均执行 Icarus 回归。Lab 01 的 PASS、TRACE 和检查输出逐行一致。Lab 02 采用同一份外部套件执行完整回归，224 个程序的 trace.txt 和 comparison.log 分别与本轮整理前逐字节一致。两个核均经过 XSim 整核自检、Vivado 独立综合与完整板级实现。复验的时序和资源用量与下表相同。下方 migration_evidence 目录保留首次迁移的原始记录。
