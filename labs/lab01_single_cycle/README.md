@@ -4,6 +4,8 @@
 
 Run commands from the repository root. `make sim CORE=single_cycle` · `make regression CORE=single_cycle` · [RTL](../../configs/single_cycle/rtl.f) · [Migration checks](../../docs/verification/repository_refactoring.md)
 
+Lab 03 [CoreMark RTL simulation](../../reports/coremark/README.md) (Chinese) uses `make coremark CORE=single_cycle`. The performance run achieved 20.18 iterations/s at a modeled 6.25 MHz. The benchmark memory configuration was tested in simulation only.
+
 ## Instruction Memory (IMEM)
 
 Independent instruction ROM for the RV32IM Single-Cycle Architecture v0.1, targeting PYNQ-Z2 (XC7Z020). The default capacity is 256 × 32 bits (1 KiB). Asynchronous instruction fetch uses a 32-bit byte address, returns a 32-bit instruction and asserts an access fault for misaligned or out-of-range addresses. The ROM supports a configurable aligned base, positive depth and optional word-oriented hex initialization. Uninitialized words are zero.

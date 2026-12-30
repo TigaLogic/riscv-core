@@ -4,6 +4,8 @@
 
 下列命令从仓库根目录运行。`make sim CORE=single_cycle` · `make regression CORE=single_cycle` · [RTL](../../configs/single_cycle/rtl.f) · [迁移验证](../../docs/verification/repository_refactoring.md)
 
+Lab03 的[跨核 CoreMark RTL 仿真](../../reports/coremark/README.md)使用 `make coremark CORE=single_cycle`。按 6.25 MHz 折算，性能组为 20.18 次迭代每秒。基准使用独立的仿真存储器配置，未上板。
+
 ## 指令存储器（IMEM）
 
 面向 RV32IM Single-Cycle Architecture v0.1 的独立指令 ROM，目标板为 PYNQ-Z2（XC7Z020）。默认容量为 256 × 32 bit（1 KiB）。异步取指使用 32 位字节地址，输出 32 位指令，并对非对齐或越界访问置位访问故障信号。支持配置对齐的基地址、正数深度和可选的按字组织的十六进制初始化文件。未初始化的存储字为零。

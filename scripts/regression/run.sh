@@ -9,7 +9,7 @@ esac
 target=$1
 case "$target" in
     impl) base=build/pynq_z2 ;;
-    coremark) echo "NOT IMPLEMENTED: CoreMark" >&2; exit 2 ;;
+    coremark) exec bash scripts/benchmarks/run_coremark.sh ;;
     sim|regression|synth) base=build ;;
     *) exit 2 ;;
 esac

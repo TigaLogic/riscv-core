@@ -4,6 +4,8 @@
 
 Run commands from the repository root. `make sim CORE=multi_cycle` · `make regression CORE=multi_cycle` · [RTL](../../configs/multi_cycle/rtl.f) · [Migration checks](../../docs/verification/repository_refactoring.md)
 
+Lab 03 [CoreMark RTL simulation](../../reports/coremark/README.md) (Chinese) uses `make coremark CORE=multi_cycle`. The performance run achieved 29.31 iterations/s at a modeled 50 MHz. The benchmark memory configuration was tested in simulation only.
+
 A single-issue, in-order 32-bit RISC-V CPU. One instruction runs at a time. A 20-state controller shares one ALU across the execution stages, with separate synchronous block memories for instructions and data. The target FPGA is PYNQ-Z2 (xc7z020clg400-1).
 
 **Status: the 50 MHz board implementation meets all timing constraints and DRC, and its self-test passes on the board. 100 MHz timing is not met.**
@@ -159,7 +161,7 @@ The [experiment index](docs/experiments/index.md#时序演进) compares timing b
 
 - Board setup slack at 50 MHz is below 1 ns and comes from a single implementation run. Recheck timing after changing the RTL or the ROM image.
 - The on-board test was a short run on one board and shows only the final PASS signature. The commit trace is checked in simulation only.
-- Only the 46 compatible riscv-tests programs were run. The official architectural test suite and CoreMark have not been run.
+- Only the 46 compatible riscv-tests programs were run. The official architectural test suite has not been run.
 
 ## Documentation
 

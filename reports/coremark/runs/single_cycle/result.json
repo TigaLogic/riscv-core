@@ -1,0 +1,68 @@
+{
+  "config": "single_cycle",
+  "mode": "RTL simulation",
+  "performance": {
+    "iterations": 320,
+    "hz": 6250000,
+    "cycles": 99123888,
+    "retired": 99123888,
+    "cpi": 1.0,
+    "ipc": 1.0,
+    "seconds": 15.85982208,
+    "mul": 3006720,
+    "div": 0,
+    "crc": [
+      "e9f5",
+      "e714",
+      "1fd7",
+      "8e3a",
+      "988c"
+    ],
+    "events": {
+      "mdu": 0,
+      "memory": 0,
+      "load_use": 0,
+      "redirect": 0
+    },
+    "nonretiring": {
+      "mdu": 0,
+      "memory": 0,
+      "load_use": 0,
+      "redirect": 0,
+      "other": 0
+    },
+    "iterations_per_sec": 20.17677111293294,
+    "per_mhz": 3.2282833780692703
+  },
+  "validation": {
+    "iterations": 320,
+    "hz": 6250000,
+    "cycles": 99350492,
+    "retired": 99350492,
+    "cpi": 1.0,
+    "ipc": 1.0,
+    "seconds": 15.89607872,
+    "mul": 3006720,
+    "div": 0,
+    "crc": [
+      "18f2",
+      "e3c1",
+      "0747",
+      "8d84",
+      "977c"
+    ],
+    "events": {
+      "mdu": 0,
+      "memory": 0,
+      "load_use": 0,
+      "redirect": 0
+    },
+    "nonretiring": {
+      "mdu": 0,
+      "memory": 0,
+      "load_use": 0,
+      "redirect": 0,
+      "other": 0
+    }
+  }
+}

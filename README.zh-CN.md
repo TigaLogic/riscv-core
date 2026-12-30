@@ -12,7 +12,7 @@ Lab 是按顺序推进的学习和验收里程碑。一个 CPU 版本可经历�
 |---|---|---|
 | 01 | [单周期 single_cycle](labs/lab01_single_cycle/README.zh-CN.md) | 组合 MDU、异步读。已有 6.25 MHz 板测 |
 | 02 | [多周期 multi_cycle](labs/lab02_multi_cycle/README.zh-CN.md) | FSM、同步 BRAM。已有 50 MHz 板测，100 MHz 未通过 |
-| 03 | [五级流水线 pipeline5](labs/lab03_five_stage_pipeline/README.zh-CN.md) | IF/ID/EX/MEM/WB、阻塞 MDU。03.21 通过 50 MHz 实板自检和 BTN0 重启验证。03.22 基准待做 |
+| 03 | [五级流水线 pipeline5](labs/lab03_five_stage_pipeline/README.zh-CN.md) | IF/ID/EX/MEM/WB、阻塞 MDU。03.21 通过 50 MHz 实板自检和 BTN0 重启验证。03.22 CoreMark RTL 仿真通过 |
 | 04 | CSR、陷阱与中断 | 计划 |
 | 05 | PMP 与特权模式 | 计划 |
 | 06 | ISA 扩展 | 计划 |
@@ -33,6 +33,8 @@ Lab 是按顺序推进的学习和验收里程碑。一个 CPU 版本可经历�
 | pipeline5 | [36 项](configs/pipeline5/rtl.f) | [配置](configs/pipeline5/core.sh) | 同步存储器，整核默认 ENABLE_M=0，RV32IM 回归和板顶启用 M |
 
 从仓库根运行。需要 Bash、GNU Make、Python 3.9+、Icarus 11、RISC-V GNU Binutils。XSim、综合和实现需要 Vivado 2024.1 系列，流水线绘图还需 matplotlib。test 与 sim 执行整核冒烟。前两核默认 Icarus，可选 SIM=xsim。流水线沿用双模拟器比较，完整回归还包括单元综合、冒险、随机、波形和板级行为测试。无 CORE 的 regression 顺序运行三核。Lab02 和 Lab03 可用 SUITE 追加 46 个外部程序。输出位于 build 下。
+
+`make coremark` 在三核 RTL 上运行两组种子，包括流水线 DIV_STEPS=1/2/4。需要 Verilator 5、主机 GCC/G++ 和 RISC-V GCC 工具链。未指定 COREMARK_DIR 时首次运行获取固定版本的 EEMBC 源码。`make coremark MODE=debug` 可短跑自检，不计分。按 6.25/50/50 MHz 模拟时钟折算，三核性能组分别为 20.18/29.31/83.87 次迭代每秒。[环境、适用范围与日志](reports/coremark/README.md)
 
 ```bash
 make help

@@ -12,7 +12,7 @@ Labs are ordered learning and validation milestones. One CPU version can span mu
 |---|---|---|
 | 01 | [Single cycle](labs/lab01_single_cycle/README.md) | Combinational MDU, asynchronous reads. Prior 6.25 MHz board test |
 | 02 | [Multi-cycle](labs/lab02_multi_cycle/README.md) | FSM, synchronous BRAM. Prior 50 MHz board test. Missed 100 MHz |
-| 03 | [Five-stage pipeline](labs/lab03_five_stage_pipeline/README.md) | IF/ID/EX/MEM/WB, blocking MDU. 03.21 board self-test and BTN0 restart passed at 50 MHz. 03.22 benchmarks pending |
+| 03 | [Five-stage pipeline](labs/lab03_five_stage_pipeline/README.md) | IF/ID/EX/MEM/WB, blocking MDU. 03.21 board self-test and BTN0 restart passed at 50 MHz. 03.22 CoreMark RTL runs passed |
 | 04 | CSRs, traps and interrupts | Planned |
 | 05 | PMP and privilege | Planned |
 | 06 | ISA extensions | Planned |
@@ -33,6 +33,8 @@ Labs are ordered learning and validation milestones. One CPU version can span mu
 | pipeline5 | [36 sources](configs/pipeline5/rtl.f) | [Config](configs/pipeline5/core.sh) | Synchronous memory. The core defaults to ENABLE_M=0. RV32IM tests and board enable M |
 
 Run from the repository root with Bash, GNU Make, Python 3.9+, Icarus 11 and GNU RISC-V Binutils. XSim, synthesis and implementation require Vivado 2024.1 series. Waveform plots require matplotlib. Both test and sim run a system smoke test. The first two cores default to Icarus and accept SIM=xsim. The pipeline compares both simulators. Its full regression includes unit synthesis, hazards, random tests, waveforms and board simulation. Without CORE, regression runs all three in order. For Labs 02 and 03, SUITE adds 46 external programs. Outputs go under build.
+
+`make coremark` runs both CoreMark seed sets on all three RTL cores, including pipeline DIV_STEPS=1/2/4. It requires Verilator 5, host GCC/G++ and a RISC-V GCC toolchain. The first run fetches pinned EEMBC sources unless COREMARK_DIR is set. Use `make coremark MODE=debug` for a short unscored test. With modeled clocks of 6.25/50/50 MHz, the performance runs achieved 20.18/29.31/83.87 iterations per second. These are RTL simulation results. [Setup, scope and logs](reports/coremark/README.md) (Chinese)
 
 ```bash
 make help

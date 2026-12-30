@@ -1,0 +1,17 @@
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 524633014
+Total time (secs): 10.492660
+Iterations/Sec   : 83.868149
+Iterations       : 880
+Compiler version : GCC 12.2.0
+Compiler flags   : -march=rv32im -mabi=ilp32 -O2 -ffreestanding -fno-builtin -fno-common -msmall-data-limit=0 -mstrict-align -nostdlib -static -Wl,--no-relax,--build-id=none
+Memory location  : IMEM code, static data in DMEM
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[0]crcfinal      : 0x33ff
+Correct operation validated. See README.md for run and reporting rules.
+CoreMark 1.0 : 83.868149 / GCC 12.2.0 -march=rv32im -mabi=ilp32 -O2 -ffreestanding -fno-builtin -fno-common -msmall-data-limit=0 -mstrict-align -nostdlib -static -Wl,--no-relax,--build-id=none / IMEM code, static data in DMEM
+RTL cycles=524633014 retired=272588042 mul=8268480 div=0 24805440 61586798 44630879 36939019 8268480 21014870 11725218 7288530 203747874

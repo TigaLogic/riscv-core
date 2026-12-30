@@ -2,7 +2,7 @@
 
 # Lab 03 — RV32IM 五级流水线
 
-**当前进度**　03.1–03.21 已完成。50 MHz 实板自检通过，03.22 基准待做。下文各节记录当时状态。见[任务清单](../../reports/restructuring/task_migration_manifest.md)与[接入前说明](docs/import/README.zh-CN.md)。
+**当前进度**　03.1–03.22 已完成。03.21 通过 50 MHz 实板自检，03.22 通过 CoreMark RTL 仿真。下文各节记录当时状态。见[任务清单](../../reports/restructuring/task_migration_manifest.md)与[接入前说明](docs/import/README.zh-CN.md)。
 
 目标为 PYNQ-Z2 上的单发射顺序 IF/ID/EX/MEM/WB 核，采用独立同步指令和数据存储器及阻塞式 MDU。当前目标频率 50 MHz，功能全部完成后再在微架构不变的前提下向 100 MHz 优化。03.1–03.2 已完成设计，03.3 提供通用单槽弹性寄存器。03.13 已集成 RV32I 整核，03.16 已接入 MDU。
 
@@ -129,3 +129,7 @@ bash scripts/simulation/pipeline5/run_pipeline_register.sh
 ## 03.21 PYNQ-Z2 实板验证
 
 2026-12-29，使用 Vivado 2024.1.1 将 50 MHz 自检位流通过 JTAG 下载到一块 PYNQ-Z2 的 PL。DONE 和 EOS 均为 1，CRC 错误为 0。用户确认下载后仅 LD3 和 LD1 亮，按住 BTN0 四灯全灭，松开后 LD3 和 LD1 恢复。自检和按键重启通过（1010 → 0000 → 1010）。[实板记录与日志](docs/experiments/pynq_z2_pipeline_top/hardware_2026-12-29/verification.md)
+
+## 03.22 CoreMark 与除法微基准
+
+`make coremark CORE=pipeline5` 默认使用 DIV_STEPS=2。运行 `make coremark` 比较三核及流水线的 1、2、4 步配置。两组种子均通过 10 秒和 CRC 检查。流水线性能组每次迭代约 596,174 拍，按 50 MHz 折算为 83.87 次/秒，CPI 为 1.925。计时区间没有除法指令，三种配置结果一致。独立微基准的 256 条除法和求余指令连同循环检查分别耗时 9,853、5,757、3,709 拍。本次仅做 RTL 仿真。[复现命令与原始结果](../../reports/coremark/README.md)

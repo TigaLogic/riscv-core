@@ -2,7 +2,7 @@
 
 # Lab 03 — RV32IM Five-Stage Pipeline
 
-**Current status**　Tasks 03.1–03.21 are complete. The 50 MHz board self-test passed. Benchmarks (03.22) are pending. Each section below describes its own stage. See the [task manifest](../../reports/restructuring/task_migration_manifest.md) and [pre-integration note](docs/import/README.md).
+**Current status**　Tasks 03.1–03.22 are complete. The 50 MHz board self-test (03.21) and CoreMark RTL simulations (03.22) passed. Each section below describes its own stage. See the [task manifest](../../reports/restructuring/task_migration_manifest.md) and [pre-integration note](docs/import/README.md).
 
 The target is a single-issue in-order IF/ID/EX/MEM/WB core with separate synchronous instruction and data memories and a blocking MDU on PYNQ-Z2. The current target is 50 MHz. Timing work toward 100 MHz follows once all functions are complete, without changing the microarchitecture. Tasks 03.1–03.2 cover design. Task 03.3 provides one reusable elastic slot. Task 03.13 integrates the RV32I core. Task 03.16 connects the MDU.
 
@@ -129,3 +129,7 @@ The routed board design meets 50 MHz with +1.805 ns setup and +0.098 ns hold sla
 ## 03.21 PYNQ-Z2 hardware validation
 
 On 2026-12-29, Vivado 2024.1.1 loaded the 50 MHz self-test bitstream into the PL of one PYNQ-Z2 via JTAG. DONE and EOS were high and the CRC error flag was clear. The user confirmed that only LD3 and LD1 lit after programming, all four LEDs went dark while BTN0 was held, and LD3 and LD1 lit again on release. The self-test and restart passed (1010 → 0000 → 1010). [Hardware record and logs](docs/experiments/pynq_z2_pipeline_top/hardware_2026-12-29/verification.md) (Chinese)
+
+## 03.22 CoreMark and division microbenchmark
+
+`make coremark CORE=pipeline5` defaults to DIV_STEPS=2. Run `make coremark` to compare the three cores and pipeline settings of 1, 2 and 4 steps. Both seed sets passed the 10-second and CRC checks. The pipeline used about 596,174 cycles per performance iteration, or 83.87 iterations/s at a modeled 50 MHz and 1.925 CPI. No division instructions retired in the timing interval. All three settings gave identical results. A separate loop with 256 divide/remainder instructions and checks took 9,853, 5,757 and 3,709 cycles respectively. These measurements cover RTL simulation only. [Commands and results](../../reports/coremark/README.md) (Chinese)

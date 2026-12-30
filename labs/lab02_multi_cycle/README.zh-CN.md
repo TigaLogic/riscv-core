@@ -4,6 +4,8 @@
 
 下列命令从仓库根目录运行。`make sim CORE=multi_cycle` · `make regression CORE=multi_cycle` · [RTL](../../configs/multi_cycle/rtl.f) · [迁移验证](../../docs/verification/repository_refactoring.md)
 
+Lab03 的[跨核 CoreMark RTL 仿真](../../reports/coremark/README.md)使用 `make coremark CORE=multi_cycle`。按 50 MHz 折算，性能组为 29.31 次迭代每秒。基准使用独立的仿真存储器配置，未上板。
+
 单发射、顺序执行的 32 位 RISC-V CPU。同一时刻只执行一条指令，20 状态控制器分阶段复用一个 ALU，指令和数据使用独立的同步块存储器。目标 FPGA 为 PYNQ-Z2（xc7z020clg400-1）。
 
 **当前状态：50 MHz 板级实现通过全部时序约束和 DRC，上板自检 PASS。100 MHz 时序未通过。**
@@ -159,7 +161,7 @@ bash scripts/synthesis/multi_cycle/run_step14_route.sh system 100
 
 - 板级 50 MHz 建立余量不足 1 ns，且只实现过一次。修改 RTL 或 ROM 镜像后须重新检查时序。
 - 上板只在一块板上短时运行，只观察最终 PASS 签名，逐条提交轨迹仅在仿真中核对。
-- riscv-tests 只运行了兼容的 46 个程序。官方架构测试套件和 CoreMark 尚未执行。
+- riscv-tests 只运行了兼容的 46 个程序。官方架构测试套件尚未执行。
 
 ## 文档索引
 

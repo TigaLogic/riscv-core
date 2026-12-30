@@ -4,7 +4,7 @@
 
 Lab 记录学习、实现与验收的过程。一个 Lab 可以验证多个 CPU，一个 CPU 可以跨多个 Lab 迭代。Lab 的历史结果随当时设计和配置归档。生产核有独立的配置、兼容性约定与版本周期，Lab11 的验收不冻结生产核。embedded、high_performance、production 和 RV64 均为规划，出现真实实现再创建目录。RV32 与 RV64 的微架构分别实现。
 
-按 Lab01 单周期、02 多周期、03 五级流水线、04 CSR/陷阱/中断、05 PMP/特权、06 ISA 扩展、07 Cache、08 AXI、09 分支预测、10 非阻塞执行、11 调试/RTOS/核集成顺序推进。完成 Lab08 后启动 Phase 3 和魔塔 SoC 集成，继续依次验证 09–11。每个阶段须独立审核。现阶段只维护前三核，Lab03 [任务表](../../labs/lab03_five_stage_pipeline/docs/architecture/task_plan.md)中的 [03.21 实板验收](../../labs/lab03_five_stage_pipeline/docs/experiments/pynq_z2_pipeline_top/hardware_2026-12-29/verification.md)已通过，03.22 基准待执行。
+按 Lab01 单周期、02 多周期、03 五级流水线、04 CSR/陷阱/中断、05 PMP/特权、06 ISA 扩展、07 Cache、08 AXI、09 分支预测、10 非阻塞执行、11 调试/RTOS/核集成顺序推进。完成 Lab08 后启动 Phase 3 和魔塔 SoC 集成，继续依次验证 09–11。每个阶段须独立审核。现阶段只维护前三核，Lab03 [任务表](../../labs/lab03_five_stage_pipeline/docs/architecture/task_plan.md)中的 [03.21 实板验收](../../labs/lab03_five_stage_pipeline/docs/experiments/pynq_z2_pipeline_top/hardware_2026-12-29/verification.md)已通过，[03.22 三核 CoreMark RTL 仿真](../../reports/coremark/README.md)已通过。
 
 ## 依赖与所有权
 
