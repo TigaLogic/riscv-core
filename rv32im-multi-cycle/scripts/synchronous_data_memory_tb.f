@@ -1,1 +1,0 @@
-verification/tb/synchronous_data_memory_tb.sv

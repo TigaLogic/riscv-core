@@ -1,60 +1,95 @@
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-# RISC-V Core
+# Phase 2 · RISC-V Core Development
 
-目标 FPGA 为 PYNQ-Z2（XC7Z020）。各微架构独立实现，共用 [common/rtl](common/rtl/) 中的寄存器堆、ALU、立即数生成器及配套编码包。
+本项目以 RV32IM 为起点，面向可配置、可复用的嵌入式 RV32 处理器 IP。各核独立控制时序，通过显式接口共享 [公共 RTL](rtl/common/)。目前验证范围是 RV32I 和 M 扩展的既有实现，指令覆盖、异常与存储限制见各 Lab 记录。
 
-## 微架构路线
+## 六个里程碑与 Lab 路线
 
-| 微架构 | 状态 |
-|---|---|
-| [RV32IM 单周期](rv32im-single-cycle/README.zh-CN.md) | 当前开发，指令存储器（IMEM）、程序计数器（PC）、取指集成、寄存器堆（RF）、立即数生成器（ImmGen）、算术逻辑单元（ALU）、指令译码与控制单元、分支比较单元、下一 PC 控制、数据存储器（DMEM）及访存单元（LSU）行为验证及综合通过，RV32I 整核集成、功能验证及系统综合完成，独立乘除法单元（MDU）和 RV32IM 整核集成、功能验证及系统综合完成，PYNQ-Z2 FPGA 实现、Bitstream 生成及上板验证完成 |
-| [RV32IM 多周期](rv32im-multi-cycle/README.zh-CN.md) | 完成。两种仿真器各通过 224 个程序的逐提交对比，[PYNQ-Z2 50 MHz 实现](rv32im-multi-cycle/docs/experiments/pynq_z2_multicycle_top/verification.md)通过时序，上板自检 PASS。100 MHz 未通过。[实验记录索引](rv32im-multi-cycle/docs/experiments/index.md) |
-| RV32IM 流水线 | 规划中 |
-| RV64IM 流水线 | 规划中 |
+| 里程碑 | Lab 与目标 | 整核状态 |
+|---|---|---|
+| [single_cycle](labs/lab01_single_cycle/README.zh-CN.md) | 01 单周期 | IMPLEMENTED · SIMULATED · SYNTHESIZED · TIMING VERIFIED · HARDWARE VERIFIED (6.25 MHz) |
+| [multi_cycle](labs/lab02_multi_cycle/README.zh-CN.md) | 02 多周期 | IMPLEMENTED · SIMULATED · SYNTHESIZED · TIMING VERIFIED · HARDWARE VERIFIED (50 MHz)，100 MHz 未收敛 |
+| [pipeline5](labs/lab03_pipeline5/README.zh-CN.md) | 03 五级阻塞流水线 | DESIGNED，待正式接入 |
+| embedded | 04 CSR、陷阱与中断 → 05 特权与 PMP → 06 ISA 扩展与取指优化 → 07 缓存和存储子系统 → 08 总线和内存顺序 | PLANNED |
+| high_performance | 09 分支预测 → 10 非阻塞执行 | PLANNED |
+| production | 11 调试、RTOS 与核验收 | PLANNED，内部工程目标 |
 
-## 当前实现
+## 目录与构建
 
-- [系统架构 v0.1](rv32im-single-cycle/docs/architecture/RV32IM_System_Architecture_v0.1.png)
-- [单周期数据通路 v0.2](rv32im-single-cycle/docs/architecture/RV32IM_Single_Cycle_Datapath_v0.2.png)
-- [指令存储器（IMEM）设计规范](rv32im-single-cycle/docs/specifications/instruction_memory.md)
-- [指令存储器（IMEM）验证记录](rv32im-single-cycle/docs/experiments/instruction_memory/verification.md)
-- [程序计数器（PC）设计规范](rv32im-single-cycle/docs/specifications/program_counter.md)
-- [程序计数器（PC）验证记录](rv32im-single-cycle/docs/experiments/program_counter/verification.md)
-- [取指架构](rv32im-single-cycle/docs/architecture/instruction_fetch.md)
-- [取指集成设计规范](rv32im-single-cycle/docs/specifications/instruction_fetch.md)
-- [取指集成验证记录](rv32im-single-cycle/docs/experiments/instruction_fetch/verification.md)
-- [寄存器堆（RF）设计规范](rv32im-single-cycle/docs/specifications/register_file.md)
-- [寄存器堆（RF）验证记录](rv32im-single-cycle/docs/experiments/register_file/verification.md)
-- [立即数生成器（ImmGen）设计规范](rv32im-single-cycle/docs/specifications/immediate_generator.md)
-- [立即数生成器（ImmGen）验证记录](rv32im-single-cycle/docs/experiments/immediate_generator/verification.md)
-- [算术逻辑单元（ALU）设计规范](rv32im-single-cycle/docs/specifications/alu.md)
-- [算术逻辑单元（ALU）验证记录](rv32im-single-cycle/docs/experiments/alu/verification.md)
-- [指令译码与控制单元设计规范](rv32im-single-cycle/docs/specifications/instruction_decoder.md)
-- [指令译码控制信号表](rv32im-single-cycle/docs/specifications/instruction_decoder_control_table.md)
-- [指令译码验证记录](rv32im-single-cycle/docs/experiments/instruction_decoder/verification.md)
-- [分支比较单元设计规范](rv32im-single-cycle/docs/specifications/branch_unit.md)
-- [分支比较单元验证记录](rv32im-single-cycle/docs/experiments/branch_unit/verification.md)
-- [下一 PC 控制设计规范](rv32im-single-cycle/docs/specifications/next_pc_logic.md)
-- [下一 PC 控制验证记录](rv32im-single-cycle/docs/experiments/next_pc_logic/verification.md)
-- [数据存储器（DMEM）设计规范](rv32im-single-cycle/docs/specifications/data_memory.md)
-- [数据存储器（DMEM）验证记录](rv32im-single-cycle/docs/experiments/data_memory/verification.md)
-- [访存单元（LSU）设计规范](rv32im-single-cycle/docs/specifications/load_store_unit.md)
-- [访存单元（LSU）验证记录](rv32im-single-cycle/docs/experiments/load_store_unit/verification.md)
-- [RV32I Core 实际集成架构](rv32im-single-cycle/docs/architecture/rv32i_core_integration.md)
-- [RV32I Core 集成设计规范](rv32im-single-cycle/docs/specifications/rv32i_core.md)
-- [RV32I Core 集成验证记录](rv32im-single-cycle/docs/experiments/rv32i_core/verification.md)
-- [乘除法单元（MDU）设计规范](rv32im-single-cycle/docs/specifications/mdu.md)
-- [乘除法单元（MDU）验证记录](rv32im-single-cycle/docs/experiments/mdu/verification.md)
-- [RV32IM Core 实际集成架构](rv32im-single-cycle/docs/architecture/rv32im_core_integration.md)
-- [RV32IM Core 集成设计规范](rv32im-single-cycle/docs/specifications/rv32im_core.md)
-- [RV32IM Core 集成验证记录](rv32im-single-cycle/docs/experiments/rv32im_core/verification.md)
-- [PYNQ-Z2 FPGA 实际架构](rv32im-single-cycle/docs/architecture/pynq_z2_implementation.md)
-- [PYNQ-Z2 顶层规范](rv32im-single-cycle/docs/specifications/pynq_z2_top.md)
-- [RV32IM 最终控制信号表](rv32im-single-cycle/docs/specifications/rv32im_instruction_decoder_control_table.md)
-- [系统验证与 FPGA 实现记录](rv32im-single-cycle/docs/experiments/pynq_z2/verification.md)
-- [PYNQ-Z2 上板操作说明](rv32im-single-cycle/docs/experiments/pynq_z2/board_programming.md)
-- [Lab 01 实际上板验证记录](rv32im-single-cycle/docs/experiments/pynq_z2/board_validation.md)
+[工程架构](docs/development/repository_architecture.md) 说明源码、配置和依赖。核位于 `rtl/cores/rv32/`，验证位于 `verification/cores/`，程序位于 `software/tests/`，板级工程位于 `fpga/pynq_z2/`。从仓库根执行，CORE 可取 single_cycle 或 multi_cycle。需要 Bash、GNU Make、Python 3.9+、Icarus 11、RISC-V GNU Binutils 和 Vivado 2024.1 系列。
+
+```bash
+make sim CORE=single_cycle
+make regression CORE=multi_cycle
+source /path/to/Vivado/2024.1/settings64.sh
+make sim CORE=multi_cycle SIM=xsim
+make synth CORE=single_cycle
+make impl CORE=multi_cycle
+```
+
+PYNQ-Z2 使用 xc7z020clg400-1。默认仿真使用 Icarus。综合为独立设计分析，板级实现生成位流。每次构建使用独立的 `build/` 子目录。[迁移回归记录](docs/verification/repository_refactoring.md) 区分本次运行与历史板测。Lab 02 历史 224 个程序中，默认运行 178 个，其余 46 个需要 `SUITE=/path/to/riscv-tests`。CoreMark 尚无分数，BENCHMARK VERIFIED 待测。未来核及 CoreMark 入口返回非零。
+
+复现 224 个程序可执行下列命令。板测记录见 [Lab 01](labs/lab01_single_cycle/docs/experiments/pynq_z2/board_validation.md) 与 [Lab 02](labs/lab02_multi_cycle/docs/experiments/pynq_z2_multicycle_top/verification.md)。指令约束、模块接口和工具细节见[单周期手册](labs/lab01_single_cycle/README.zh-CN.md)和[多周期手册](labs/lab02_multi_cycle/README.zh-CN.md)。
+
+```bash
+make regression CORE=multi_cycle SUITE=/path/to/riscv-tests
+```
+
+两个核均已重新通过 Icarus 回归、XSim 整核测试、综合与板级实现。Lab 02 的 224 个程序共 127,504 次提交，迁移前后轨迹一致。重新布线的建立余量分别为 +14.480 ns 和 +0.876 ns。HARDWARE VERIFIED 引用历史上板自检。
+
+## 源码与配置
+
+| 入口 | 单周期 | 多周期 |
+|---|---|---|
+| 编译顺序 | [19 个源文件](configs/single_cycle/rtl.f) | [23 个源文件](configs/multi_cycle/rtl.f) |
+| 顶层、回归与时钟 | [single_cycle](configs/single_cycle/core.sh) | [multi_cycle](configs/multi_cycle/core.sh) |
+| 支持范围 | 40 条 RV32I 指令助记符及 8 条 M 扩展指令 | 38 条 RV32I 指令和 8 条 M 扩展指令正常提交，ECALL 和 EBREAK 停机 |
+
+两个核均使用独立指令和数据存储器。CSR、中断、特权模式、压缩指令和缓存属于后续实验。编译清单以仓库根目录为基准。板级时钟、复位和引脚约束集中在 [PYNQ-Z2](fpga/pynq_z2/)。回归产物与位流分别写入 `build/<core>/` 和 `build/pynq_z2/<core>/`。
+
+## Lab 01 实现与历史证据
+
+- [系统架构 v0.1](labs/lab01_single_cycle/docs/architecture/RV32IM_System_Architecture_v0.1.png)
+- [单周期数据通路 v0.2](labs/lab01_single_cycle/docs/architecture/RV32IM_Single_Cycle_Datapath_v0.2.png)
+- [指令存储器（IMEM）设计规范](labs/lab01_single_cycle/docs/specifications/instruction_memory.md)
+- [指令存储器（IMEM）验证记录](labs/lab01_single_cycle/docs/experiments/instruction_memory/verification.md)
+- [程序计数器（PC）设计规范](labs/lab01_single_cycle/docs/specifications/program_counter.md)
+- [程序计数器（PC）验证记录](labs/lab01_single_cycle/docs/experiments/program_counter/verification.md)
+- [取指架构](labs/lab01_single_cycle/docs/architecture/instruction_fetch.md)
+- [取指集成设计规范](labs/lab01_single_cycle/docs/specifications/instruction_fetch.md)
+- [取指集成验证记录](labs/lab01_single_cycle/docs/experiments/instruction_fetch/verification.md)
+- [寄存器堆（RF）设计规范](labs/lab01_single_cycle/docs/specifications/register_file.md)
+- [寄存器堆（RF）验证记录](labs/lab01_single_cycle/docs/experiments/register_file/verification.md)
+- [立即数生成器（ImmGen）设计规范](labs/lab01_single_cycle/docs/specifications/immediate_generator.md)
+- [立即数生成器（ImmGen）验证记录](labs/lab01_single_cycle/docs/experiments/immediate_generator/verification.md)
+- [算术逻辑单元（ALU）设计规范](labs/lab01_single_cycle/docs/specifications/alu.md)
+- [算术逻辑单元（ALU）验证记录](labs/lab01_single_cycle/docs/experiments/alu/verification.md)
+- [指令译码与控制单元设计规范](labs/lab01_single_cycle/docs/specifications/instruction_decoder.md)
+- [指令译码控制信号表](labs/lab01_single_cycle/docs/specifications/instruction_decoder_control_table.md)
+- [指令译码验证记录](labs/lab01_single_cycle/docs/experiments/instruction_decoder/verification.md)
+- [分支比较单元设计规范](labs/lab01_single_cycle/docs/specifications/branch_unit.md)
+- [分支比较单元验证记录](labs/lab01_single_cycle/docs/experiments/branch_unit/verification.md)
+- [下一 PC 控制设计规范](labs/lab01_single_cycle/docs/specifications/next_pc_logic.md)
+- [下一 PC 控制验证记录](labs/lab01_single_cycle/docs/experiments/next_pc_logic/verification.md)
+- [数据存储器（DMEM）设计规范](labs/lab01_single_cycle/docs/specifications/data_memory.md)
+- [数据存储器（DMEM）验证记录](labs/lab01_single_cycle/docs/experiments/data_memory/verification.md)
+- [访存单元（LSU）设计规范](labs/lab01_single_cycle/docs/specifications/load_store_unit.md)
+- [访存单元（LSU）验证记录](labs/lab01_single_cycle/docs/experiments/load_store_unit/verification.md)
+- [RV32I Core 实际集成架构](labs/lab01_single_cycle/docs/architecture/rv32i_core_integration.md)
+- [RV32I Core 集成设计规范](labs/lab01_single_cycle/docs/specifications/rv32i_core.md)
+- [RV32I Core 集成验证记录](labs/lab01_single_cycle/docs/experiments/rv32i_core/verification.md)
+- [乘除法单元（MDU）设计规范](labs/lab01_single_cycle/docs/specifications/mdu.md)
+- [乘除法单元（MDU）验证记录](labs/lab01_single_cycle/docs/experiments/mdu/verification.md)
+- [RV32IM Core 实际集成架构](labs/lab01_single_cycle/docs/architecture/rv32im_core_integration.md)
+- [RV32IM Core 集成设计规范](labs/lab01_single_cycle/docs/specifications/rv32im_core.md)
+- [RV32IM Core 集成验证记录](labs/lab01_single_cycle/docs/experiments/rv32im_core/verification.md)
+- [PYNQ-Z2 FPGA 实际架构](labs/lab01_single_cycle/docs/architecture/pynq_z2_implementation.md)
+- [PYNQ-Z2 顶层规范](labs/lab01_single_cycle/docs/specifications/pynq_z2_top.md)
+- [RV32IM 最终控制信号表](labs/lab01_single_cycle/docs/specifications/rv32im_instruction_decoder_control_table.md)
+- [系统验证与 FPGA 实现记录](labs/lab01_single_cycle/docs/experiments/pynq_z2/verification.md)
+- [PYNQ-Z2 上板操作说明](labs/lab01_single_cycle/docs/experiments/pynq_z2/board_programming.md)
+- [Lab 01 实际上板验证记录](labs/lab01_single_cycle/docs/experiments/pynq_z2/board_validation.md)
 
 指令存储器（IMEM）在两种仿真器上分别通过 40 项行为自检，Icarus 额外正确拒绝三种非法参数配置。Vivado 2024.1.1 面向 xc7z020clg400-1 的独立综合通过，IMEM 测试镜像使用 22 个逻辑 LUT、0 个 FF、0 个 BRAM。整核时序见下方 RV32IM 集成结果。
 

@@ -1,0 +1,19 @@
+0888c1dbb5659aab1a58d52eadf3ece225b89b72
+core=multi_cycle target=impl simulator=iverilog suite=
+system=rv32im_multicycle_system board=pynq_z2_multicycle_top part=xc7z020clg400-1 cpu_mhz=50
+arch=rv32im-multi-cycle
+top=rv32im_multicycle_system
+board=pynq_z2_multicycle_top
+mhz=50
+# control_pkg defaults: 8192 words each at 0 and 0x10000. Board enables M.
+synthesis=(run_step07_synth.sh rv32im)
+units=(control_pkg synchronous_instruction_memory synchronous_data_memory multicycle_decoder
+       multicycle_lsu datapath control_unit multiplier_dsp divider_iterative multicycle_mdu
+       rv32im_multicycle_core rv32im_multicycle_core_window rv32im_multicycle_system rv32im_integration)
+vivado v2024.1.1 (64-bit)
+Tool Version Limit: 2024.05
+SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.

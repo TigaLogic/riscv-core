@@ -29,6 +29,8 @@ webtalk*
 usage_statistics_webtalk.*
 
 # Editors and local files
+*.pyc
+*.pyo
 *.swp
 *~
 .DS_Store

@@ -1,0 +1,1 @@
+verification/cores/multi_cycle/tb/synchronous_data_memory_tb.sv

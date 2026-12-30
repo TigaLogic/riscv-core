@@ -1,60 +1,95 @@
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-# RISC-V Core
+# Phase 2 · RISC-V Core Development
 
-Independent RISC-V microarchitecture implementations targeting PYNQ-Z2 (XC7Z020), sharing the register file, ALU, immediate generator and their encoding packages in [common/rtl](common/rtl/).
+The project evolves RV32IM into configurable, reusable embedded RV32 processor IP. Each core owns its sequencing and shares [interface-defined RTL](rtl/common/). The labs document the tested RV32I and M instructions, fault handling and memory limits.
 
-## Architecture roadmap
+## Six milestones and Lab roadmap
 
-| Architecture | Status |
-|---|---|
-| [RV32IM single-cycle](rv32im-single-cycle/README.md) | Active, Instruction Memory (IMEM), Program Counter (PC), Instruction Fetch Integration, Register File (RF), Immediate Generator (ImmGen), Arithmetic Logic Unit (ALU), Instruction Decoder & Control Unit, Branch Unit, Next-PC Logic, Data Memory (DMEM) and Load/Store Unit (LSU) verified and synthesized; RV32I core integrated, functionally verified and system synthesis complete; standalone MDU and RV32IM core integration functionally verified and synthesized; PYNQ-Z2 FPGA implementation, bitstream generation and physical board validation complete |
-| [RV32IM multi-cycle](rv32im-multi-cycle/README.md) | Complete. Retirement comparison passes for 224 programs in both simulators. The [50 MHz PYNQ-Z2 implementation](rv32im-multi-cycle/docs/experiments/pynq_z2_multicycle_top/verification.md) meets timing, and its self-test passes on the board. 100 MHz timing is not met. [Experiment index](rv32im-multi-cycle/docs/experiments/index.md) (Chinese) |
-| RV32IM pipeline | Planned |
-| RV64IM pipeline | Planned |
+| Milestone | Labs and goals | Core status |
+|---|---|---|
+| [single_cycle](labs/lab01_single_cycle/README.md) | 01 Single-cycle | IMPLEMENTED · SIMULATED · SYNTHESIZED · TIMING VERIFIED · HARDWARE VERIFIED (6.25 MHz) |
+| [multi_cycle](labs/lab02_multi_cycle/README.md) | 02 Multi-cycle | IMPLEMENTED · SIMULATED · SYNTHESIZED · TIMING VERIFIED · HARDWARE VERIFIED (50 MHz). 100 MHz missed timing |
+| [pipeline5](labs/lab03_pipeline5/README.md) | 03 Five-stage blocking pipeline | DESIGNED, formal integration pending |
+| embedded | 04 CSR, traps and interrupts → 05 privilege and PMP → 06 ISA extensions and fetch → 07 cache and memory subsystem → 08 bus and memory ordering | PLANNED |
+| high_performance | 09 Branch prediction → 10 non-blocking execution | PLANNED |
+| production | 11 Debug, RTOS and qualification | PLANNED, internal engineering milestone |
 
-## Current implementation
+## Layout and builds
 
-- [System architecture v0.1](rv32im-single-cycle/docs/architecture/RV32IM_System_Architecture_v0.1.png)
-- [Single-cycle datapath v0.2](rv32im-single-cycle/docs/architecture/RV32IM_Single_Cycle_Datapath_v0.2.png)
-- [Instruction Memory (IMEM) specification](rv32im-single-cycle/docs/specifications/instruction_memory.md)
-- [Instruction Memory (IMEM) verification record](rv32im-single-cycle/docs/experiments/instruction_memory/verification.md)
-- [Program Counter (PC) specification](rv32im-single-cycle/docs/specifications/program_counter.md)
-- [Program Counter (PC) verification record](rv32im-single-cycle/docs/experiments/program_counter/verification.md)
-- [Instruction Fetch architecture](rv32im-single-cycle/docs/architecture/instruction_fetch.md)
-- [Instruction Fetch Integration specification](rv32im-single-cycle/docs/specifications/instruction_fetch.md)
-- [Instruction Fetch Integration verification record](rv32im-single-cycle/docs/experiments/instruction_fetch/verification.md)
-- [Register File (RF) specification](rv32im-single-cycle/docs/specifications/register_file.md)
-- [Register File (RF) verification record](rv32im-single-cycle/docs/experiments/register_file/verification.md)
-- [Immediate Generator (ImmGen) specification](rv32im-single-cycle/docs/specifications/immediate_generator.md)
-- [Immediate Generator (ImmGen) verification record](rv32im-single-cycle/docs/experiments/immediate_generator/verification.md)
-- [Arithmetic Logic Unit (ALU) specification](rv32im-single-cycle/docs/specifications/alu.md)
-- [Arithmetic Logic Unit (ALU) verification record](rv32im-single-cycle/docs/experiments/alu/verification.md)
-- [Instruction Decoder & Control Unit specification](rv32im-single-cycle/docs/specifications/instruction_decoder.md)
-- [Instruction Decoder control signal table](rv32im-single-cycle/docs/specifications/instruction_decoder_control_table.md)
-- [Instruction Decoder verification record](rv32im-single-cycle/docs/experiments/instruction_decoder/verification.md)
-- [Branch Unit specification](rv32im-single-cycle/docs/specifications/branch_unit.md)
-- [Branch Unit verification record](rv32im-single-cycle/docs/experiments/branch_unit/verification.md)
-- [Next-PC Logic specification](rv32im-single-cycle/docs/specifications/next_pc_logic.md)
-- [Next-PC Logic verification record](rv32im-single-cycle/docs/experiments/next_pc_logic/verification.md)
-- [Data Memory (DMEM) specification](rv32im-single-cycle/docs/specifications/data_memory.md)
-- [Data Memory (DMEM) verification record](rv32im-single-cycle/docs/experiments/data_memory/verification.md)
-- [Load/Store Unit (LSU) specification](rv32im-single-cycle/docs/specifications/load_store_unit.md)
-- [Load/Store Unit (LSU) verification record](rv32im-single-cycle/docs/experiments/load_store_unit/verification.md)
-- [Implemented RV32I Core architecture](rv32im-single-cycle/docs/architecture/rv32i_core_integration.md)
-- [RV32I Core integration specification](rv32im-single-cycle/docs/specifications/rv32i_core.md)
-- [RV32I Core integration verification record](rv32im-single-cycle/docs/experiments/rv32i_core/verification.md)
-- [Multiply/Divide Unit (MDU) specification](rv32im-single-cycle/docs/specifications/mdu.md)
-- [Multiply/Divide Unit (MDU) verification record](rv32im-single-cycle/docs/experiments/mdu/verification.md)
-- [Implemented RV32IM Core architecture](rv32im-single-cycle/docs/architecture/rv32im_core_integration.md)
-- [RV32IM Core integration specification](rv32im-single-cycle/docs/specifications/rv32im_core.md)
-- [RV32IM Core integration verification record](rv32im-single-cycle/docs/experiments/rv32im_core/verification.md)
-- [Implemented PYNQ-Z2 FPGA architecture](rv32im-single-cycle/docs/architecture/pynq_z2_implementation.md)
-- [PYNQ-Z2 top specification](rv32im-single-cycle/docs/specifications/pynq_z2_top.md)
-- [Final RV32IM control signal table](rv32im-single-cycle/docs/specifications/rv32im_instruction_decoder_control_table.md)
-- [System verification and FPGA implementation record](rv32im-single-cycle/docs/experiments/pynq_z2/verification.md)
-- [PYNQ-Z2 board programming guide](rv32im-single-cycle/docs/experiments/pynq_z2/board_programming.md)
-- [Lab 01 physical board validation record](rv32im-single-cycle/docs/experiments/pynq_z2/board_validation.md)
+[Repository architecture](docs/development/repository_architecture.md) covers dependencies and configuration. See `rtl/cores/rv32/` for cores, `verification/cores/` for tests, `software/tests/` for programs and `fpga/pynq_z2/` for the board. Run from the repository root with CORE set to single_cycle or multi_cycle. Use Bash, GNU Make, Python 3.9+, Icarus 11, GNU RISC-V Binutils and Vivado 2024.1 series.
+
+```bash
+make sim CORE=single_cycle
+make regression CORE=multi_cycle
+source /path/to/Vivado/2024.1/settings64.sh
+make sim CORE=multi_cycle SIM=xsim
+make synth CORE=single_cycle
+make impl CORE=multi_cycle
+```
+
+PYNQ-Z2 uses xc7z020clg400-1. Simulation defaults to Icarus. Synthesis analyzes standalone designs. Implementation builds a bitstream. Each invocation gets a unique directory under `build/`. The [migration report](docs/verification/repository_refactoring.md) separates reruns from historical board tests. Lab 02 runs 178 of the historical 224 programs by default. The other 46 require `SUITE=/path/to/riscv-tests`. CoreMark has no score and BENCHMARK VERIFIED is pending. Future cores and CoreMark return nonzero.
+
+Reproduce all 224 cases with the command below. See the [Lab 01 board record](labs/lab01_single_cycle/docs/experiments/pynq_z2/board_validation.md), [Lab 02 board record](labs/lab02_multi_cycle/docs/experiments/pynq_z2_multicycle_top/verification.md), [single-cycle manual](labs/lab01_single_cycle/README.md) and [multi-cycle manual](labs/lab02_multi_cycle/README.md) for hardware evidence, ISA limits, interfaces and tool details.
+
+```bash
+make regression CORE=multi_cycle SUITE=/path/to/riscv-tests
+```
+
+Both cores passed Icarus regression, XSim system smoke tests, synthesis and board implementation after migration. Lab 02 retired 127,504 instructions in 224 programs with identical pre- and post-migration traces. Routed setup slack was +14.480 ns and +0.876 ns respectively. HARDWARE VERIFIED refers to historical board self-tests.
+
+## Sources and configuration
+
+| Entry point | Single-cycle | Multi-cycle |
+|---|---|---|
+| Compile order | [19 sources](configs/single_cycle/rtl.f) | [23 sources](configs/multi_cycle/rtl.f) |
+| Tops, regression and clocks | [single_cycle](configs/single_cycle/core.sh) | [multi_cycle](configs/multi_cycle/core.sh) |
+| ISA coverage | 40 RV32I mnemonics and 8 M instructions | 38 RV32I and 8 M instructions retire normally. ECALL and EBREAK halt the core |
+
+Both cores use separate instruction and data memories. CSRs, interrupts, privilege, compressed instructions and caches belong to later labs. Source lists use repository-relative paths. [PYNQ-Z2](fpga/pynq_z2/) holds clocking, reset and pin constraints. Runs go under `build/<core>/` and board implementations under `build/pynq_z2/<core>/`.
+
+## Lab 01 implementation and historical evidence
+
+- [System architecture v0.1](labs/lab01_single_cycle/docs/architecture/RV32IM_System_Architecture_v0.1.png)
+- [Single-cycle datapath v0.2](labs/lab01_single_cycle/docs/architecture/RV32IM_Single_Cycle_Datapath_v0.2.png)
+- [Instruction Memory (IMEM) specification](labs/lab01_single_cycle/docs/specifications/instruction_memory.md)
+- [Instruction Memory (IMEM) verification record](labs/lab01_single_cycle/docs/experiments/instruction_memory/verification.md)
+- [Program Counter (PC) specification](labs/lab01_single_cycle/docs/specifications/program_counter.md)
+- [Program Counter (PC) verification record](labs/lab01_single_cycle/docs/experiments/program_counter/verification.md)
+- [Instruction Fetch architecture](labs/lab01_single_cycle/docs/architecture/instruction_fetch.md)
+- [Instruction Fetch Integration specification](labs/lab01_single_cycle/docs/specifications/instruction_fetch.md)
+- [Instruction Fetch Integration verification record](labs/lab01_single_cycle/docs/experiments/instruction_fetch/verification.md)
+- [Register File (RF) specification](labs/lab01_single_cycle/docs/specifications/register_file.md)
+- [Register File (RF) verification record](labs/lab01_single_cycle/docs/experiments/register_file/verification.md)
+- [Immediate Generator (ImmGen) specification](labs/lab01_single_cycle/docs/specifications/immediate_generator.md)
+- [Immediate Generator (ImmGen) verification record](labs/lab01_single_cycle/docs/experiments/immediate_generator/verification.md)
+- [Arithmetic Logic Unit (ALU) specification](labs/lab01_single_cycle/docs/specifications/alu.md)
+- [Arithmetic Logic Unit (ALU) verification record](labs/lab01_single_cycle/docs/experiments/alu/verification.md)
+- [Instruction Decoder & Control Unit specification](labs/lab01_single_cycle/docs/specifications/instruction_decoder.md)
+- [Instruction Decoder control signal table](labs/lab01_single_cycle/docs/specifications/instruction_decoder_control_table.md)
+- [Instruction Decoder verification record](labs/lab01_single_cycle/docs/experiments/instruction_decoder/verification.md)
+- [Branch Unit specification](labs/lab01_single_cycle/docs/specifications/branch_unit.md)
+- [Branch Unit verification record](labs/lab01_single_cycle/docs/experiments/branch_unit/verification.md)
+- [Next-PC Logic specification](labs/lab01_single_cycle/docs/specifications/next_pc_logic.md)
+- [Next-PC Logic verification record](labs/lab01_single_cycle/docs/experiments/next_pc_logic/verification.md)
+- [Data Memory (DMEM) specification](labs/lab01_single_cycle/docs/specifications/data_memory.md)
+- [Data Memory (DMEM) verification record](labs/lab01_single_cycle/docs/experiments/data_memory/verification.md)
+- [Load/Store Unit (LSU) specification](labs/lab01_single_cycle/docs/specifications/load_store_unit.md)
+- [Load/Store Unit (LSU) verification record](labs/lab01_single_cycle/docs/experiments/load_store_unit/verification.md)
+- [Implemented RV32I Core architecture](labs/lab01_single_cycle/docs/architecture/rv32i_core_integration.md)
+- [RV32I Core integration specification](labs/lab01_single_cycle/docs/specifications/rv32i_core.md)
+- [RV32I Core integration verification record](labs/lab01_single_cycle/docs/experiments/rv32i_core/verification.md)
+- [Multiply/Divide Unit (MDU) specification](labs/lab01_single_cycle/docs/specifications/mdu.md)
+- [Multiply/Divide Unit (MDU) verification record](labs/lab01_single_cycle/docs/experiments/mdu/verification.md)
+- [Implemented RV32IM Core architecture](labs/lab01_single_cycle/docs/architecture/rv32im_core_integration.md)
+- [RV32IM Core integration specification](labs/lab01_single_cycle/docs/specifications/rv32im_core.md)
+- [RV32IM Core integration verification record](labs/lab01_single_cycle/docs/experiments/rv32im_core/verification.md)
+- [Implemented PYNQ-Z2 FPGA architecture](labs/lab01_single_cycle/docs/architecture/pynq_z2_implementation.md)
+- [PYNQ-Z2 top specification](labs/lab01_single_cycle/docs/specifications/pynq_z2_top.md)
+- [Final RV32IM control signal table](labs/lab01_single_cycle/docs/specifications/rv32im_instruction_decoder_control_table.md)
+- [System verification and FPGA implementation record](labs/lab01_single_cycle/docs/experiments/pynq_z2/verification.md)
+- [PYNQ-Z2 board programming guide](labs/lab01_single_cycle/docs/experiments/pynq_z2/board_programming.md)
+- [Lab 01 physical board validation record](labs/lab01_single_cycle/docs/experiments/pynq_z2/board_validation.md)
 
 Instruction Memory (IMEM) passed 40 behavioral checks in each simulator and three Icarus parameter rejection checks. Vivado 2024.1.1 out-of-context synthesis passed on xc7z020clg400-1 using 22 logic LUTs, 0 FFs and 0 BRAMs for the IMEM test image. See the RV32IM Core integration results below for system timing.
 
