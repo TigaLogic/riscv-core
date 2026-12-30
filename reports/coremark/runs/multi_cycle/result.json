@@ -1,0 +1,68 @@
+{
+  "config": "multi_cycle",
+  "mode": "RTL simulation",
+  "performance": {
+    "iterations": 320,
+    "hz": 50000000,
+    "cycles": 545830656,
+    "retired": 99123888,
+    "cpi": 5.506550106267018,
+    "ipc": 0.18160190694749107,
+    "seconds": 10.91661312,
+    "mul": 3006720,
+    "div": 0,
+    "crc": [
+      "e9f5",
+      "e714",
+      "1fd7",
+      "8e3a",
+      "988c"
+    ],
+    "events": {
+      "mdu": 15033600,
+      "memory": 35177616,
+      "load_use": 0,
+      "redirect": 0
+    },
+    "nonretiring": {
+      "mdu": 15033600,
+      "memory": 35177616,
+      "load_use": 0,
+      "redirect": 0,
+      "other": 396495552
+    },
+    "iterations_per_sec": 29.313120881213386,
+    "per_mhz": 0.5862624176242677
+  },
+  "validation": {
+    "iterations": 320,
+    "hz": 50000000,
+    "cycles": 547277722,
+    "retired": 99350492,
+    "cpi": 5.5085557301517944,
+    "ipc": 0.181535787053287,
+    "seconds": 10.94555444,
+    "mul": 3006720,
+    "div": 0,
+    "crc": [
+      "18f2",
+      "e3c1",
+      "0747",
+      "8d84",
+      "977c"
+    ],
+    "events": {
+      "mdu": 15033600,
+      "memory": 35491662,
+      "load_use": 0,
+      "redirect": 0
+    },
+    "nonretiring": {
+      "mdu": 15033600,
+      "memory": 35491662,
+      "load_use": 0,
+      "redirect": 0,
+      "other": 397401968
+    }
+  }
+}

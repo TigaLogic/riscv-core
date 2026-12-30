@@ -1,0 +1,68 @@
+{
+  "config": "pipeline5-1",
+  "mode": "RTL simulation",
+  "performance": {
+    "iterations": 880,
+    "hz": 50000000,
+    "cycles": 524633014,
+    "retired": 272588042,
+    "cpi": 1.924636936201332,
+    "ipc": 0.5195785143631849,
+    "seconds": 10.49266028,
+    "mul": 8268480,
+    "div": 0,
+    "crc": [
+      "e9f5",
+      "e714",
+      "1fd7",
+      "8e3a",
+      "33ff"
+    ],
+    "events": {
+      "mdu": 24805440,
+      "memory": 61586798,
+      "load_use": 44630879,
+      "redirect": 36939019
+    },
+    "nonretiring": {
+      "mdu": 8268480,
+      "memory": 21014870,
+      "load_use": 11725218,
+      "redirect": 7288530,
+      "other": 203747874
+    },
+    "iterations_per_sec": 83.86814940319405,
+    "per_mhz": 1.6773629880638812
+  },
+  "validation": {
+    "iterations": 880,
+    "hz": 50000000,
+    "cycles": 526217295,
+    "retired": 273211785,
+    "cpi": 1.9260417152210327,
+    "ipc": 0.5191995542449817,
+    "seconds": 10.5243459,
+    "mul": 8268480,
+    "div": 0,
+    "crc": [
+      "18f2",
+      "e3c1",
+      "0747",
+      "8d84",
+      "6e45"
+    ],
+    "events": {
+      "mdu": 24805440,
+      "memory": 61967016,
+      "load_use": 45451685,
+      "redirect": 36974011
+    },
+    "nonretiring": {
+      "mdu": 8268480,
+      "memory": 21300619,
+      "load_use": 12023010,
+      "redirect": 7283295,
+      "other": 204130106
+    }
+  }
+}

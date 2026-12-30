@@ -1,0 +1,55 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Tue Dec 29 14:23:55 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_utilization -hierarchical -file routed_utilization.rpt
+| Design       : rv32im_pipeline_system
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------+-----------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|        Instance        |               Module              | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------------+-----------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| rv32im_pipeline_system |                             (top) |       1873 |       1783 |      90 |    0 | 1184 |      9 |      0 |          4 |
+|   core                 |              rv32im_pipeline_core |       1862 |       1772 |      90 |    0 | 1181 |      0 |      0 |          4 |
+|     decode             |                      decode_stage |         44 |          0 |      44 |    0 |    0 |      0 |      0 |          0 |
+|       rf               |                     register_file |         44 |          0 |      44 |    0 |    0 |      0 |      0 |          0 |
+|     ex_control         |                 execution_control |          0 |          0 |       0 |    0 |    1 |      0 |      0 |          0 |
+|     execute            |                     execute_stage |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       compare          |                       branch_unit |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       integer_alu      |                               alu |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       resolve          |                     next_pc_logic |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     fetch              |                       fetch_stage |        118 |         72 |      46 |    0 |   75 |      0 |      0 |          0 |
+|     gen_m.mdu          |                      pipeline_mdu |        411 |        411 |       0 |    0 |  177 |      0 |      0 |          4 |
+|       divider          |                 divider_restoring |        344 |        344 |       0 |    0 |  140 |      0 |      0 |          0 |
+|       multiplier       |              multiplier_pipelined |         67 |         67 |       0 |    0 |   37 |      0 |      0 |          4 |
+|     memory             |                      memory_stage |          0 |          0 |       0 |    0 |    1 |      0 |      0 |          0 |
+|     slots              |                  pipeline_control |       1290 |       1290 |       0 |    0 |  761 |      0 |      0 |          0 |
+|       ex_mem           | pipeline_register__parameterized1 |        231 |        231 |       0 |    0 |  203 |      0 |      0 |          0 |
+|       forwarding       |                   forwarding_unit |         34 |         34 |       0 |    0 |   66 |      0 |      0 |          0 |
+|       id_ex            | pipeline_register__parameterized0 |        640 |        640 |       0 |    0 |  183 |      0 |      0 |          0 |
+|       if_id            |                 pipeline_register |        112 |        112 |       0 |    0 |   66 |      0 |      0 |          0 |
+|       mem_wb           | pipeline_register__parameterized2 |        289 |        289 |       0 |    0 |  243 |      0 |      0 |          0 |
+|     writeback          |                   writeback_stage |          2 |          2 |       0 |    0 |  166 |      0 |      0 |          0 |
+|   dmem                 |               data_memory_adapter |         11 |         11 |       0 |    0 |    1 |      8 |      0 |          0 |
+|     (dmem)             |               data_memory_adapter |          0 |          0 |       0 |    0 |    1 |      0 |      0 |          0 |
+|     ram                |           synchronous_data_memory |         11 |         11 |       0 |    0 |    0 |      8 |      0 |          0 |
+|   imem                 |        instruction_memory_adapter |          0 |          0 |       0 |    0 |    2 |      1 |      0 |          0 |
+|     (imem)             |        instruction_memory_adapter |          0 |          0 |       0 |    0 |    2 |      0 |      0 |          0 |
+|     rom                |    synchronous_instruction_memory |          0 |          0 |       0 |    0 |    0 |      1 |      0 |          0 |
++------------------------+-----------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

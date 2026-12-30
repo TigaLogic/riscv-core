@@ -1,0 +1,45 @@
+0888c1dbb5659aab1a58d52eadf3ece225b89b72
+mode=full configs=single_cycle multi_cycle pipeline5-2 pipeline5-1 pipeline5-4
+riscv32-xilinx-elf-gcc.real (GCC) 12.2.0
+Copyright (C) 2022 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+ rev UNKNOWN.REV
+
+Copyright 2003-2025 by Wilson Snyder.  Verilator is free software; you can
+redistribute it and/or modify the Verilator internals under the terms of
+either the GNU Lesser General Public License Version 3 or the Perl Artistic
+License Version 2.0.
+
+See https://verilator.org for documentation
+
+Summary of configuration:
+  Compiled in defaults if not in environment:
+    SYSTEMC            = 
+    SYSTEMC_ARCH       = 
+    SYSTEMC_INCLUDE    = 
+    SYSTEMC_LIBDIR     = 
+    VERILATOR_ROOT     = 
+    SystemC system-wide = 0
+
+Environment:
+    MAKE               = 
+    PERL               = 
+    PYTHON3            = 
+    SYSTEMC            = 
+    SYSTEMC_ARCH       = 
+    SYSTEMC_INCLUDE    = 
+    SYSTEMC_LIBDIR     = 
+    VERILATOR_BIN      = 
+    VERILATOR_ROOT     = /home/shane/Desktop/digital_ic/riscv-core/build/coremark/tools/verilator
+
+Supported features (compiled-in or forced by environment):
+    COROUTINES         = 
+    SYSTEMC            = 
+Version: 5.38.0
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+

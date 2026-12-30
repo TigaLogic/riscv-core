@@ -1,0 +1,55 @@
+core_list_join.c: OK
+core_main.c: OK
+core_matrix.c: OK
+core_state.c: OK
+core_util.c: OK
+coremark.h: OK
+coremark.md5: OK
+core_list_join.c: OK
+core_main.c: OK
+core_matrix.c: OK
+core_state.c: OK
+core_util.c: OK
+coremark.h: OK
+   text	   data	    bss	    dec	    hex	filename
+  19928	   1932	   2028	  23888	   5d50	coremark.elf
+63b00a2cc6768b82308fa6056c26cbc82e847102f91f49e3108d94ce8e7af383  coremark.elf
+93548ba0de578469aaaabe80e6f1cd44211952ea5b17369365b700bdf8424d88  imem.hex
+14c5e5cf0f90be1b1af622fb1e08f124e13c1125037e21dee0f3364106e7d577  dmem.hex
+Running full multi_cycle hz=50000000 iterations=320 seed=0
+Running full multi_cycle hz=50000000 iterations=320 seed=13333
+Running full single_cycle hz=6250000 iterations=320 seed=0
+Running full single_cycle hz=6250000 iterations=320 seed=13333
+Running full pipeline5-4 hz=50000000 iterations=880 seed=0
+Running full pipeline5-4 hz=50000000 iterations=880 seed=13333
+Running full pipeline5-1 hz=50000000 iterations=880 seed=0
+Running full pipeline5-1 hz=50000000 iterations=880 seed=13333
+Running full pipeline5-2 hz=50000000 iterations=880 seed=0
+Running full pipeline5-2 hz=50000000 iterations=880 seed=13333
+multi_cycle performance native reference CRCs e9f5 e714 1fd7 8e3a 988c
+multi_cycle validation native reference CRCs 18f2 e3c1 0747 8d84 977c
+RTL simulation multi_cycle both seed sets and RTL counters checked
+pipeline5-1 performance native reference CRCs e9f5 e714 1fd7 8e3a 33ff
+pipeline5-1 validation native reference CRCs 18f2 e3c1 0747 8d84 6e45
+RTL simulation pipeline5-1 both seed sets and RTL counters checked
+single_cycle performance native reference CRCs e9f5 e714 1fd7 8e3a 988c
+single_cycle validation native reference CRCs 18f2 e3c1 0747 8d84 977c
+RTL simulation single_cycle both seed sets and RTL counters checked
+pipeline5-4 performance native reference CRCs e9f5 e714 1fd7 8e3a 33ff
+pipeline5-4 validation native reference CRCs 18f2 e3c1 0747 8d84 6e45
+RTL simulation pipeline5-4 both seed sets and RTL counters checked
+pipeline5-2 performance native reference CRCs e9f5 e714 1fd7 8e3a 33ff
+pipeline5-2 validation native reference CRCs 18f2 e3c1 0747 8d84 6e45
+RTL simulation pipeline5-2 both seed sets and RTL counters checked
+Division single_cycle RTL cycles=641 retired=641 mul=0 div=256 0 0 0 0 0 0 0 0 0
+Division multi_cycle RTL cycles=11911 retired=641 mul=0 div=256 8704 2 0 0 8704 2 0 0 2564
+Division pipeline5-2 RTL cycles=5757 retired=641 mul=0 div=256 4862 1 2 63 4477 0 0 0 639
+Division pipeline5-1 RTL cycles=9853 retired=641 mul=0 div=256 8958 1 2 63 8573 0 0 0 639
+Division pipeline5-4 RTL cycles=3709 retired=641 mul=0 div=256 2814 1 2 63 2429 0 0 0 639
+RTL simulation
+config	iterations	cycles	retired	CPI	IPC	division_cycles	iter/s	iter/s/MHz
+single_cycle	320	99123888	99123888	1.00000	1.00000	641	20.176771	3.228283
+multi_cycle	320	545830656	99123888	5.50655	0.18160	11911	29.313121	0.586262
+pipeline5-2	880	524633014	272588042	1.92464	0.51958	5757	83.868149	1.677363
+pipeline5-1	880	524633014	272588042	1.92464	0.51958	9853	83.868149	1.677363
+pipeline5-4	880	524633014	272588042	1.92464	0.51958	3709	83.868149	1.677363

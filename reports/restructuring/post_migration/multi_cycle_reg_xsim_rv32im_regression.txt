@@ -1,0 +1,14 @@
+mnemonics: 46/46
+branches: 12/12
+faults: 9/9
+registers: 37/37
+alu: 16/16
+immediates: 10/10
+targets: 6/6
+memory: 22/22
+m: 26/26
+states=20 edges=35 faults={1: 13, 2: 6, 3: 6, 4: 9, 5: 7, 6: 9, 7: 7, 8: 1, 9: 166}
+directed cases=78 commits=524 cycles=5096
+riscv-tests cases=46 commits=12197 cycles=63181
+random cases=100 commits=114783 cycles=843280
+PASS: RV32IM trace, memory, coverage

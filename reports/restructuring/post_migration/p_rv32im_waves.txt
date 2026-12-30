@@ -1,0 +1,50 @@
+Output: /home/shane/Desktop/digital_ic/riscv-core/build/pipeline5/rv32im_waves/run.T7MJ1BPL
+REPLAY: pass 0 case 0, 12 commits
+No difference from the reference
+REPLAY: pass 0 case 1, 9 commits
+No difference from the reference
+REPLAY: pass 0 case 2, 10 commits
+No difference from the reference
+REPLAY: pass 0 case 3, 6 commits
+No difference from the reference
+REPLAY: pass 0 case 4, 8 commits
+No difference from the reference
+REPLAY: pass 2 case 5, 8 commits
+No difference from the reference
+REPLAY: pass 0 case 6, 4 commits
+No difference from the reference
+flow
+  ok  every instruction spends one cycle in each of ID, EX, MEM and WB
+  ok  12 retirements in 12 consecutive cycles
+forward
+  ok  distance 1: both operands come from EX/MEM
+  ok  distance 1 and 2: rs1 from EX/MEM, rs2 from MEM/WB
+  ok  x1 written twice in a row: both stages match and the newer value 60 is used, not 30
+  ok  register matches of all eight dependent instructions
+  ok  no stall cycles
+load_use
+  ok  the dependent add waits 2 cycles in ID
+  ok  then takes the load result from MEM/WB
+  ok  2 cycles lost: 1 for the load's second MEM cycle, 1 more for the dependence
+  ok  with one independent instruction between, 1 wait cycle
+redirect
+  ok  one redirect for the branch and one for the jump
+  ok  no wrong-path instruction reaches EX
+  ok  no wrong-path store or division request
+  ok  4 empty retirement cycles after each redirect
+mdu
+  ok  exactly one request and one result per M instruction
+  ok  result taken on edge 3 (mul) and 19 (div)
+  ok  EX is held for 4 and 20 cycles
+  ok  the older stores retire while the MDU is busy
+  ok  the dependent add receives -100
+backpressure
+  ok  9 blocked request cycles keep address, strobe and data
+  ok  each of the 5 accesses enables the RAM once, in program order
+  ok  6 blocked retirement cycles keep WB unchanged
+stop
+  ok  cancel_ex when the fault is in MEM, stop in WB, recorded one cycle later
+  ok  cause is illegal instruction
+  ok  the older division retires and is the last retirement
+  ok  the younger store and multiplication send no request
+PASS: 7 waveforms

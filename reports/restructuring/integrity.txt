@@ -1,0 +1,25 @@
+Counter({'retained': 1034, 'moved': 86, 'moved+edited': 81, 'retained+edited': 7})
+1310 non-build files excluding caches 103 new
+New files outside reports: ['configs/pipeline5/core.sh', 'docs/architecture/repository_architecture.md', 'docs/maintenance/migration_map.md', 'docs/maintenance/repository_audit.md']
+1579 links 0 issues []
+120 unique design units []
+configs/multi_cycle/rtl.f 23
+configs/pipeline5/rtl.f 36
+configs/single_cycle/rtl.f 19
+rtl/ 56
+fpga/pynq_z2/rtl 3
+verification/ 65
+software/ 34
+labs/ 836
+Counter({'.md': 30, '.sh': 27, '.tcl': 15, '.f': 14, '': 2})
+Original paths: 1208 Counter({'retained': 1034, 'moved': 86, 'moved+edited': 81, 'retained+edited': 7})
+Unchanged HDL, assertions, XDC: Counter({'.sv': 118, '.xdc': 19, '.svh': 2})
+Changed files: Counter({'.md': 30, '.sh': 27, '.tcl': 15, '.f': 14, '': 2})
+Bilingual README file links and bash paths match
+Distinct bash command paths: 88
+Shell scripts: 97
+configs/pipeline5/rtl.f shared dependency rtl/cores/rv32/multi_cycle/core/control_pkg.sv
+configs/pipeline5/rtl.f shared dependency rtl/cores/rv32/single_cycle/core/branch_unit.sv
+configs/pipeline5/rtl.f shared dependency rtl/cores/rv32/single_cycle/core/next_pc_logic.sv
+Git diff --check: OK. Git index unchanged.
+Untracked temporary outputs: []

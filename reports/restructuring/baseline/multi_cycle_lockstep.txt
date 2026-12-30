@@ -1,0 +1,13 @@
+Output: /home/shane/Desktop/digital_ic/riscv-core/build/restructuring/d1_input/build/multi_cycle/fault_capture/run.jYvdxNUZ
+LOCKSTEP runs=6000 cycles=92213 commits=7903
+  cause 0: 115
+  cause 1: 3000
+  cause 2: 605
+  cause 3: 685
+  cause 4: 471
+  cause 5: 354
+  cause 6: 260
+  cause 7: 274
+  cause 8: 127
+  cause 9: 109
+PASS: lockstep

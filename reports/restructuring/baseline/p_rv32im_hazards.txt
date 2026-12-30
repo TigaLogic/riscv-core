@@ -1,0 +1,197 @@
+Output: /home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/build/rv32im_hazards/run.9QmcAOWr
+Prepared 154 images, 0 random seeds
+Assertions: 143626 fetched 135747 retired 154800 operands 317213 held 15985 cancelled 161877 blocked cycles
+Data RAM: 6257 writes matched to stores 23377 read-data checks 616 full comparisons
+MDU load-use waits 4778. Cycles with a result blocked by EX/MEM 3520
+MDU requests 16959 busy cycles 152709. While busy: 14093 older retirements 443 RAM accesses. Resets in flight 10
+Stalled cycles: ireq 113281 irsp 75218 dreq 12681 drsp 9591 wb 158661
+Unstalled pass: 1123 load-use waits 2166 redirects. Resets 154, 67 with work in flight
+PASS: rv32i_pipeline_regression 4 passes 154 cases 132532 commits
+pass 0 hazards: 19 cases 20339 commits 1417 writes 63817 cycles
+pass 0 lab02: 89 cases 597 commits 30 writes 2675 cycles
+pass 0 riscv-tests: 46 cases 12197 commits 104 writes 16061 cycles
+pass 1 hazards: 19 cases 20339 commits 1417 writes 90401 cycles
+pass 1 lab02: 89 cases 597 commits 30 writes 3507 cycles
+pass 1 riscv-tests: 46 cases 12197 commits 104 writes 37087 cycles
+pass 2 hazards: 19 cases 20339 commits 1417 writes 110226 cycles
+pass 2 lab02: 89 cases 597 commits 30 writes 4064 cycles
+pass 2 riscv-tests: 46 cases 12197 commits 104 writes 50155 cycles
+pass 3 hazards: 19 cases 20339 commits 1417 writes 90240 cycles
+pass 3 lab02: 89 cases 597 commits 30 writes 3602 cycles
+pass 3 riscv-tests: 46 cases 12197 commits 104 writes 37249 cycles
+coverage producer x consumer x distance 1-4: 280/280
+coverage with each class in between: 1260/1260
+coverage two producers, one per source: 348/348
+coverage same register written twice: 180/180
+coverage x0 written then read: 30/30
+PASS: RV32IM mixed dependences match reference, 154 programs
+Prepared 154 images, 0 random seeds
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rtl/common/packages/alu_op_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rtl/common/packages/imm_sel_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rtl/common/packages/decode_ctrl_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rtl/common/packages/mdu_op_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rtl/cores/rv32/multi_cycle/core/control_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/decode/decode_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/execute/execute_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/memory/memory_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rtl/common/alu/alu.sv" into library work
+INFO: [VRFC 10-311] analyzing module alu
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rtl/common/immediate/immediate_generator.sv" into library work
+INFO: [VRFC 10-311] analyzing module immediate_generator
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rtl/common/register_file/register_file.sv" into library work
+INFO: [VRFC 10-311] analyzing module register_file
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rtl/common/decoder/instruction_decoder.sv" into library work
+INFO: [VRFC 10-311] analyzing module instruction_decoder
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rtl/common/decoder/rv32im_instruction_decoder.sv" into library work
+INFO: [VRFC 10-311] analyzing module rv32im_instruction_decoder
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rtl/cores/rv32/single_cycle/core/branch_unit.sv" into library work
+INFO: [VRFC 10-311] analyzing module branch_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rtl/cores/rv32/single_cycle/core/next_pc_logic.sv" into library work
+INFO: [VRFC 10-311] analyzing module next_pc_logic
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rtl/common/lsu/load_store_unit.sv" into library work
+INFO: [VRFC 10-311] analyzing module load_store_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rtl/common/memory/synchronous_instruction_memory.sv" into library work
+INFO: [VRFC 10-311] analyzing module synchronous_instruction_memory
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rtl/common/memory/synchronous_data_memory.sv" into library work
+INFO: [VRFC 10-311] analyzing module synchronous_data_memory
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/pipeline/pipeline_register.sv" into library work
+INFO: [VRFC 10-311] analyzing module pipeline_register
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/control/forwarding_unit.sv" into library work
+INFO: [VRFC 10-311] analyzing module forwarding_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/control/hazard_detection.sv" into library work
+INFO: [VRFC 10-311] analyzing module hazard_detection
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/control/pipeline_control.sv" into library work
+INFO: [VRFC 10-311] analyzing module pipeline_control
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/control/branch_flush.sv" into library work
+INFO: [VRFC 10-311] analyzing module branch_flush
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/control/execution_control.sv" into library work
+INFO: [VRFC 10-311] analyzing module execution_control
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/mdu/multiplier_pipelined.sv" into library work
+INFO: [VRFC 10-311] analyzing module multiplier_pipelined
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/mdu/divider_restoring.sv" into library work
+INFO: [VRFC 10-311] analyzing module divider_restoring
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/mdu/pipeline_mdu.sv" into library work
+INFO: [VRFC 10-311] analyzing module pipeline_mdu
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/fetch/fetch_stage.sv" into library work
+INFO: [VRFC 10-311] analyzing module fetch_stage
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/decode/decode_stage.sv" into library work
+INFO: [VRFC 10-311] analyzing module decode_stage
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/execute/execute_stage.sv" into library work
+INFO: [VRFC 10-311] analyzing module execute_stage
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/memory/memory_stage.sv" into library work
+INFO: [VRFC 10-311] analyzing module memory_stage
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/writeback/writeback_stage.sv" into library work
+INFO: [VRFC 10-311] analyzing module writeback_stage
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/rv32im_pipeline_core.sv" into library work
+INFO: [VRFC 10-311] analyzing module rv32im_pipeline_core
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/memory/instruction_memory_adapter.sv" into library work
+INFO: [VRFC 10-311] analyzing module instruction_memory_adapter
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/memory/data_memory_adapter.sv" into library work
+INFO: [VRFC 10-311] analyzing module data_memory_adapter
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/top/rv32im_pipeline_system.sv" into library work
+INFO: [VRFC 10-311] analyzing module rv32im_pipeline_system
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/verification/tb/rv32i_pipeline_regression_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module rv32i_pipeline_regression_tb
+Vivado Simulator v2024.1.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/shane/tool/Xilinx/Vivado/2024.1/bin/unwrapped/lnx64.o/xelab rv32i_pipeline_regression_tb -generic_top ENABLE_M=1 -generic_top DATA_IMAGE=1 -debug typical -s regression -log xelab.log 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.control_pkg
+Compiling package work.decode_pkg
+Compiling package work.execute_pkg
+Compiling package work.memory_pkg
+Compiling package work.decode_ctrl_pkg
+Compiling package work.mdu_op_pkg
+Compiling package work.alu_op_pkg
+Compiling package work.imm_sel_pkg
+Compiling module work.fetch_stage
+Compiling module work.branch_flush
+Compiling module work.pipeline_register(WIDTH=65)
+Compiling module work.hazard_detection
+Compiling module work.pipeline_register(WIDTH=200)
+Compiling module work.forwarding_unit
+Compiling module work.pipeline_register(WIDTH=210)
+Compiling module work.pipeline_register(WIDTH=247)
+Compiling module work.pipeline_control
+Compiling module work.instruction_decoder
+Compiling module work.rv32im_instruction_decoder
+Compiling module work.immediate_generator
+Compiling module work.register_file
+Compiling module work.decode_stage(ENABLE_M=1'b1)
+Compiling module work.alu_default
+Compiling module work.branch_unit
+Compiling module work.next_pc_logic
+Compiling module work.load_store_unit
+Compiling module work.execute_stage
+Compiling module work.execution_control
+Compiling module work.multiplier_pipelined
+Compiling module work.divider_restoring(STEPS=2)
+Compiling module work.pipeline_mdu
+Compiling module work.memory_stage_default
+Compiling module work.writeback_stage
+Compiling module work.rv32im_pipeline_core(ENABLE_M=1'...
+Compiling module work.synchronous_instruction_memory(A...
+Compiling module work.instruction_memory_adapter_defau...
+Compiling module work.synchronous_data_memory(AW=13)
+Compiling module work.data_memory_adapter
+Compiling module work.rv32im_pipeline_system(ENABLE_M=...
+Compiling module work.fetch_stage(RESET_PC=32'b010)
+Compiling module work.decode_stage
+Compiling module work.rv32im_pipeline_core(RESET_PC=32...
+Compiling module work.rv32im_pipeline_system(RESET_PC=...
+Compiling module work.rv32i_pipeline_regression_tb(ENA...
+Built simulation snapshot regression
+
+****** xsim v2024.1.1 (64-bit)
+  **** SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+  **** IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+  **** SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+  **** Start of session at: Tue Dec 29 14:23:27 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/regression/xsim_script.tcl
+# xsim {regression} -autoloadwcfg -tclbatch {run.tcl} -onerror quit
+Time resolution is 1 ps
+source run.tcl
+## log_wave dut/*
+## log_wave dut/ex_control/*
+## run all
+Assertions: 143626 fetched 135747 retired 154800 operands 317213 held 15985 cancelled 161877 blocked cycles
+Data RAM: 6257 writes matched to stores 23377 read-data checks 616 full comparisons
+MDU load-use waits 4778. Cycles with a result blocked by EX/MEM 3520
+MDU requests 16959 busy cycles 152709. While busy: 14093 older retirements 443 RAM accesses. Resets in flight 10
+Stalled cycles: ireq 113281 irsp 75218 dreq 12681 drsp 9591 wb 158661
+Unstalled pass: 1123 load-use waits 2166 redirects. Resets 154, 67 with work in flight
+PASS: rv32i_pipeline_regression 4 passes 154 cases 132532 commits
+$finish called at time : 5380990 ns : File "/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/verification/tb/rv32i_pipeline_regression_tb.sv" Line 384
+run: Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 1383.719 ; gain = 0.000 ; free physical = 4112 ; free virtual = 23234
+## quit
+INFO: xsimkernel Simulation Memory Usage: 106356 KB (Peak: 159296 KB), Simulation CPU Usage: 11880 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 14:23:43 2026...
+pass 0 hazards: 19 cases 20339 commits 1417 writes 63817 cycles
+pass 0 lab02: 89 cases 597 commits 30 writes 2675 cycles
+pass 0 riscv-tests: 46 cases 12197 commits 104 writes 16061 cycles
+pass 1 hazards: 19 cases 20339 commits 1417 writes 90401 cycles
+pass 1 lab02: 89 cases 597 commits 30 writes 3507 cycles
+pass 1 riscv-tests: 46 cases 12197 commits 104 writes 37087 cycles
+pass 2 hazards: 19 cases 20339 commits 1417 writes 110226 cycles
+pass 2 lab02: 89 cases 597 commits 30 writes 4064 cycles
+pass 2 riscv-tests: 46 cases 12197 commits 104 writes 50155 cycles
+pass 3 hazards: 19 cases 20339 commits 1417 writes 90240 cycles
+pass 3 lab02: 89 cases 597 commits 30 writes 3602 cycles
+pass 3 riscv-tests: 46 cases 12197 commits 104 writes 37249 cycles
+coverage producer x consumer x distance 1-4: 280/280
+coverage with each class in between: 1260/1260
+coverage two producers, one per source: 348/348
+coverage same register written twice: 180/180
+coverage x0 written then read: 30/30
+PASS: RV32IM mixed dependences match reference, 154 programs
+PASS: identical traces in both simulators

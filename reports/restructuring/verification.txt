@@ -1,0 +1,13 @@
+1208 paths accounted for, ignored Python cache excluded from content check
+commands.tsv 51 matching rows
+Nonzero exit codes in both runs {'multi_cycle_elab_iverilog': '134', 'pipeline5_elab_iverilog': '134'}
+checks.tsv 51 matching rows
+artifacts.tsv 3726 matching rows
+waves.tsv 30 matching rows
+vcd.tsv 26 matching rows
+synthesis.tsv 35 matching rows
+warnings.tsv 84 matching rows
+single_cycle matching configuration payload
+multi_cycle matching configuration payload
+pipeline5 matching configuration payload
+fpga.tsv 7 matching rows

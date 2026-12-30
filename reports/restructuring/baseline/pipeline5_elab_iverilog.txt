@@ -1,0 +1,2 @@
+/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/../rtl/cores/rv32/multi_cycle/core/control_pkg.sv:62: assert: elab_type.cc:86: failed assertion scope
+Aborted (core dumped)

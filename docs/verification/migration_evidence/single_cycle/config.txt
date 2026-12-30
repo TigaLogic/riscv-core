@@ -1,0 +1,17 @@
+0888c1dbb5659aab1a58d52eadf3ece225b89b72
+core=single_cycle target=impl simulator=iverilog suite=
+system=rv32im_system_top board=pynq_z2_top part=xc7z020clg400-1 cpu_mhz=6.25
+arch=rv32im-single-cycle
+top=rv32im_system_top
+board=pynq_z2_top
+mhz=6.25
+# 256 words per memory, IMEM at 0, DMEM at 0x1000 in the test system.
+synthesis=(run_rv32im_synth.sh 125 rv32im)
+units=(imem pc fetch rf immgen alu decoder branch next_pc dmem lsu mdu rv32i rv32im_decoder rv32im)
+vivado v2024.1.1 (64-bit)
+Tool Version Limit: 2024.05
+SW Build 5094488 on Fri Jun 14 08:57:50 MDT 2024
+IP Build 5091682 on Fri Jun 14 16:55:04 MDT 2024
+SharedData Build 5094118 on Fri Jun 14 01:09:43 MDT 2024
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.

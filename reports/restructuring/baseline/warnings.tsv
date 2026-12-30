@@ -1,0 +1,85 @@
+job	count	code	first_instance
+memory_netlist	2	Synth 8-6841	WARNING: [Synth 8-6841] Block RAM (mem_reg) originally specified as a Byte Wide Write Enable RAM cannot take advantage of ByteWide feature and is implemented with single write enable per RAM due to following reason.
+memory_netlist	2	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+memory_netlist	2	Timing 38-242	WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+multi_cycle_elab_iverilog	1	tool	/home/shane/Desktop/digital_ic/riscv-core/rtl/cores/rv32/multi_cycle/core/control_pkg.sv:69: assert: elab_type.cc:86: failed assertion scope
+multi_cycle_impl	4	DRC DPOP-2	WARNING: [DRC DPOP-2] MREG Output pipelining: DSP system/core/gen_m.mdu/mul/hh_reg multiplier stage system/core/gen_m.mdu/mul/hh_reg/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+multi_cycle_impl	1	DRC ZPS7-1	WARNING: [DRC ZPS7-1] PS7 block required: The PS7 cell must be used in this Zynq design in order to enable correct default configuration.
+multi_cycle_impl	1	Device 21-2174	WARNING: [Device 21-2174] Failed to initialize Virtual grid.
+multi_cycle_impl	1	Device 21-9320	WARNING: [Device 21-9320] Failed to find the Oracle tile group with name 'HSR_BOUNDARY_TOP'. This is required for Clock regions and Virtual grid.
+multi_cycle_impl	4	Synth 8-3936	WARNING: [Synth 8-3936] Found unconnected internal register 'product_reg' and it is trimmed from '66' to '64' bits. [/home/shane/Desktop/digital_ic/riscv-core/rtl/cores/rv32/multi_cycle/core/multiplier_dsp.sv:49]
+multi_cycle_impl	2	Synth 8-6841	WARNING: [Synth 8-6841] Block RAM (mem_reg) originally specified as a Byte Wide Write Enable RAM cannot take advantage of ByteWide feature and is implemented with single write enable per RAM due to following reason.
+multi_cycle_impl	1	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+multi_cycle_impl	100	Synth 8-7129	WARNING: [Synth 8-7129] Port decoded[rs1][4] in module multicycle_lsu is either unconnected or has no load
+multi_cycle_impl	1	Vivado 12-3670	WARNING: [Vivado 12-3670] The generate_synth_checkpoint property should only be queried on the file object representing this IP. Use the get_files command to access file objects.
+multi_cycle_impl	1	Vivado 12-3672	WARNING: [Vivado 12-3672] The is_managed property should only be queried on the file object representing this IP. Use the get_files command to access file objects.
+multi_cycle_impl	1	Vivado 12-7122	WARNING: [Vivado 12-7122] Auto Incremental Compile:: No reference checkpoint was found in run synth_1. Auto-incremental flow will not be run, the standard flow will be run instead.
+multi_cycle_regression	10	tool	/home/shane/Desktop/digital_ic/riscv-core/verification/cores/multi_cycle/tb/rv32im_multicycle_core_window_tb.sv:52: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+multi_cycle_synth	12	Synth 8-3936	WARNING: [Synth 8-3936] Found unconnected internal register 'product_reg' and it is trimmed from '66' to '64' bits. [/home/shane/Desktop/digital_ic/riscv-core/rtl/cores/rv32/multi_cycle/core/multiplier_dsp.sv:49]
+multi_cycle_synth	2	Synth 8-6841	WARNING: [Synth 8-6841] Block RAM (mem_reg) originally specified as a Byte Wide Write Enable RAM cannot take advantage of ByteWide feature and is implemented with single write enable per RAM due to following reason.
+multi_cycle_synth	3	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+multi_cycle_synth	200	Synth 8-7129	WARNING: [Synth 8-7129] Port decoded[rs1][4] in module multicycle_lsu is either unconnected or has no load
+multi_cycle_synth	3	Timing 38-242	WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+p_branch_flush	1	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+p_decode_stage	1	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+p_decode_stage	7	Synth 8-7129	WARNING: [Synth 8-7129] Port instr[6] in module immediate_generator is either unconnected or has no load
+p_divider_restoring	6	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+p_divider_restoring	6	Timing 38-242	WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+p_execute_stage	1	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+p_execute_stage	28	Synth 8-7129	WARNING: [Synth 8-7129] Port alu_result[0] in module next_pc_logic is either unconnected or has no load
+p_fetch_stage	1	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+p_forwarding_unit	1	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+p_hazard_detection	1	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+p_memory_stage	2	Synth 8-6841	WARNING: [Synth 8-6841] Block RAM (mem_reg) originally specified as a Byte Wide Write Enable RAM cannot take advantage of ByteWide feature and is implemented with single write enable per RAM due to following reason.
+p_memory_stage	2	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+p_memory_stage	38	Synth 8-7129	WARNING: [Synth 8-7129] Port req_addr[31] in module data_memory_adapter is either unconnected or has no load
+p_multiplier_pipelined	1	Synth 8-3936	WARNING: [Synth 8-3936] Found unconnected internal register 'll_reg' and it is trimmed from '34' to '32' bits. [/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/mdu/multiplier_pipelined.sv:57]
+p_multiplier_pipelined	1	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+p_multiplier_pipelined	1	Timing 38-242	WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+p_pipeline_control	1	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+p_pipeline_register	1	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+p_pynq_z2_impl	1	DRC DPIP-1	WARNING: [DRC DPIP-1] Input pipelining: DSP system/core/gen_m.mdu/multiplier/middle input system/core/gen_m.mdu/multiplier/middle/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+p_pynq_z2_impl	1	DRC DPOP-1	WARNING: [DRC DPOP-1] PREG Output pipelining: DSP system/core/gen_m.mdu/multiplier/middle output system/core/gen_m.mdu/multiplier/middle/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+p_pynq_z2_impl	3	DRC DPOP-2	WARNING: [DRC DPOP-2] MREG Output pipelining: DSP system/core/gen_m.mdu/multiplier/hh_reg multiplier stage system/core/gen_m.mdu/multiplier/hh_reg/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+p_pynq_z2_impl	1	DRC ZPS7-1	WARNING: [DRC ZPS7-1] PS7 block required: The PS7 cell must be used in this Zynq design in order to enable correct default configuration.
+p_pynq_z2_impl	1	Device 21-2174	WARNING: [Device 21-2174] Failed to initialize Virtual grid.
+p_pynq_z2_impl	1	Device 21-9320	WARNING: [Device 21-9320] Failed to find the Oracle tile group with name 'HSR_BOUNDARY_TOP'. This is required for Clock regions and Virtual grid.
+p_pynq_z2_impl	1	Synth 8-3936	WARNING: [Synth 8-3936] Found unconnected internal register 'multiplier/ll_reg' and it is trimmed from '34' to '32' bits. [/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/mdu/multiplier_pipelined.sv:57]
+p_pynq_z2_impl	2	Synth 8-6841	WARNING: [Synth 8-6841] Block RAM (mem_reg) originally specified as a Byte Wide Write Enable RAM cannot take advantage of ByteWide feature and is implemented with single write enable per RAM due to following reason.
+p_pynq_z2_impl	1	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+p_pynq_z2_impl	54	Synth 8-7129	WARNING: [Synth 8-7129] Port req_addr[31] in module data_memory_adapter is either unconnected or has no load
+p_pynq_z2_impl	1	Vivado 12-3670	WARNING: [Vivado 12-3670] The generate_synth_checkpoint property should only be queried on the file object representing this IP. Use the get_files command to access file objects.
+p_pynq_z2_impl	1	Vivado 12-3672	WARNING: [Vivado 12-3672] The is_managed property should only be queried on the file object representing this IP. Use the get_files command to access file objects.
+p_pynq_z2_impl	1	Vivado 12-7122	WARNING: [Vivado 12-7122] Auto Incremental Compile:: No reference checkpoint was found in run synth_1. Auto-incremental flow will not be run, the standard flow will be run instead.
+p_rv32i_synth	1	Synth 8-3301	WARNING: [Synth 8-3301] Unused top level parameter/generic INIT_FILE
+p_rv32i_synth	2	Synth 8-6841	WARNING: [Synth 8-6841] Block RAM (mem_reg) originally specified as a Byte Wide Write Enable RAM cannot take advantage of ByteWide feature and is implemented with single write enable per RAM due to following reason.
+p_rv32i_synth	3	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+p_rv32i_synth	89	Synth 8-7129	WARNING: [Synth 8-7129] Port alu_result[0] in module next_pc_logic is either unconnected or has no load
+p_rv32i_synth	3	Timing 38-242	WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+p_rv32i_synth	4	Vivado 12-180	WARNING: [Vivado 12-180] No cells matched 'get_cells -hierarchical -filter {REF_NAME =~ LD*}'.
+p_rv32im_synth	1	Constraints 18-8777	WARNING: [Constraints 18-8777] Unable to split tiles. All required files are not available.
+p_rv32im_synth	1	Route 35-198	WARNING: [Route 35-198] Port "rst_n" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "rst_n". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+p_rv32im_synth	1	Route 35-328	WARNING: [Route 35-328] Router estimated timing not met.
+p_rv32im_synth	1	Route 35-426	WARNING: [Route 35-426]  Router was unable to fix hold violation on pins with fixed or dedicated routing. The router cannot add routing detours to improve hold time because the pins fall under one or more of the listed categories: partition pins, fixed routes and intra-site connections.
+p_rv32im_synth	3	Synth 8-3936	WARNING: [Synth 8-3936] Found unconnected internal register 'multiplier/ll_reg' and it is trimmed from '34' to '32' bits. [/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/rtl/core/mdu/multiplier_pipelined.sv:57]
+p_rv32im_synth	2	Synth 8-6841	WARNING: [Synth 8-6841] Block RAM (mem_reg) originally specified as a Byte Wide Write Enable RAM cannot take advantage of ByteWide feature and is implemented with single write enable per RAM due to following reason.
+p_rv32im_synth	3	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+p_rv32im_synth	89	Synth 8-7129	WARNING: [Synth 8-7129] Port alu_result[0] in module next_pc_logic is either unconnected or has no load
+p_rv32im_synth	3	Timing 38-242	WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+p_writeback_stage	1	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+pipeline5_elab_iverilog	1	tool	/home/shane/Desktop/digital_ic/riscv-core/rv32im-pipeline/../rtl/cores/rv32/multi_cycle/core/control_pkg.sv:62: assert: elab_type.cc:86: failed assertion scope
+single_cycle_impl	8	DRC DPIP-1	WARNING: [DRC DPIP-1] Input pipelining: DSP system/core/mdu_unit/product input system/core/mdu_unit/product/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+single_cycle_impl	4	DRC DPOP-1	WARNING: [DRC DPOP-1] PREG Output pipelining: DSP system/core/mdu_unit/product output system/core/mdu_unit/product/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+single_cycle_impl	4	DRC DPOP-2	WARNING: [DRC DPOP-2] MREG Output pipelining: DSP system/core/mdu_unit/product multiplier stage system/core/mdu_unit/product/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+single_cycle_impl	1	DRC ZPS7-1	WARNING: [DRC ZPS7-1] PS7 block required: The PS7 cell must be used in this Zynq design in order to enable correct default configuration.
+single_cycle_impl	2	Device 21-2174	WARNING: [Device 21-2174] Failed to initialize Virtual grid.
+single_cycle_impl	2	Device 21-9320	WARNING: [Device 21-9320] Failed to find the Oracle tile group with name 'HSR_BOUNDARY_TOP'. This is required for Clock regions and Virtual grid.
+single_cycle_impl	1	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+single_cycle_impl	16	Synth 8-7129	WARNING: [Synth 8-7129] Port alu_result[0] in module next_pc_logic is either unconnected or has no load
+single_cycle_impl	1	Vivado 12-3670	WARNING: [Vivado 12-3670] The generate_synth_checkpoint property should only be queried on the file object representing this IP. Use the get_files command to access file objects.
+single_cycle_impl	1	Vivado 12-3672	WARNING: [Vivado 12-3672] The is_managed property should only be queried on the file object representing this IP. Use the get_files command to access file objects.
+single_cycle_impl	1	Vivado 12-7122	WARNING: [Vivado 12-7122] Auto Incremental Compile:: No reference checkpoint was found in run synth_1. Auto-incremental flow will not be run, the standard flow will be run instead.
+single_cycle_reg_xsim	1	VRFC 10-3645	WARNING: [VRFC 10-3645] port 'opcode' remains unconnected for this instance [/home/shane/Desktop/digital_ic/riscv-core/verification/cores/single_cycle/tb/next_pc_logic_tb.sv:31]
+single_cycle_synth	1	Synth 8-7080	WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+single_cycle_synth	16	Synth 8-7129	WARNING: [Synth 8-7129] Port alu_result[0] in module next_pc_logic is either unconnected or has no load
+single_cycle_synth	1	Timing 38-242	WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew

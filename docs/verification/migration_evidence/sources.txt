@@ -1,0 +1,17 @@
+single_cycle/implementation_result.txt <- build/pynq_z2/single_cycle/impl.EYTmhZKM/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.PNWQpVB1/implementation_result.txt
+single_cycle/utilization.rpt <- build/pynq_z2/single_cycle/impl.EYTmhZKM/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.PNWQpVB1/utilization.rpt
+single_cycle/timing_summary.rpt <- build/pynq_z2/single_cycle/impl.EYTmhZKM/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.PNWQpVB1/timing_summary.rpt
+single_cycle/bitstream.sha256 <- build/pynq_z2/single_cycle/impl.EYTmhZKM/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.PNWQpVB1/bitstream.sha256
+single_cycle/inputs.sha256 <- build/pynq_z2/single_cycle/impl.EYTmhZKM/inputs.sha256
+single_cycle/config.txt <- build/pynq_z2/single_cycle/impl.EYTmhZKM/config.txt
+multi_cycle/implementation_result.txt <- build/pynq_z2/multi_cycle/impl.hSMARdoY/rv32im-multi-cycle/build/pynq_z2/implementation/run.50MHz.QFTUcFWh/implementation_result.txt
+multi_cycle/utilization.rpt <- build/pynq_z2/multi_cycle/impl.hSMARdoY/rv32im-multi-cycle/build/pynq_z2/implementation/run.50MHz.QFTUcFWh/utilization.rpt
+multi_cycle/timing.rpt <- build/pynq_z2/multi_cycle/impl.hSMARdoY/rv32im-multi-cycle/build/pynq_z2/implementation/run.50MHz.QFTUcFWh/timing.rpt
+multi_cycle/bitstream.sha256 <- build/pynq_z2/multi_cycle/impl.hSMARdoY/rv32im-multi-cycle/build/pynq_z2/implementation/run.50MHz.QFTUcFWh/bitstream.sha256
+multi_cycle/simulation.txt <- build/pynq_z2/multi_cycle/impl.hSMARdoY/rv32im-multi-cycle/build/pynq_z2/implementation/run.50MHz.QFTUcFWh/netlist/simulation.log
+multi_cycle/inputs.sha256 <- build/pynq_z2/multi_cycle/impl.hSMARdoY/inputs.sha256
+multi_cycle/config.txt <- build/pynq_z2/multi_cycle/impl.hSMARdoY/config.txt
+multi_cycle/comparison.txt <- build/multi_cycle/regression.Xwps3mI8/rv32im-multi-cycle/build/rv32im_regression/iverilog/run.7K28fwzp/comparison.log
+multi_cycle/suite.txt <- build/multi_cycle/regression.Xwps3mI8/rv32im-multi-cycle/build/rv32im_regression/iverilog/run.7K28fwzp/suite.txt
+single_cycle/artifacts.sha256 <- build/pynq_z2/single_cycle/impl.EYTmhZKM/artifacts.sha256
+multi_cycle/artifacts.sha256 <- build/pynq_z2/multi_cycle/impl.hSMARdoY/artifacts.sha256

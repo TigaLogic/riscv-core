@@ -1,0 +1,19 @@
+program      seed_1000000
+location     pass 0 (stalls: none) case 0
+instruction  order 200, PC 000001e8, sw x3,0(x30)
+first wrong  kind
+  expected   retirement
+  actual     stop
+cycle        794 after reset
+time         7960 ns in this simulation
+source registers and their last writers (reference values)
+  store.addr  x30 distance 2: 198  000001e0  add x30,x30,x31                   x30 = 00010000
+  store.data  x3  distance 8: 192  000001b0  lhu x3,54(x31)                    x3 = 00000993
+retirements before it (reference)
+     194  000001b8  bge x1,x3,1c8                     
+     195  000001c8  bne x3,x1,1d8                     
+     196  000001d8  lw x30,0(x31)                     x30 = 00000000
+     197  000001dc  andi x30,x30,60                   x30 = 00000000
+     198  000001e0  add x30,x30,x31                   x30 = 00010000
+     199  000001e4  sw x3,48(x31)                     
+     200  000001e8  sw x3,0(x30)                      

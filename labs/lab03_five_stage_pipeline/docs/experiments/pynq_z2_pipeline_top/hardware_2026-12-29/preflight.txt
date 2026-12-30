@@ -1,0 +1,15 @@
+Inputs checked: 346 build/pynq_z2/pipeline5/impl.jQ6CXu05/inputs.sha256
+0b8bc491e3e54981c906113b01b5d6424dc02e68157bee7ceabf16f0b618ea7a fpga/pynq_z2/scripts/single_cycle/program_pynq_z2.tcl
+ffbef642eb793c3f2401082b6fc4f07c36a5ff8ea199b145c987eb2e44696fb2 build/legacy/pipeline5/pynq_z2/implementation/run.50MHz.tqN2msLH/pynq_z2_pipeline_top.bit
+3eabe4a97997492fbc1b5adbcee06cb680eceb5046d9a5ec29ea331f031bf8e9 build/pynq_z2/pipeline5/impl.jQ6CXu05/pynq_z2/implementation/run.50MHz.iU40INPh/pynq_z2_pipeline_top.bit
+4ddfed39899986a79dfb76db8b0fca6f13cd0ca6188789747eb6b1f7acc4239d build/pynq_z2/pipeline5/impl.jQ6CXu05/pynq_z2/implementation/run.50MHz.iU40INPh/pynq_z2_self_test.hex
+Differing header bytes (1-based): [100, 106, 108, 109, 111, 112]
+Identical payload: 4045564 bytes, SHA-256 78634777bc9ac432b07b295793970672918e8a957dc289f3a68d9a0b9b4dd402
+Requested CPU frequency (MHz): 50
+Worst setup slack (ns): 1.805
+Worst hold slack (ns): 0.098
+DRC errors or critical warnings: 0
+All timing constraints met: 1
+CHECK: power-up self-test (LED=1010)
+CHECK: self-test after button restart (LED=1010)
+PASS: routed netlist board self-test
