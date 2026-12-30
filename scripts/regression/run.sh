@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 case "$CORE" in
-    single_cycle|multi_cycle) source "configs/$CORE/core.sh" ;;
+    single_cycle|multi_cycle|pipeline5) source "configs/$CORE/core.sh" ;;
     *) echo "NOT IMPLEMENTED: $CORE" >&2; exit 2 ;;
 esac
 target=$1
@@ -28,13 +28,14 @@ exec > >(tee "$out/console.txt") 2>&1
 # outside the set of files being hashed.
 {
     git rev-parse HEAD
-    echo "core=$CORE target=$target suite=$SUITE"
+    echo "core=$CORE target=$target suite=$SUITE sim=$SIM"
+    if [[ "$CORE" == pipeline5 ]]; then echo "simulation_pair=iverilog,xsim"; fi
     echo "system=$top board=$board part=xc7z020clg400-1 cpu_mhz=$mhz"
     cat "configs/$CORE/core.sh"
-    if [[ "$target" == synth || "$target" == impl || "$SIM" == xsim ]]; then
+    if [[ "$target" == synth || "$target" == impl || "$SIM" == xsim || "$CORE" == pipeline5 ]]; then
         vivado -version
     fi
-    if [[ "$target" == regression || "$target" == sim && "$SIM" == iverilog ]]; then
+    if [[ "$target" == regression || "$target" == sim && ( "$SIM" == iverilog || "$CORE" == pipeline5 ) ]]; then
         iverilog -V 2>&1 | sed -n '1p'
     fi
 } > "$out/config.txt"
@@ -49,7 +50,7 @@ while IFS= read -r path; do
 done < "configs/$CORE/rtl.f"
 test -v "seen[rtl/cores/rv32/$CORE/top/$top.sv]"
 test -s "fpga/pynq_z2/rtl/$CORE/$board.sv"
-test -s "fpga/pynq_z2/constraints/$CORE/pynq_z2.xdc"
+test -s "fpga/pynq_z2/constraints/${constraint_core:-$CORE}/pynq_z2.xdc"
 find Makefile rtl verification software configs scripts fpga -type f ! -path '*/__pycache__/*' -print0 |
     sort -z | xargs -0 sha256sum > "$out/inputs.sha256"
 
@@ -69,6 +70,26 @@ case "$target" in
             xsim) suffix=xsim ;;
             *) echo "Expected iverilog or xsim" >&2; exit 2 ;;
         esac
+        if [[ "$CORE" == pipeline5 ]]; then
+            # Lab 03 scripts compare Icarus and XSim outputs in the same run.
+            regression="scripts/regression/$CORE"
+            if [[ "$target" == sim ]]; then
+                bash "$regression/run_rv32im_mdu.sh"
+                exit 0
+            fi
+            for unit in "${units[@]}"; do
+                bash "$sim_scripts/run_${unit}.sh"
+            done
+            bash "$regression/run_rv32i_regression.sh"
+            bash "$regression/run_rv32im_mdu.sh"
+            args=()
+            if [[ -n "$SUITE" ]]; then args=(--suite "$SUITE"); fi
+            bash "$regression/run_rv32im_hazards.sh" "${args[@]}"
+            bash "$regression/run_rv32im_random.sh"
+            bash "$regression/run_rv32im_waves.sh"
+            bash "$board_scripts/run_pynq_z2_tb.sh" iverilog
+            exit 0
+        fi
         if [[ "$target" == sim ]]; then
             if [[ "$CORE" == single_cycle ]]; then
                 bash "$sim_scripts/run_rv32im_$suffix.sh"

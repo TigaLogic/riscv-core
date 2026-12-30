@@ -1,0 +1,837 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1.1 (lin64) Build 5094488 Fri Jun 14 08:57:50 MDT 2024
+| Date         : Tue Dec 29 14:23:00 2026
+| Host         : shane-Alienware-16X-Aurora-AC16251 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -max_paths 10 -unique_pins -file rv32im_pipeline_system_paths.rpt
+| Design       : rv32im_pipeline_system
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -4.087ns  (required time - arrival time)
+  Source:                 core/slots/ex_mem/out_data_reg[153]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/slots/id_ex/out_data_reg[0]/R
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (cpu_clk rise@10.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        13.479ns  (logic 3.485ns (25.855%)  route 9.994ns (74.145%))
+  Logic Levels:           17  (CARRY4=3 LUT2=2 LUT3=1 LUT5=3 LUT6=8)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1376, unset)         0.973     0.973    core/slots/ex_mem/clk
+                         FDRE                                         r  core/slots/ex_mem/out_data_reg[153]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  core/slots/ex_mem/out_data_reg[153]/Q
+                         net (fo=8, unplaced)         1.003     2.494    core/slots/ex_mem/Q[76]
+                         LUT6 (Prop_lut6_I0_O)        0.295     2.789 r  core/slots/ex_mem/ll_reg_i_67/O
+                         net (fo=1, unplaced)         0.449     3.238    core/slots/ex_mem/ll_reg_i_67_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.124     3.362 r  core/slots/ex_mem/ll_reg_i_62/O
+                         net (fo=1, unplaced)         0.902     4.264    core/slots/ex_mem/forwarding/mem_hit11_out
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.388 r  core/slots/ex_mem/ll_reg_i_38/O
+                         net (fo=38, unplaced)        0.524     4.912    core/slots/mem_wb/p_1_in_1
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.036 r  core/slots/mem_wb/ll_reg_i_36/O
+                         net (fo=32, unplaced)        0.520     5.556    core/slots/mem_wb/source[1].available
+                         LUT6 (Prop_lut6_I3_O)        0.124     5.680 r  core/slots/mem_wb/ll_reg_i_16/O
+                         net (fo=9, unplaced)         0.490     6.170    core/slots/mem_wb/source[1].saved_reg[1][2]
+                         LUT6 (Prop_lut6_I5_O)        0.124     6.294 r  core/slots/mem_wb/i__carry_i_12__0/O
+                         net (fo=5, unplaced)         0.930     7.224    core/slots/mem_wb/i__carry_i_12__0_n_0
+                         LUT3 (Prop_lut3_I0_O)        0.124     7.348 r  core/slots/mem_wb/out_data[145]_i_30/O
+                         net (fo=1, unplaced)         0.000     7.348    core/slots/mem_wb/out_data[145]_i_30_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     7.861 r  core/slots/mem_wb/out_data_reg[145]_i_17/CO[3]
+                         net (fo=1, unplaced)         0.009     7.870    core/slots/mem_wb/out_data_reg[145]_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.987 r  core/slots/mem_wb/out_data_reg[145]_i_9/CO[3]
+                         net (fo=1, unplaced)         0.000     7.987    core/slots/mem_wb/out_data_reg[145]_i_9_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252     8.239 r  core/slots/mem_wb/out_data_reg[145]_i_5/CO[2]
+                         net (fo=1, unplaced)         0.905     9.144    core/slots/id_ex/out_data_reg[114]_0[0]
+                         LUT6 (Prop_lut6_I2_O)        0.310     9.454 r  core/slots/id_ex/out_data[145]_i_3/O
+                         net (fo=38, unplaced)        0.524     9.978    core/slots/id_ex/execute/branch_taken
+                         LUT5 (Prop_lut5_I1_O)        0.116    10.094 r  core/slots/id_ex/out_data[114]_i_1__1/O
+                         net (fo=5, unplaced)         0.930    11.024    core/slots/id_ex/out_data_reg[7]_0[70]
+                         LUT6 (Prop_lut6_I0_O)        0.124    11.148 r  core/slots/id_ex/stale[1]_i_6/O
+                         net (fo=1, unplaced)         0.449    11.597    core/slots/id_ex/execute/target_misaligned
+                         LUT6 (Prop_lut6_I5_O)        0.124    11.721 f  core/slots/id_ex/stale[1]_i_4/O
+                         net (fo=42, unplaced)        0.527    12.248    core/slots/if_id/redirect_valid
+                         LUT6 (Prop_lut6_I0_O)        0.124    12.372 r  core/slots/if_id/out_data[199]_i_3/O
+                         net (fo=2, unplaced)         0.460    12.832    core/slots/ex_mem/out_data_reg[199]_0
+                         LUT2 (Prop_lut2_I1_O)        0.124    12.956 r  core/slots/ex_mem/out_data[199]_i_1/O
+                         net (fo=184, unplaced)       0.564    13.520    core/slots/ex_mem/out_data0
+                         LUT2 (Prop_lut2_I0_O)        0.124    13.644 r  core/slots/ex_mem/out_data[8]_i_1__0/O
+                         net (fo=6, unplaced)         0.808    14.452    core/slots/id_ex/out_data_reg[0]_1
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[0]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1376, unset)         0.924    10.924    core/slots/id_ex/clk
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[0]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+                         FDRE (Setup_fdre_C_R)       -0.524    10.365    core/slots/id_ex/out_data_reg[0]
+  -------------------------------------------------------------------
+                         required time                         10.365    
+                         arrival time                         -14.452    
+  -------------------------------------------------------------------
+                         slack                                 -4.087    
+
+Slack (VIOLATED) :        -4.087ns  (required time - arrival time)
+  Source:                 core/slots/ex_mem/out_data_reg[153]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/slots/id_ex/out_data_reg[1]/R
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (cpu_clk rise@10.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        13.479ns  (logic 3.485ns (25.855%)  route 9.994ns (74.145%))
+  Logic Levels:           17  (CARRY4=3 LUT2=2 LUT3=1 LUT5=3 LUT6=8)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1376, unset)         0.973     0.973    core/slots/ex_mem/clk
+                         FDRE                                         r  core/slots/ex_mem/out_data_reg[153]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  core/slots/ex_mem/out_data_reg[153]/Q
+                         net (fo=8, unplaced)         1.003     2.494    core/slots/ex_mem/Q[76]
+                         LUT6 (Prop_lut6_I0_O)        0.295     2.789 r  core/slots/ex_mem/ll_reg_i_67/O
+                         net (fo=1, unplaced)         0.449     3.238    core/slots/ex_mem/ll_reg_i_67_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.124     3.362 r  core/slots/ex_mem/ll_reg_i_62/O
+                         net (fo=1, unplaced)         0.902     4.264    core/slots/ex_mem/forwarding/mem_hit11_out
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.388 r  core/slots/ex_mem/ll_reg_i_38/O
+                         net (fo=38, unplaced)        0.524     4.912    core/slots/mem_wb/p_1_in_1
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.036 r  core/slots/mem_wb/ll_reg_i_36/O
+                         net (fo=32, unplaced)        0.520     5.556    core/slots/mem_wb/source[1].available
+                         LUT6 (Prop_lut6_I3_O)        0.124     5.680 r  core/slots/mem_wb/ll_reg_i_16/O
+                         net (fo=9, unplaced)         0.490     6.170    core/slots/mem_wb/source[1].saved_reg[1][2]
+                         LUT6 (Prop_lut6_I5_O)        0.124     6.294 r  core/slots/mem_wb/i__carry_i_12__0/O
+                         net (fo=5, unplaced)         0.930     7.224    core/slots/mem_wb/i__carry_i_12__0_n_0
+                         LUT3 (Prop_lut3_I0_O)        0.124     7.348 r  core/slots/mem_wb/out_data[145]_i_30/O
+                         net (fo=1, unplaced)         0.000     7.348    core/slots/mem_wb/out_data[145]_i_30_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     7.861 r  core/slots/mem_wb/out_data_reg[145]_i_17/CO[3]
+                         net (fo=1, unplaced)         0.009     7.870    core/slots/mem_wb/out_data_reg[145]_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.987 r  core/slots/mem_wb/out_data_reg[145]_i_9/CO[3]
+                         net (fo=1, unplaced)         0.000     7.987    core/slots/mem_wb/out_data_reg[145]_i_9_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252     8.239 r  core/slots/mem_wb/out_data_reg[145]_i_5/CO[2]
+                         net (fo=1, unplaced)         0.905     9.144    core/slots/id_ex/out_data_reg[114]_0[0]
+                         LUT6 (Prop_lut6_I2_O)        0.310     9.454 r  core/slots/id_ex/out_data[145]_i_3/O
+                         net (fo=38, unplaced)        0.524     9.978    core/slots/id_ex/execute/branch_taken
+                         LUT5 (Prop_lut5_I1_O)        0.116    10.094 r  core/slots/id_ex/out_data[114]_i_1__1/O
+                         net (fo=5, unplaced)         0.930    11.024    core/slots/id_ex/out_data_reg[7]_0[70]
+                         LUT6 (Prop_lut6_I0_O)        0.124    11.148 r  core/slots/id_ex/stale[1]_i_6/O
+                         net (fo=1, unplaced)         0.449    11.597    core/slots/id_ex/execute/target_misaligned
+                         LUT6 (Prop_lut6_I5_O)        0.124    11.721 f  core/slots/id_ex/stale[1]_i_4/O
+                         net (fo=42, unplaced)        0.527    12.248    core/slots/if_id/redirect_valid
+                         LUT6 (Prop_lut6_I0_O)        0.124    12.372 r  core/slots/if_id/out_data[199]_i_3/O
+                         net (fo=2, unplaced)         0.460    12.832    core/slots/ex_mem/out_data_reg[199]_0
+                         LUT2 (Prop_lut2_I1_O)        0.124    12.956 r  core/slots/ex_mem/out_data[199]_i_1/O
+                         net (fo=184, unplaced)       0.564    13.520    core/slots/ex_mem/out_data0
+                         LUT2 (Prop_lut2_I0_O)        0.124    13.644 r  core/slots/ex_mem/out_data[8]_i_1__0/O
+                         net (fo=6, unplaced)         0.808    14.452    core/slots/id_ex/out_data_reg[0]_1
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[1]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1376, unset)         0.924    10.924    core/slots/id_ex/clk
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[1]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+                         FDRE (Setup_fdre_C_R)       -0.524    10.365    core/slots/id_ex/out_data_reg[1]
+  -------------------------------------------------------------------
+                         required time                         10.365    
+                         arrival time                         -14.452    
+  -------------------------------------------------------------------
+                         slack                                 -4.087    
+
+Slack (VIOLATED) :        -4.087ns  (required time - arrival time)
+  Source:                 core/slots/ex_mem/out_data_reg[153]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/slots/id_ex/out_data_reg[24]/R
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (cpu_clk rise@10.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        13.479ns  (logic 3.485ns (25.855%)  route 9.994ns (74.145%))
+  Logic Levels:           17  (CARRY4=3 LUT2=1 LUT3=1 LUT4=1 LUT5=3 LUT6=8)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1376, unset)         0.973     0.973    core/slots/ex_mem/clk
+                         FDRE                                         r  core/slots/ex_mem/out_data_reg[153]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  core/slots/ex_mem/out_data_reg[153]/Q
+                         net (fo=8, unplaced)         1.003     2.494    core/slots/ex_mem/Q[76]
+                         LUT6 (Prop_lut6_I0_O)        0.295     2.789 r  core/slots/ex_mem/ll_reg_i_67/O
+                         net (fo=1, unplaced)         0.449     3.238    core/slots/ex_mem/ll_reg_i_67_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.124     3.362 r  core/slots/ex_mem/ll_reg_i_62/O
+                         net (fo=1, unplaced)         0.902     4.264    core/slots/ex_mem/forwarding/mem_hit11_out
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.388 r  core/slots/ex_mem/ll_reg_i_38/O
+                         net (fo=38, unplaced)        0.524     4.912    core/slots/mem_wb/p_1_in_1
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.036 r  core/slots/mem_wb/ll_reg_i_36/O
+                         net (fo=32, unplaced)        0.520     5.556    core/slots/mem_wb/source[1].available
+                         LUT6 (Prop_lut6_I3_O)        0.124     5.680 r  core/slots/mem_wb/ll_reg_i_16/O
+                         net (fo=9, unplaced)         0.490     6.170    core/slots/mem_wb/source[1].saved_reg[1][2]
+                         LUT6 (Prop_lut6_I5_O)        0.124     6.294 r  core/slots/mem_wb/i__carry_i_12__0/O
+                         net (fo=5, unplaced)         0.930     7.224    core/slots/mem_wb/i__carry_i_12__0_n_0
+                         LUT3 (Prop_lut3_I0_O)        0.124     7.348 r  core/slots/mem_wb/out_data[145]_i_30/O
+                         net (fo=1, unplaced)         0.000     7.348    core/slots/mem_wb/out_data[145]_i_30_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     7.861 r  core/slots/mem_wb/out_data_reg[145]_i_17/CO[3]
+                         net (fo=1, unplaced)         0.009     7.870    core/slots/mem_wb/out_data_reg[145]_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.987 r  core/slots/mem_wb/out_data_reg[145]_i_9/CO[3]
+                         net (fo=1, unplaced)         0.000     7.987    core/slots/mem_wb/out_data_reg[145]_i_9_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252     8.239 r  core/slots/mem_wb/out_data_reg[145]_i_5/CO[2]
+                         net (fo=1, unplaced)         0.905     9.144    core/slots/id_ex/out_data_reg[114]_0[0]
+                         LUT6 (Prop_lut6_I2_O)        0.310     9.454 r  core/slots/id_ex/out_data[145]_i_3/O
+                         net (fo=38, unplaced)        0.524     9.978    core/slots/id_ex/execute/branch_taken
+                         LUT5 (Prop_lut5_I1_O)        0.116    10.094 r  core/slots/id_ex/out_data[114]_i_1__1/O
+                         net (fo=5, unplaced)         0.930    11.024    core/slots/id_ex/out_data_reg[7]_0[70]
+                         LUT6 (Prop_lut6_I0_O)        0.124    11.148 r  core/slots/id_ex/stale[1]_i_6/O
+                         net (fo=1, unplaced)         0.449    11.597    core/slots/id_ex/execute/target_misaligned
+                         LUT6 (Prop_lut6_I5_O)        0.124    11.721 f  core/slots/id_ex/stale[1]_i_4/O
+                         net (fo=42, unplaced)        0.527    12.248    core/slots/if_id/redirect_valid
+                         LUT6 (Prop_lut6_I0_O)        0.124    12.372 r  core/slots/if_id/out_data[199]_i_3/O
+                         net (fo=2, unplaced)         0.460    12.832    core/slots/ex_mem/out_data_reg[199]_0
+                         LUT2 (Prop_lut2_I1_O)        0.124    12.956 r  core/slots/ex_mem/out_data[199]_i_1/O
+                         net (fo=184, unplaced)       0.564    13.520    core/slots/if_id/out_data0
+                         LUT4 (Prop_lut4_I3_O)        0.124    13.644 r  core/slots/if_id/out_data[29]_i_1__0/O
+                         net (fo=6, unplaced)         0.808    14.452    core/slots/id_ex/out_data_reg[24]_0
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[24]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1376, unset)         0.924    10.924    core/slots/id_ex/clk
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[24]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+                         FDRE (Setup_fdre_C_R)       -0.524    10.365    core/slots/id_ex/out_data_reg[24]
+  -------------------------------------------------------------------
+                         required time                         10.365    
+                         arrival time                         -14.452    
+  -------------------------------------------------------------------
+                         slack                                 -4.087    
+
+Slack (VIOLATED) :        -4.087ns  (required time - arrival time)
+  Source:                 core/slots/ex_mem/out_data_reg[153]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/slots/id_ex/out_data_reg[25]/R
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (cpu_clk rise@10.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        13.479ns  (logic 3.485ns (25.855%)  route 9.994ns (74.145%))
+  Logic Levels:           17  (CARRY4=3 LUT2=1 LUT3=1 LUT4=1 LUT5=3 LUT6=8)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1376, unset)         0.973     0.973    core/slots/ex_mem/clk
+                         FDRE                                         r  core/slots/ex_mem/out_data_reg[153]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  core/slots/ex_mem/out_data_reg[153]/Q
+                         net (fo=8, unplaced)         1.003     2.494    core/slots/ex_mem/Q[76]
+                         LUT6 (Prop_lut6_I0_O)        0.295     2.789 r  core/slots/ex_mem/ll_reg_i_67/O
+                         net (fo=1, unplaced)         0.449     3.238    core/slots/ex_mem/ll_reg_i_67_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.124     3.362 r  core/slots/ex_mem/ll_reg_i_62/O
+                         net (fo=1, unplaced)         0.902     4.264    core/slots/ex_mem/forwarding/mem_hit11_out
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.388 r  core/slots/ex_mem/ll_reg_i_38/O
+                         net (fo=38, unplaced)        0.524     4.912    core/slots/mem_wb/p_1_in_1
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.036 r  core/slots/mem_wb/ll_reg_i_36/O
+                         net (fo=32, unplaced)        0.520     5.556    core/slots/mem_wb/source[1].available
+                         LUT6 (Prop_lut6_I3_O)        0.124     5.680 r  core/slots/mem_wb/ll_reg_i_16/O
+                         net (fo=9, unplaced)         0.490     6.170    core/slots/mem_wb/source[1].saved_reg[1][2]
+                         LUT6 (Prop_lut6_I5_O)        0.124     6.294 r  core/slots/mem_wb/i__carry_i_12__0/O
+                         net (fo=5, unplaced)         0.930     7.224    core/slots/mem_wb/i__carry_i_12__0_n_0
+                         LUT3 (Prop_lut3_I0_O)        0.124     7.348 r  core/slots/mem_wb/out_data[145]_i_30/O
+                         net (fo=1, unplaced)         0.000     7.348    core/slots/mem_wb/out_data[145]_i_30_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     7.861 r  core/slots/mem_wb/out_data_reg[145]_i_17/CO[3]
+                         net (fo=1, unplaced)         0.009     7.870    core/slots/mem_wb/out_data_reg[145]_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.987 r  core/slots/mem_wb/out_data_reg[145]_i_9/CO[3]
+                         net (fo=1, unplaced)         0.000     7.987    core/slots/mem_wb/out_data_reg[145]_i_9_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252     8.239 r  core/slots/mem_wb/out_data_reg[145]_i_5/CO[2]
+                         net (fo=1, unplaced)         0.905     9.144    core/slots/id_ex/out_data_reg[114]_0[0]
+                         LUT6 (Prop_lut6_I2_O)        0.310     9.454 r  core/slots/id_ex/out_data[145]_i_3/O
+                         net (fo=38, unplaced)        0.524     9.978    core/slots/id_ex/execute/branch_taken
+                         LUT5 (Prop_lut5_I1_O)        0.116    10.094 r  core/slots/id_ex/out_data[114]_i_1__1/O
+                         net (fo=5, unplaced)         0.930    11.024    core/slots/id_ex/out_data_reg[7]_0[70]
+                         LUT6 (Prop_lut6_I0_O)        0.124    11.148 r  core/slots/id_ex/stale[1]_i_6/O
+                         net (fo=1, unplaced)         0.449    11.597    core/slots/id_ex/execute/target_misaligned
+                         LUT6 (Prop_lut6_I5_O)        0.124    11.721 f  core/slots/id_ex/stale[1]_i_4/O
+                         net (fo=42, unplaced)        0.527    12.248    core/slots/if_id/redirect_valid
+                         LUT6 (Prop_lut6_I0_O)        0.124    12.372 r  core/slots/if_id/out_data[199]_i_3/O
+                         net (fo=2, unplaced)         0.460    12.832    core/slots/ex_mem/out_data_reg[199]_0
+                         LUT2 (Prop_lut2_I1_O)        0.124    12.956 r  core/slots/ex_mem/out_data[199]_i_1/O
+                         net (fo=184, unplaced)       0.564    13.520    core/slots/if_id/out_data0
+                         LUT4 (Prop_lut4_I3_O)        0.124    13.644 r  core/slots/if_id/out_data[29]_i_1__0/O
+                         net (fo=6, unplaced)         0.808    14.452    core/slots/id_ex/out_data_reg[24]_0
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[25]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1376, unset)         0.924    10.924    core/slots/id_ex/clk
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[25]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+                         FDRE (Setup_fdre_C_R)       -0.524    10.365    core/slots/id_ex/out_data_reg[25]
+  -------------------------------------------------------------------
+                         required time                         10.365    
+                         arrival time                         -14.452    
+  -------------------------------------------------------------------
+                         slack                                 -4.087    
+
+Slack (VIOLATED) :        -4.087ns  (required time - arrival time)
+  Source:                 core/slots/ex_mem/out_data_reg[153]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/slots/id_ex/out_data_reg[26]/R
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (cpu_clk rise@10.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        13.479ns  (logic 3.485ns (25.855%)  route 9.994ns (74.145%))
+  Logic Levels:           17  (CARRY4=3 LUT2=1 LUT3=1 LUT4=1 LUT5=3 LUT6=8)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1376, unset)         0.973     0.973    core/slots/ex_mem/clk
+                         FDRE                                         r  core/slots/ex_mem/out_data_reg[153]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  core/slots/ex_mem/out_data_reg[153]/Q
+                         net (fo=8, unplaced)         1.003     2.494    core/slots/ex_mem/Q[76]
+                         LUT6 (Prop_lut6_I0_O)        0.295     2.789 r  core/slots/ex_mem/ll_reg_i_67/O
+                         net (fo=1, unplaced)         0.449     3.238    core/slots/ex_mem/ll_reg_i_67_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.124     3.362 r  core/slots/ex_mem/ll_reg_i_62/O
+                         net (fo=1, unplaced)         0.902     4.264    core/slots/ex_mem/forwarding/mem_hit11_out
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.388 r  core/slots/ex_mem/ll_reg_i_38/O
+                         net (fo=38, unplaced)        0.524     4.912    core/slots/mem_wb/p_1_in_1
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.036 r  core/slots/mem_wb/ll_reg_i_36/O
+                         net (fo=32, unplaced)        0.520     5.556    core/slots/mem_wb/source[1].available
+                         LUT6 (Prop_lut6_I3_O)        0.124     5.680 r  core/slots/mem_wb/ll_reg_i_16/O
+                         net (fo=9, unplaced)         0.490     6.170    core/slots/mem_wb/source[1].saved_reg[1][2]
+                         LUT6 (Prop_lut6_I5_O)        0.124     6.294 r  core/slots/mem_wb/i__carry_i_12__0/O
+                         net (fo=5, unplaced)         0.930     7.224    core/slots/mem_wb/i__carry_i_12__0_n_0
+                         LUT3 (Prop_lut3_I0_O)        0.124     7.348 r  core/slots/mem_wb/out_data[145]_i_30/O
+                         net (fo=1, unplaced)         0.000     7.348    core/slots/mem_wb/out_data[145]_i_30_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     7.861 r  core/slots/mem_wb/out_data_reg[145]_i_17/CO[3]
+                         net (fo=1, unplaced)         0.009     7.870    core/slots/mem_wb/out_data_reg[145]_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.987 r  core/slots/mem_wb/out_data_reg[145]_i_9/CO[3]
+                         net (fo=1, unplaced)         0.000     7.987    core/slots/mem_wb/out_data_reg[145]_i_9_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252     8.239 r  core/slots/mem_wb/out_data_reg[145]_i_5/CO[2]
+                         net (fo=1, unplaced)         0.905     9.144    core/slots/id_ex/out_data_reg[114]_0[0]
+                         LUT6 (Prop_lut6_I2_O)        0.310     9.454 r  core/slots/id_ex/out_data[145]_i_3/O
+                         net (fo=38, unplaced)        0.524     9.978    core/slots/id_ex/execute/branch_taken
+                         LUT5 (Prop_lut5_I1_O)        0.116    10.094 r  core/slots/id_ex/out_data[114]_i_1__1/O
+                         net (fo=5, unplaced)         0.930    11.024    core/slots/id_ex/out_data_reg[7]_0[70]
+                         LUT6 (Prop_lut6_I0_O)        0.124    11.148 r  core/slots/id_ex/stale[1]_i_6/O
+                         net (fo=1, unplaced)         0.449    11.597    core/slots/id_ex/execute/target_misaligned
+                         LUT6 (Prop_lut6_I5_O)        0.124    11.721 f  core/slots/id_ex/stale[1]_i_4/O
+                         net (fo=42, unplaced)        0.527    12.248    core/slots/if_id/redirect_valid
+                         LUT6 (Prop_lut6_I0_O)        0.124    12.372 r  core/slots/if_id/out_data[199]_i_3/O
+                         net (fo=2, unplaced)         0.460    12.832    core/slots/ex_mem/out_data_reg[199]_0
+                         LUT2 (Prop_lut2_I1_O)        0.124    12.956 r  core/slots/ex_mem/out_data[199]_i_1/O
+                         net (fo=184, unplaced)       0.564    13.520    core/slots/if_id/out_data0
+                         LUT4 (Prop_lut4_I3_O)        0.124    13.644 r  core/slots/if_id/out_data[29]_i_1__0/O
+                         net (fo=6, unplaced)         0.808    14.452    core/slots/id_ex/out_data_reg[24]_0
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[26]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1376, unset)         0.924    10.924    core/slots/id_ex/clk
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[26]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+                         FDRE (Setup_fdre_C_R)       -0.524    10.365    core/slots/id_ex/out_data_reg[26]
+  -------------------------------------------------------------------
+                         required time                         10.365    
+                         arrival time                         -14.452    
+  -------------------------------------------------------------------
+                         slack                                 -4.087    
+
+Slack (VIOLATED) :        -4.087ns  (required time - arrival time)
+  Source:                 core/slots/ex_mem/out_data_reg[153]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/slots/id_ex/out_data_reg[27]/R
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (cpu_clk rise@10.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        13.479ns  (logic 3.485ns (25.855%)  route 9.994ns (74.145%))
+  Logic Levels:           17  (CARRY4=3 LUT2=1 LUT3=1 LUT4=1 LUT5=3 LUT6=8)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1376, unset)         0.973     0.973    core/slots/ex_mem/clk
+                         FDRE                                         r  core/slots/ex_mem/out_data_reg[153]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  core/slots/ex_mem/out_data_reg[153]/Q
+                         net (fo=8, unplaced)         1.003     2.494    core/slots/ex_mem/Q[76]
+                         LUT6 (Prop_lut6_I0_O)        0.295     2.789 r  core/slots/ex_mem/ll_reg_i_67/O
+                         net (fo=1, unplaced)         0.449     3.238    core/slots/ex_mem/ll_reg_i_67_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.124     3.362 r  core/slots/ex_mem/ll_reg_i_62/O
+                         net (fo=1, unplaced)         0.902     4.264    core/slots/ex_mem/forwarding/mem_hit11_out
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.388 r  core/slots/ex_mem/ll_reg_i_38/O
+                         net (fo=38, unplaced)        0.524     4.912    core/slots/mem_wb/p_1_in_1
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.036 r  core/slots/mem_wb/ll_reg_i_36/O
+                         net (fo=32, unplaced)        0.520     5.556    core/slots/mem_wb/source[1].available
+                         LUT6 (Prop_lut6_I3_O)        0.124     5.680 r  core/slots/mem_wb/ll_reg_i_16/O
+                         net (fo=9, unplaced)         0.490     6.170    core/slots/mem_wb/source[1].saved_reg[1][2]
+                         LUT6 (Prop_lut6_I5_O)        0.124     6.294 r  core/slots/mem_wb/i__carry_i_12__0/O
+                         net (fo=5, unplaced)         0.930     7.224    core/slots/mem_wb/i__carry_i_12__0_n_0
+                         LUT3 (Prop_lut3_I0_O)        0.124     7.348 r  core/slots/mem_wb/out_data[145]_i_30/O
+                         net (fo=1, unplaced)         0.000     7.348    core/slots/mem_wb/out_data[145]_i_30_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     7.861 r  core/slots/mem_wb/out_data_reg[145]_i_17/CO[3]
+                         net (fo=1, unplaced)         0.009     7.870    core/slots/mem_wb/out_data_reg[145]_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.987 r  core/slots/mem_wb/out_data_reg[145]_i_9/CO[3]
+                         net (fo=1, unplaced)         0.000     7.987    core/slots/mem_wb/out_data_reg[145]_i_9_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252     8.239 r  core/slots/mem_wb/out_data_reg[145]_i_5/CO[2]
+                         net (fo=1, unplaced)         0.905     9.144    core/slots/id_ex/out_data_reg[114]_0[0]
+                         LUT6 (Prop_lut6_I2_O)        0.310     9.454 r  core/slots/id_ex/out_data[145]_i_3/O
+                         net (fo=38, unplaced)        0.524     9.978    core/slots/id_ex/execute/branch_taken
+                         LUT5 (Prop_lut5_I1_O)        0.116    10.094 r  core/slots/id_ex/out_data[114]_i_1__1/O
+                         net (fo=5, unplaced)         0.930    11.024    core/slots/id_ex/out_data_reg[7]_0[70]
+                         LUT6 (Prop_lut6_I0_O)        0.124    11.148 r  core/slots/id_ex/stale[1]_i_6/O
+                         net (fo=1, unplaced)         0.449    11.597    core/slots/id_ex/execute/target_misaligned
+                         LUT6 (Prop_lut6_I5_O)        0.124    11.721 f  core/slots/id_ex/stale[1]_i_4/O
+                         net (fo=42, unplaced)        0.527    12.248    core/slots/if_id/redirect_valid
+                         LUT6 (Prop_lut6_I0_O)        0.124    12.372 r  core/slots/if_id/out_data[199]_i_3/O
+                         net (fo=2, unplaced)         0.460    12.832    core/slots/ex_mem/out_data_reg[199]_0
+                         LUT2 (Prop_lut2_I1_O)        0.124    12.956 r  core/slots/ex_mem/out_data[199]_i_1/O
+                         net (fo=184, unplaced)       0.564    13.520    core/slots/if_id/out_data0
+                         LUT4 (Prop_lut4_I3_O)        0.124    13.644 r  core/slots/if_id/out_data[29]_i_1__0/O
+                         net (fo=6, unplaced)         0.808    14.452    core/slots/id_ex/out_data_reg[24]_0
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[27]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1376, unset)         0.924    10.924    core/slots/id_ex/clk
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[27]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+                         FDRE (Setup_fdre_C_R)       -0.524    10.365    core/slots/id_ex/out_data_reg[27]
+  -------------------------------------------------------------------
+                         required time                         10.365    
+                         arrival time                         -14.452    
+  -------------------------------------------------------------------
+                         slack                                 -4.087    
+
+Slack (VIOLATED) :        -4.087ns  (required time - arrival time)
+  Source:                 core/slots/ex_mem/out_data_reg[153]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/slots/id_ex/out_data_reg[28]/R
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (cpu_clk rise@10.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        13.479ns  (logic 3.485ns (25.855%)  route 9.994ns (74.145%))
+  Logic Levels:           17  (CARRY4=3 LUT2=1 LUT3=1 LUT4=1 LUT5=3 LUT6=8)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1376, unset)         0.973     0.973    core/slots/ex_mem/clk
+                         FDRE                                         r  core/slots/ex_mem/out_data_reg[153]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  core/slots/ex_mem/out_data_reg[153]/Q
+                         net (fo=8, unplaced)         1.003     2.494    core/slots/ex_mem/Q[76]
+                         LUT6 (Prop_lut6_I0_O)        0.295     2.789 r  core/slots/ex_mem/ll_reg_i_67/O
+                         net (fo=1, unplaced)         0.449     3.238    core/slots/ex_mem/ll_reg_i_67_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.124     3.362 r  core/slots/ex_mem/ll_reg_i_62/O
+                         net (fo=1, unplaced)         0.902     4.264    core/slots/ex_mem/forwarding/mem_hit11_out
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.388 r  core/slots/ex_mem/ll_reg_i_38/O
+                         net (fo=38, unplaced)        0.524     4.912    core/slots/mem_wb/p_1_in_1
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.036 r  core/slots/mem_wb/ll_reg_i_36/O
+                         net (fo=32, unplaced)        0.520     5.556    core/slots/mem_wb/source[1].available
+                         LUT6 (Prop_lut6_I3_O)        0.124     5.680 r  core/slots/mem_wb/ll_reg_i_16/O
+                         net (fo=9, unplaced)         0.490     6.170    core/slots/mem_wb/source[1].saved_reg[1][2]
+                         LUT6 (Prop_lut6_I5_O)        0.124     6.294 r  core/slots/mem_wb/i__carry_i_12__0/O
+                         net (fo=5, unplaced)         0.930     7.224    core/slots/mem_wb/i__carry_i_12__0_n_0
+                         LUT3 (Prop_lut3_I0_O)        0.124     7.348 r  core/slots/mem_wb/out_data[145]_i_30/O
+                         net (fo=1, unplaced)         0.000     7.348    core/slots/mem_wb/out_data[145]_i_30_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     7.861 r  core/slots/mem_wb/out_data_reg[145]_i_17/CO[3]
+                         net (fo=1, unplaced)         0.009     7.870    core/slots/mem_wb/out_data_reg[145]_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.987 r  core/slots/mem_wb/out_data_reg[145]_i_9/CO[3]
+                         net (fo=1, unplaced)         0.000     7.987    core/slots/mem_wb/out_data_reg[145]_i_9_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252     8.239 r  core/slots/mem_wb/out_data_reg[145]_i_5/CO[2]
+                         net (fo=1, unplaced)         0.905     9.144    core/slots/id_ex/out_data_reg[114]_0[0]
+                         LUT6 (Prop_lut6_I2_O)        0.310     9.454 r  core/slots/id_ex/out_data[145]_i_3/O
+                         net (fo=38, unplaced)        0.524     9.978    core/slots/id_ex/execute/branch_taken
+                         LUT5 (Prop_lut5_I1_O)        0.116    10.094 r  core/slots/id_ex/out_data[114]_i_1__1/O
+                         net (fo=5, unplaced)         0.930    11.024    core/slots/id_ex/out_data_reg[7]_0[70]
+                         LUT6 (Prop_lut6_I0_O)        0.124    11.148 r  core/slots/id_ex/stale[1]_i_6/O
+                         net (fo=1, unplaced)         0.449    11.597    core/slots/id_ex/execute/target_misaligned
+                         LUT6 (Prop_lut6_I5_O)        0.124    11.721 f  core/slots/id_ex/stale[1]_i_4/O
+                         net (fo=42, unplaced)        0.527    12.248    core/slots/if_id/redirect_valid
+                         LUT6 (Prop_lut6_I0_O)        0.124    12.372 r  core/slots/if_id/out_data[199]_i_3/O
+                         net (fo=2, unplaced)         0.460    12.832    core/slots/ex_mem/out_data_reg[199]_0
+                         LUT2 (Prop_lut2_I1_O)        0.124    12.956 r  core/slots/ex_mem/out_data[199]_i_1/O
+                         net (fo=184, unplaced)       0.564    13.520    core/slots/if_id/out_data0
+                         LUT4 (Prop_lut4_I3_O)        0.124    13.644 r  core/slots/if_id/out_data[29]_i_1__0/O
+                         net (fo=6, unplaced)         0.808    14.452    core/slots/id_ex/out_data_reg[24]_0
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[28]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1376, unset)         0.924    10.924    core/slots/id_ex/clk
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[28]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+                         FDRE (Setup_fdre_C_R)       -0.524    10.365    core/slots/id_ex/out_data_reg[28]
+  -------------------------------------------------------------------
+                         required time                         10.365    
+                         arrival time                         -14.452    
+  -------------------------------------------------------------------
+                         slack                                 -4.087    
+
+Slack (VIOLATED) :        -4.087ns  (required time - arrival time)
+  Source:                 core/slots/ex_mem/out_data_reg[153]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/slots/id_ex/out_data_reg[29]/R
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (cpu_clk rise@10.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        13.479ns  (logic 3.485ns (25.855%)  route 9.994ns (74.145%))
+  Logic Levels:           17  (CARRY4=3 LUT2=1 LUT3=1 LUT4=1 LUT5=3 LUT6=8)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1376, unset)         0.973     0.973    core/slots/ex_mem/clk
+                         FDRE                                         r  core/slots/ex_mem/out_data_reg[153]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  core/slots/ex_mem/out_data_reg[153]/Q
+                         net (fo=8, unplaced)         1.003     2.494    core/slots/ex_mem/Q[76]
+                         LUT6 (Prop_lut6_I0_O)        0.295     2.789 r  core/slots/ex_mem/ll_reg_i_67/O
+                         net (fo=1, unplaced)         0.449     3.238    core/slots/ex_mem/ll_reg_i_67_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.124     3.362 r  core/slots/ex_mem/ll_reg_i_62/O
+                         net (fo=1, unplaced)         0.902     4.264    core/slots/ex_mem/forwarding/mem_hit11_out
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.388 r  core/slots/ex_mem/ll_reg_i_38/O
+                         net (fo=38, unplaced)        0.524     4.912    core/slots/mem_wb/p_1_in_1
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.036 r  core/slots/mem_wb/ll_reg_i_36/O
+                         net (fo=32, unplaced)        0.520     5.556    core/slots/mem_wb/source[1].available
+                         LUT6 (Prop_lut6_I3_O)        0.124     5.680 r  core/slots/mem_wb/ll_reg_i_16/O
+                         net (fo=9, unplaced)         0.490     6.170    core/slots/mem_wb/source[1].saved_reg[1][2]
+                         LUT6 (Prop_lut6_I5_O)        0.124     6.294 r  core/slots/mem_wb/i__carry_i_12__0/O
+                         net (fo=5, unplaced)         0.930     7.224    core/slots/mem_wb/i__carry_i_12__0_n_0
+                         LUT3 (Prop_lut3_I0_O)        0.124     7.348 r  core/slots/mem_wb/out_data[145]_i_30/O
+                         net (fo=1, unplaced)         0.000     7.348    core/slots/mem_wb/out_data[145]_i_30_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     7.861 r  core/slots/mem_wb/out_data_reg[145]_i_17/CO[3]
+                         net (fo=1, unplaced)         0.009     7.870    core/slots/mem_wb/out_data_reg[145]_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.987 r  core/slots/mem_wb/out_data_reg[145]_i_9/CO[3]
+                         net (fo=1, unplaced)         0.000     7.987    core/slots/mem_wb/out_data_reg[145]_i_9_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252     8.239 r  core/slots/mem_wb/out_data_reg[145]_i_5/CO[2]
+                         net (fo=1, unplaced)         0.905     9.144    core/slots/id_ex/out_data_reg[114]_0[0]
+                         LUT6 (Prop_lut6_I2_O)        0.310     9.454 r  core/slots/id_ex/out_data[145]_i_3/O
+                         net (fo=38, unplaced)        0.524     9.978    core/slots/id_ex/execute/branch_taken
+                         LUT5 (Prop_lut5_I1_O)        0.116    10.094 r  core/slots/id_ex/out_data[114]_i_1__1/O
+                         net (fo=5, unplaced)         0.930    11.024    core/slots/id_ex/out_data_reg[7]_0[70]
+                         LUT6 (Prop_lut6_I0_O)        0.124    11.148 r  core/slots/id_ex/stale[1]_i_6/O
+                         net (fo=1, unplaced)         0.449    11.597    core/slots/id_ex/execute/target_misaligned
+                         LUT6 (Prop_lut6_I5_O)        0.124    11.721 f  core/slots/id_ex/stale[1]_i_4/O
+                         net (fo=42, unplaced)        0.527    12.248    core/slots/if_id/redirect_valid
+                         LUT6 (Prop_lut6_I0_O)        0.124    12.372 r  core/slots/if_id/out_data[199]_i_3/O
+                         net (fo=2, unplaced)         0.460    12.832    core/slots/ex_mem/out_data_reg[199]_0
+                         LUT2 (Prop_lut2_I1_O)        0.124    12.956 r  core/slots/ex_mem/out_data[199]_i_1/O
+                         net (fo=184, unplaced)       0.564    13.520    core/slots/if_id/out_data0
+                         LUT4 (Prop_lut4_I3_O)        0.124    13.644 r  core/slots/if_id/out_data[29]_i_1__0/O
+                         net (fo=6, unplaced)         0.808    14.452    core/slots/id_ex/out_data_reg[24]_0
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[29]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1376, unset)         0.924    10.924    core/slots/id_ex/clk
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[29]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+                         FDRE (Setup_fdre_C_R)       -0.524    10.365    core/slots/id_ex/out_data_reg[29]
+  -------------------------------------------------------------------
+                         required time                         10.365    
+                         arrival time                         -14.452    
+  -------------------------------------------------------------------
+                         slack                                 -4.087    
+
+Slack (VIOLATED) :        -4.087ns  (required time - arrival time)
+  Source:                 core/slots/ex_mem/out_data_reg[153]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/slots/id_ex/out_data_reg[2]/R
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (cpu_clk rise@10.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        13.479ns  (logic 3.485ns (25.855%)  route 9.994ns (74.145%))
+  Logic Levels:           17  (CARRY4=3 LUT2=2 LUT3=1 LUT5=3 LUT6=8)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1376, unset)         0.973     0.973    core/slots/ex_mem/clk
+                         FDRE                                         r  core/slots/ex_mem/out_data_reg[153]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  core/slots/ex_mem/out_data_reg[153]/Q
+                         net (fo=8, unplaced)         1.003     2.494    core/slots/ex_mem/Q[76]
+                         LUT6 (Prop_lut6_I0_O)        0.295     2.789 r  core/slots/ex_mem/ll_reg_i_67/O
+                         net (fo=1, unplaced)         0.449     3.238    core/slots/ex_mem/ll_reg_i_67_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.124     3.362 r  core/slots/ex_mem/ll_reg_i_62/O
+                         net (fo=1, unplaced)         0.902     4.264    core/slots/ex_mem/forwarding/mem_hit11_out
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.388 r  core/slots/ex_mem/ll_reg_i_38/O
+                         net (fo=38, unplaced)        0.524     4.912    core/slots/mem_wb/p_1_in_1
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.036 r  core/slots/mem_wb/ll_reg_i_36/O
+                         net (fo=32, unplaced)        0.520     5.556    core/slots/mem_wb/source[1].available
+                         LUT6 (Prop_lut6_I3_O)        0.124     5.680 r  core/slots/mem_wb/ll_reg_i_16/O
+                         net (fo=9, unplaced)         0.490     6.170    core/slots/mem_wb/source[1].saved_reg[1][2]
+                         LUT6 (Prop_lut6_I5_O)        0.124     6.294 r  core/slots/mem_wb/i__carry_i_12__0/O
+                         net (fo=5, unplaced)         0.930     7.224    core/slots/mem_wb/i__carry_i_12__0_n_0
+                         LUT3 (Prop_lut3_I0_O)        0.124     7.348 r  core/slots/mem_wb/out_data[145]_i_30/O
+                         net (fo=1, unplaced)         0.000     7.348    core/slots/mem_wb/out_data[145]_i_30_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     7.861 r  core/slots/mem_wb/out_data_reg[145]_i_17/CO[3]
+                         net (fo=1, unplaced)         0.009     7.870    core/slots/mem_wb/out_data_reg[145]_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.987 r  core/slots/mem_wb/out_data_reg[145]_i_9/CO[3]
+                         net (fo=1, unplaced)         0.000     7.987    core/slots/mem_wb/out_data_reg[145]_i_9_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252     8.239 r  core/slots/mem_wb/out_data_reg[145]_i_5/CO[2]
+                         net (fo=1, unplaced)         0.905     9.144    core/slots/id_ex/out_data_reg[114]_0[0]
+                         LUT6 (Prop_lut6_I2_O)        0.310     9.454 r  core/slots/id_ex/out_data[145]_i_3/O
+                         net (fo=38, unplaced)        0.524     9.978    core/slots/id_ex/execute/branch_taken
+                         LUT5 (Prop_lut5_I1_O)        0.116    10.094 r  core/slots/id_ex/out_data[114]_i_1__1/O
+                         net (fo=5, unplaced)         0.930    11.024    core/slots/id_ex/out_data_reg[7]_0[70]
+                         LUT6 (Prop_lut6_I0_O)        0.124    11.148 r  core/slots/id_ex/stale[1]_i_6/O
+                         net (fo=1, unplaced)         0.449    11.597    core/slots/id_ex/execute/target_misaligned
+                         LUT6 (Prop_lut6_I5_O)        0.124    11.721 f  core/slots/id_ex/stale[1]_i_4/O
+                         net (fo=42, unplaced)        0.527    12.248    core/slots/if_id/redirect_valid
+                         LUT6 (Prop_lut6_I0_O)        0.124    12.372 r  core/slots/if_id/out_data[199]_i_3/O
+                         net (fo=2, unplaced)         0.460    12.832    core/slots/ex_mem/out_data_reg[199]_0
+                         LUT2 (Prop_lut2_I1_O)        0.124    12.956 r  core/slots/ex_mem/out_data[199]_i_1/O
+                         net (fo=184, unplaced)       0.564    13.520    core/slots/ex_mem/out_data0
+                         LUT2 (Prop_lut2_I0_O)        0.124    13.644 r  core/slots/ex_mem/out_data[8]_i_1__0/O
+                         net (fo=6, unplaced)         0.808    14.452    core/slots/id_ex/out_data_reg[0]_1
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[2]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1376, unset)         0.924    10.924    core/slots/id_ex/clk
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[2]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+                         FDRE (Setup_fdre_C_R)       -0.524    10.365    core/slots/id_ex/out_data_reg[2]
+  -------------------------------------------------------------------
+                         required time                         10.365    
+                         arrival time                         -14.452    
+  -------------------------------------------------------------------
+                         slack                                 -4.087    
+
+Slack (VIOLATED) :        -4.087ns  (required time - arrival time)
+  Source:                 core/slots/ex_mem/out_data_reg[153]/C
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/slots/id_ex/out_data_reg[4]/R
+                            (rising edge-triggered cell FDRE clocked by cpu_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             cpu_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (cpu_clk rise@10.000ns - cpu_clk rise@0.000ns)
+  Data Path Delay:        13.479ns  (logic 3.485ns (25.855%)  route 9.994ns (74.145%))
+  Logic Levels:           17  (CARRY4=3 LUT2=2 LUT3=1 LUT5=3 LUT6=8)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock cpu_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1376, unset)         0.973     0.973    core/slots/ex_mem/clk
+                         FDRE                                         r  core/slots/ex_mem/out_data_reg[153]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  core/slots/ex_mem/out_data_reg[153]/Q
+                         net (fo=8, unplaced)         1.003     2.494    core/slots/ex_mem/Q[76]
+                         LUT6 (Prop_lut6_I0_O)        0.295     2.789 r  core/slots/ex_mem/ll_reg_i_67/O
+                         net (fo=1, unplaced)         0.449     3.238    core/slots/ex_mem/ll_reg_i_67_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.124     3.362 r  core/slots/ex_mem/ll_reg_i_62/O
+                         net (fo=1, unplaced)         0.902     4.264    core/slots/ex_mem/forwarding/mem_hit11_out
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.388 r  core/slots/ex_mem/ll_reg_i_38/O
+                         net (fo=38, unplaced)        0.524     4.912    core/slots/mem_wb/p_1_in_1
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.036 r  core/slots/mem_wb/ll_reg_i_36/O
+                         net (fo=32, unplaced)        0.520     5.556    core/slots/mem_wb/source[1].available
+                         LUT6 (Prop_lut6_I3_O)        0.124     5.680 r  core/slots/mem_wb/ll_reg_i_16/O
+                         net (fo=9, unplaced)         0.490     6.170    core/slots/mem_wb/source[1].saved_reg[1][2]
+                         LUT6 (Prop_lut6_I5_O)        0.124     6.294 r  core/slots/mem_wb/i__carry_i_12__0/O
+                         net (fo=5, unplaced)         0.930     7.224    core/slots/mem_wb/i__carry_i_12__0_n_0
+                         LUT3 (Prop_lut3_I0_O)        0.124     7.348 r  core/slots/mem_wb/out_data[145]_i_30/O
+                         net (fo=1, unplaced)         0.000     7.348    core/slots/mem_wb/out_data[145]_i_30_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     7.861 r  core/slots/mem_wb/out_data_reg[145]_i_17/CO[3]
+                         net (fo=1, unplaced)         0.009     7.870    core/slots/mem_wb/out_data_reg[145]_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.987 r  core/slots/mem_wb/out_data_reg[145]_i_9/CO[3]
+                         net (fo=1, unplaced)         0.000     7.987    core/slots/mem_wb/out_data_reg[145]_i_9_n_0
+                         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.252     8.239 r  core/slots/mem_wb/out_data_reg[145]_i_5/CO[2]
+                         net (fo=1, unplaced)         0.905     9.144    core/slots/id_ex/out_data_reg[114]_0[0]
+                         LUT6 (Prop_lut6_I2_O)        0.310     9.454 r  core/slots/id_ex/out_data[145]_i_3/O
+                         net (fo=38, unplaced)        0.524     9.978    core/slots/id_ex/execute/branch_taken
+                         LUT5 (Prop_lut5_I1_O)        0.116    10.094 r  core/slots/id_ex/out_data[114]_i_1__1/O
+                         net (fo=5, unplaced)         0.930    11.024    core/slots/id_ex/out_data_reg[7]_0[70]
+                         LUT6 (Prop_lut6_I0_O)        0.124    11.148 r  core/slots/id_ex/stale[1]_i_6/O
+                         net (fo=1, unplaced)         0.449    11.597    core/slots/id_ex/execute/target_misaligned
+                         LUT6 (Prop_lut6_I5_O)        0.124    11.721 f  core/slots/id_ex/stale[1]_i_4/O
+                         net (fo=42, unplaced)        0.527    12.248    core/slots/if_id/redirect_valid
+                         LUT6 (Prop_lut6_I0_O)        0.124    12.372 r  core/slots/if_id/out_data[199]_i_3/O
+                         net (fo=2, unplaced)         0.460    12.832    core/slots/ex_mem/out_data_reg[199]_0
+                         LUT2 (Prop_lut2_I1_O)        0.124    12.956 r  core/slots/ex_mem/out_data[199]_i_1/O
+                         net (fo=184, unplaced)       0.564    13.520    core/slots/ex_mem/out_data0
+                         LUT2 (Prop_lut2_I0_O)        0.124    13.644 r  core/slots/ex_mem/out_data[8]_i_1__0/O
+                         net (fo=6, unplaced)         0.808    14.452    core/slots/id_ex/out_data_reg[0]_1
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[4]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cpu_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1376, unset)         0.924    10.924    core/slots/id_ex/clk
+                         FDRE                                         r  core/slots/id_ex/out_data_reg[4]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+                         FDRE (Setup_fdre_C_R)       -0.524    10.365    core/slots/id_ex/out_data_reg[4]
+  -------------------------------------------------------------------
+                         required time                         10.365    
+                         arrival time                         -14.452    
+  -------------------------------------------------------------------
+                         slack                                 -4.087    
+
+
+
+

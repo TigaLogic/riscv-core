@@ -1,0 +1,13 @@
+ffbef642eb793c3f2401082b6fc4f07c36a5ff8ea199b145c987eb2e44696fb2  ./rv32im-pipeline/build/pynq_z2/implementation/run.50MHz.tqN2msLH/pynq_z2_pipeline_top.bit
+f82898a5ae8ec00b02e130a2428b933864a832c13e2894b187762bc639204562  ./rv32im-pipeline/build/pynq_z2/implementation/run.50MHz.l0wWuI4p/pynq_z2_pipeline_top.bit
+f6c0cb0761623d3788e411d173b43465fdcae660c4b90904dded6ff54c8622e7  ./build/pynq_z2/multi_cycle/impl.THjNOAY4/pynq_z2/implementation/run.50MHz.aHX38pp6/pynq_z2_multicycle_top.bit
+5ca3a9f3d494b3b70b564e650e0cc1681439f219638ae877bc67d6a3322bde12  ./build/pynq_z2/multi_cycle/impl.cAoSfg1W/rv32im-multi-cycle/build/pynq_z2/implementation/run.50MHz.iFnnJT1K/pynq_z2_multicycle_top.bit
+3e9642dea874bcb79ae6249e9b0347b3ed9be581adc163dff7767f8bfdc0a6f7  ./build/pynq_z2/multi_cycle/impl.hSMARdoY/rv32im-multi-cycle/build/pynq_z2/implementation/run.50MHz.QFTUcFWh/pynq_z2_multicycle_top.bit
+9915abbe1b9f6b0f60a1dc5ba6cc5b5fd1d1fe304e345421fea08f3bcbe79577  ./build/pynq_z2/single_cycle/impl.yz1n3LDi/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.RwVasPxB/pynq_z2_top.bit
+81153533e0fdb1a97a73af749ce7a38227af0aeff61d2815cda14433e7bc5624  ./build/pynq_z2/single_cycle/impl.EYTmhZKM/rv32im-single-cycle/build/pynq_z2/implementation/run.6.25MHz.PNWQpVB1/pynq_z2_top.bit
+34c01b09eee80927dd90afb09bbb832cc2459d606676bc09bef21f9c8b0c569d  ./build/pynq_z2/single_cycle/impl.b5MbvMtP/pynq_z2/implementation/run.6.25MHz.w7SR4DOS/pynq_z2_top.bit
+42d0fa802ffbc2c14c9e1b3a3bd0b3392657431c9ecf5b95e93503c99f94563c  ./build/legacy/multi_cycle/pynq_z2/implementation/run.50MHz.vgFqXBfj/pynq_z2_multicycle_top.bit
+7ff3343654d752325215de172ab5173bb58dfda696f015ab6eed6c5e2af897a1  ./build/legacy/single_cycle/pynq_z2/hardware/run.GqwE6vDk/led_diagnostic/led_io_diagnostic.bit
+d56fa8c878e0a8b96a7360e301f6d16ad07979b84364e2fdac294f8b6a8cd532  ./build/legacy/single_cycle/pynq_z2/hardware/run.GqwE6vDk/verify_reference.bit
+420e54233b4a08c82b5656e8c336b8fb44362af21b4057f2a8a4c8b67537a76b  ./build/legacy/single_cycle/pynq_z2/implementation/run.6.25MHz.vBgLl3yP/pynq_z2_top.bit
+b8dd377efde2651bd022e9adbd2bccda8e476dfc5268a7ccccf36be8b9d6d9cd  ./build/legacy/single_cycle/pynq_z2/implementation/run.6.25MHz.cdBmXjqP/pynq_z2_top.bit

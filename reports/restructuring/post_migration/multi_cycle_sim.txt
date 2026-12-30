@@ -1,0 +1,21 @@
+Output: /home/shane/Desktop/digital_ic/riscv-core/build/multi_cycle/sim.LVCulI7H
+Output: /home/shane/Desktop/digital_ic/riscv-core/build/multi_cycle/sim.LVCulI7H/rv32im_integration/iverilog/run.A06STLyh
+Image: /home/shane/Desktop/digital_ic/riscv-core/build/multi_cycle/sim.LVCulI7H/step11_mdu/run.htNRYNOb
+M pc=00000010 op=000 waits=5 cycles=10 result=ffffffd9
+M pc=00000010 op=000 waits=5 cycles=10 result=ffffffd9
+M pc=00000014 op=100 waits=34 cycles=39 result=fffffff3
+M pc=00000018 op=001 waits=5 cycles=10 result=00000000
+M pc=0000001c op=010 waits=5 cycles=10 result=fffffff3
+M pc=00000020 op=011 waits=5 cycles=10 result=fffffff2
+M pc=00000024 op=101 waits=34 cycles=39 result=55555551
+M pc=00000028 op=110 waits=34 cycles=39 result=ffffffff
+M pc=0000002c op=111 waits=34 cycles=39 result=7ffffff3
+M pc=00000030 op=100 waits=1 cycles=6 result=ffffffff
+M pc=00000034 op=101 waits=1 cycles=6 result=ffffffff
+M pc=00000038 op=110 waits=1 cycles=6 result=fffffff3
+M pc=0000003c op=111 waits=1 cycles=6 result=fffffff3
+M pc=00000040 op=100 waits=1 cycles=6 result=80000000
+M pc=00000044 op=110 waits=1 cycles=6 result=00000000
+M pc=00000048 op=100 waits=34 cycles=39 result=fffffffc
+M pc=0000004c op=000 waits=5 cycles=10 result=fffffff4
+PASS: RV32IM System 21 commits, 306 cycles, 16 M instructions, EBREAK

@@ -1,0 +1,9 @@
+rtl/common/packages/alu_op_pkg.sv
+rtl/common/packages/decode_ctrl_pkg.sv
+rtl/common/alu/alu.sv
+rtl/cores/rv32/single_cycle/core/branch_unit.sv
+rtl/cores/rv32/single_cycle/core/next_pc_logic.sv
+rtl/common/lsu/load_store_unit.sv
+rtl/cores/rv32/pipeline5/core/decode/decode_pkg.sv
+rtl/cores/rv32/pipeline5/core/execute/execute_pkg.sv
+rtl/cores/rv32/pipeline5/core/execute/execute_stage.sv

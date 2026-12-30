@@ -1,0 +1,21 @@
+  slack   delay levels  source -> destination (min, ns)
+  0.098   0.451   1  system/core/slots/ex_mem/out_data -> system/core/slots/mem_wb/out_data
+  0.119   0.442   0  system/core/fetch/tail -> system/core/fetch/pc
+  0.120   0.558   0  system/core/slots/ex_mem/out_data -> system/dmem/ram/mem
+  0.122   0.197   0  button_reset_pipe -> button_reset_pipe
+  0.131   0.206   0  lock_reset_pipe -> lock_reset_pipe
+  0.153   0.482   0  system/core/slots/mem_wb/out_data -> rd_data_q
+  0.155   0.260   1  system/core/slots/mem_wb/out_data -> system/core/writeback/fault_info_reg[fault_cause]
+  0.162   0.514   1  system/core/slots/ex_mem/out_data -> system/core/slots/forwarding/source[0].saved_data
+  0.171   0.324   1  system/core/gen_m.mdu/divider/quotient -> system/core/gen_m.mdu/divider/result
+  0.171   0.526   1  system/core/gen_m.mdu/divider/FSM_sequential_state -> system/core/gen_m.mdu/divider/divisor
+  0.174   0.279   0  system/core/slots/if_id/out_data -> system/core/slots/id_ex/out_data
+  0.189   0.322   1  system/core/slots/mem_wb/out_data -> system/core/slots/id_ex/out_data
+  0.195   0.536   0  system/core/fetch/fill -> system/core/fetch/response
+  0.196   0.303   1  system/core/gen_m.mdu/divider/quotient -> system/core/gen_m.mdu/divider/quotient
+  0.209   0.316   1  system/core/gen_m.mdu/divider/remainder -> system/core/gen_m.mdu/divider/remainder
+  0.213   0.338   1  system/core/gen_m.mdu/divider/remainder -> system/core/gen_m.mdu/divider/result
+  0.213   0.317   1  system/core/fetch/buffered -> system/core/fetch/buffered
+  0.215   0.329   1  system/core/fetch/next_pc -> system/core/fetch/held_pc
+  0.216   0.294   0  system/core/slots/id_ex/out_data -> system/core/slots/ex_mem/out_data
+  0.219   0.580   1  system/core/slots/ex_mem/out_data -> system/core/slots/forwarding/source[1].saved_data

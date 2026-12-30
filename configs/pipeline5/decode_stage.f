@@ -1,0 +1,10 @@
+rtl/common/packages/alu_op_pkg.sv
+rtl/common/packages/imm_sel_pkg.sv
+rtl/common/packages/decode_ctrl_pkg.sv
+rtl/common/packages/mdu_op_pkg.sv
+rtl/common/decoder/instruction_decoder.sv
+rtl/common/decoder/rv32im_instruction_decoder.sv
+rtl/common/immediate/immediate_generator.sv
+rtl/common/register_file/register_file.sv
+rtl/cores/rv32/pipeline5/core/decode/decode_pkg.sv
+rtl/cores/rv32/pipeline5/core/decode/decode_stage.sv

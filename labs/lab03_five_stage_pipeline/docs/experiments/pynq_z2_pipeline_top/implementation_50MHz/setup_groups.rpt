@@ -1,0 +1,21 @@
+  slack   delay levels  source -> destination (max, ns)
+  1.805  17.200  18  cpu_rst_n -> system/core/fetch/pc
+  2.266  17.144  17  cpu_rst_n -> system/imem/rom/rdata
+  2.517  17.024  18  cpu_rst_n -> system/core/fetch/next_pc
+  3.049  16.601  17  cpu_rst_n -> system/core/fetch/held
+  3.122  16.419  17  cpu_rst_n -> system/core/fetch/held_pc
+  3.275  16.203  17  cpu_rst_n -> system/imem/occupied
+  3.405  16.429  18  cpu_rst_n -> system/core/fetch/stale
+  3.495  15.714  15  cpu_rst_n -> system/core/fetch/response
+  3.538  16.242  18  cpu_rst_n -> system/core/fetch/held_stale
+  3.557  16.152  17  cpu_rst_n -> system/core/fetch/pending
+  3.753  16.077  18  cpu_rst_n -> system/core/fetch/tail
+  3.952  15.623  16  cpu_rst_n -> system/core/slots/if_id/out_data
+  4.047  14.949  15  cpu_rst_n -> system/core/slots/id_ex/out_data
+  4.409  14.710  14  cpu_rst_n -> system/core/fetch/buffered
+  4.409  14.710  14  cpu_rst_n -> system/core/fetch/head
+  4.413  14.706  14  cpu_rst_n -> system/core/fetch/fill
+  4.449  15.333  17  cpu_rst_n -> system/imem/rsp_error
+  4.810  14.961  15  cpu_rst_n -> system/core/slots/if_id/occupied
+  5.352  14.434  15  cpu_rst_n -> system/core/slots/id_ex/occupied
+  5.621  14.095  19  cpu_rst_n -> system/core/slots/ex_mem/out_data

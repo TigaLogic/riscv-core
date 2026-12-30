@@ -4,49 +4,55 @@
 
 The project evolves RV32IM into configurable, reusable embedded RV32 processor IP. Each core owns its sequencing and shares [interface-defined RTL](rtl/common/). The labs document the tested RV32I and M instructions, fault handling and memory limits.
 
-## Six milestones and Lab roadmap
+## Phase 2 roadmap and status
 
-| Milestone | Labs and goals | Core status |
+Labs are ordered learning and validation milestones. One CPU version can span multiple labs. The first three cores retain their original datapaths and cycle behavior. Production Core evolves independently as long-lived IP beyond the Lab 11 integration milestone. Phase 3 and Magic Tower (魔塔) SoC integration start after Lab 08, alongside Labs 09–11 in sequence.
+
+| Lab | Goal | Status |
 |---|---|---|
-| [single_cycle](labs/lab01_single_cycle/README.md) | 01 Single-cycle | IMPLEMENTED · SIMULATED · SYNTHESIZED · TIMING VERIFIED · HARDWARE VERIFIED (6.25 MHz) |
-| [multi_cycle](labs/lab02_multi_cycle/README.md) | 02 Multi-cycle | IMPLEMENTED · SIMULATED · SYNTHESIZED · TIMING VERIFIED · HARDWARE VERIFIED (50 MHz). 100 MHz missed timing |
-| [pipeline5](labs/lab03_pipeline5/README.md) | 03 Five-stage blocking pipeline | DESIGNED, formal integration pending |
-| embedded | 04 CSR, traps and interrupts → 05 privilege and PMP → 06 ISA extensions and fetch → 07 cache and memory subsystem → 08 bus and memory ordering | PLANNED |
-| high_performance | 09 Branch prediction → 10 non-blocking execution | PLANNED |
-| production | 11 Debug, RTOS and qualification | PLANNED, internal engineering milestone |
+| 01 | [Single cycle](labs/lab01_single_cycle/README.md) | Combinational MDU, asynchronous reads. Prior 6.25 MHz board test |
+| 02 | [Multi-cycle](labs/lab02_multi_cycle/README.md) | FSM, synchronous BRAM. Prior 50 MHz board test. Missed 100 MHz |
+| 03 | [Five-stage pipeline](labs/lab03_five_stage_pipeline/README.md) | IF/ID/EX/MEM/WB, blocking MDU. 03.21 board self-test and BTN0 restart passed at 50 MHz. 03.22 benchmarks pending |
+| 04 | CSRs, traps and interrupts | Planned |
+| 05 | PMP and privilege | Planned |
+| 06 | ISA extensions | Planned |
+| 07 | Introduce cache | Planned |
+| 08 | Introduce AXI interface | Planned |
+| 09 | Branch prediction | Planned |
+| 10 | Non-blocking execution | Planned |
+| 11 | Debug, RTOS and core integration | Planned |
 
-## Layout and builds
+## Layout and verification
 
-[Repository architecture](docs/development/repository_architecture.md) covers dependencies and configuration. See `rtl/cores/rv32/` for cores, `verification/cores/` for tests, `software/tests/` for programs and `fpga/pynq_z2/` for the board. Run from the repository root with CORE set to single_cycle or multi_cycle. Use Bash, GNU Make, Python 3.9+, Icarus 11, GNU RISC-V Binutils and Vivado 2024.1 series.
+[Repository architecture](docs/architecture/repository_architecture.md) describes shared IP, cores and lab records. Separate SystemVerilog lists under configs compile packages before modules and systems. Reusable units live in rtl/common and individual cores in rtl/cores/rv32. Testbenches, assertions and models live in verification/cores. Programs, images and generators live in software/tests. The labs directory holds bilingual manuals, specifications, diagrams and experiments.
+
+| Core | Compile order | Tops and clocks | Existing coverage |
+|---|---|---|---|
+| single_cycle | [19 sources](configs/single_cycle/rtl.f) | [Config](configs/single_cycle/core.sh) | 40 RV32I mnemonics and 8 M instructions |
+| multi_cycle | [23 sources](configs/multi_cycle/rtl.f) | [Config](configs/multi_cycle/core.sh) | 38 RV32I and 8 M instructions retire. ECALL/EBREAK halt |
+| pipeline5 | [36 sources](configs/pipeline5/rtl.f) | [Config](configs/pipeline5/core.sh) | Synchronous memory. The core defaults to ENABLE_M=0. RV32IM tests and board enable M |
+
+Run from the repository root with Bash, GNU Make, Python 3.9+, Icarus 11 and GNU RISC-V Binutils. XSim, synthesis and implementation require Vivado 2024.1 series. Waveform plots require matplotlib. Both test and sim run a system smoke test. The first two cores default to Icarus and accept SIM=xsim. The pipeline compares both simulators. Its full regression includes unit synthesis, hazards, random tests, waveforms and board simulation. Without CORE, regression runs all three in order. For Labs 02 and 03, SUITE adds 46 external programs. Outputs go under build.
 
 ```bash
-make sim CORE=single_cycle
-make regression CORE=multi_cycle
+make help
+make test CORE=single_cycle
 source /path/to/Vivado/2024.1/settings64.sh
 make sim CORE=multi_cycle SIM=xsim
-make synth CORE=single_cycle
-make impl CORE=multi_cycle
-```
-
-PYNQ-Z2 uses xc7z020clg400-1. Simulation defaults to Icarus. Synthesis analyzes standalone designs. Implementation builds a bitstream. Each invocation gets a unique directory under `build/`. The [migration report](docs/verification/repository_refactoring.md) separates reruns from historical board tests. Lab 02 runs 178 of the historical 224 programs by default. The other 46 require `SUITE=/path/to/riscv-tests`. CoreMark has no score and BENCHMARK VERIFIED is pending. Future cores and CoreMark return nonzero.
-
-Reproduce all 224 cases with the command below. See the [Lab 01 board record](labs/lab01_single_cycle/docs/experiments/pynq_z2/board_validation.md), [Lab 02 board record](labs/lab02_multi_cycle/docs/experiments/pynq_z2_multicycle_top/verification.md), [single-cycle manual](labs/lab01_single_cycle/README.md) and [multi-cycle manual](labs/lab02_multi_cycle/README.md) for hardware evidence, ISA limits, interfaces and tool details.
-
-```bash
+make test CORE=pipeline5
 make regression CORE=multi_cycle SUITE=/path/to/riscv-tests
+make regression
+make synth CORE=single_cycle
+make impl CORE=pipeline5
 ```
 
-Both cores passed Icarus regression, XSim system smoke tests, synthesis and board implementation after migration. Lab 02 retired 127,504 instructions in 224 programs with identical pre- and post-migration traces. Routed setup slack was +14.480 ns and +0.876 ns respectively. HARDWARE VERIFIED refers to historical board self-tests.
+## FPGA and PYNQ-Z2 validation
 
-## Sources and configuration
+The [board project](fpga/pynq_z2/) targets xc7z020clg400-1 with a 125 MHz input. The synth target runs standalone synthesis and also routes the pipeline at 20 ns. The impl target uses the selected XDC, Clocking Wizard and self-test ROM, checks timing and DRC, and writes a bitstream under build/pynq_z2 without programming hardware. Check implementation_result.txt and the bitstream digest. For multi-cycle and pipeline builds also check routed netlist simulation. Confirm the board, image and clock before separate JTAG testing of the LED signature and BTN0 restart.
 
-| Entry point | Single-cycle | Multi-cycle |
-|---|---|---|
-| Compile order | [19 sources](configs/single_cycle/rtl.f) | [23 sources](configs/multi_cycle/rtl.f) |
-| Tops, regression and clocks | [single_cycle](configs/single_cycle/core.sh) | [multi_cycle](configs/multi_cycle/core.sh) |
-| ISA coverage | 40 RV32I mnemonics and 8 M instructions | 38 RV32I and 8 M instructions retire normally. ECALL and EBREAK halt the core |
+The [Lab 01](labs/lab01_single_cycle/docs/experiments/pynq_z2/board_validation.md) and [Lab 02](labs/lab02_multi_cycle/docs/experiments/pynq_z2_multicycle_top/verification.md) board tests are historical. The [Lab 03 implementation](labs/lab03_five_stage_pipeline/docs/experiments/pynq_z2_pipeline_top/verification.md) met 50 MHz. The [03.21 hardware record](labs/lab03_five_stage_pipeline/docs/experiments/pynq_z2_pipeline_top/hardware_2026-12-29/verification.md) documents JTAG configuration and the user-confirmed self-test and BTN0 restart. Standalone systems missed 100 MHz. Icarus 11 hits an internal assertion elaborating the multi-cycle and pipeline system tops alone. Use the existing testbench tops or XSim. See the [regression comparison](reports/restructuring/regression_comparison.md), [migration map](docs/maintenance/migration_map.md) and [earlier two-core results](docs/verification/repository_refactoring.md).
 
-Both cores use separate instruction and data memories. CSRs, interrupts, privilege, compressed instructions and caches belong to later labs. Source lists use repository-relative paths. [PYNQ-Z2](fpga/pynq_z2/) holds clocking, reset and pin constraints. Runs go under `build/<core>/` and board implementations under `build/pynq_z2/<core>/`.
+The SUITE command above reproduces all 224 Lab 02 programs. The earlier two-core migration recorded 127,504 Lab 02 retirements with identical traces and board setup margins of +14.480 ns for Lab 01 and +0.876 ns for Lab 02. All three cores have separate instruction and data memories. CSRs, interrupts, privilege, compressed instructions and caches remain unimplemented.
 
 ## Lab 01 implementation and historical evidence
 

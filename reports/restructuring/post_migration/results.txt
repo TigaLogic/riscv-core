@@ -1,0 +1,718 @@
+
+## memory_netlist exit 0
+PASS: synchronous_instruction_memory 8 BRAM primitives
+PASS: synchronous_data_memory 8 BRAM primitives
+Built simulation snapshot memory_sim
+PASS: memory netlists, 8192 ROM words, 8192 RAM words, 16 masks, disabled hold
+
+## multi_cycle-observer exit 0
+CANCEL state=12 no late effects
+CANCEL state=18 no late effects
+PASS: RV32IM cycle monitor
+states=20 edges=35 faults={1: 13, 2: 6, 3: 6, 4: 9, 5: 7, 6: 9, 7: 7, 8: 1, 9: 166}
+directed cases=78 commits=524 cycles=5096
+riscv-tests cases=46 commits=12197 cycles=63181
+random cases=100 commits=114783 cycles=843280
+PASS: RV32IM trace, memory, coverage
+RF snapshots 224
+
+## multi_cycle_elab_iverilog exit 134
+/home/shane/Desktop/digital_ic/riscv-core/rtl/cores/rv32/multi_cycle/core/control_pkg.sv:69: assert: elab_type.cc:86: failed assertion scope
+Aborted (core dumped)
+
+## multi_cycle_elab_xsim exit 0
+Built simulation snapshot system
+
+## multi_cycle_impl exit 0
+Worst setup slack (ns): 0.876
+Worst hold slack (ns): 0.088
+DRC errors or critical warnings: 0
+All timing constraints met: 1
+CHECK: power-up self-test (LED=1010)
+CHECK: self-test after button restart (LED=1010)
+PASS: routed netlist board self-test
+
+## multi_cycle_ip exit 0
+Built simulation snapshot board
+PASS: pynq_z2_multicycle_top 45 LED checks, 969 traced commits
+
+## multi_cycle_lockstep exit 0
+LOCKSTEP runs=6000 cycles=92213 commits=7903
+  cause 0: 115
+  cause 1: 3000
+  cause 2: 605
+  cause 3: 685
+  cause 4: 471
+  cause 5: 354
+  cause 6: 260
+  cause 7: 274
+  cause 8: 127
+  cause 9: 109
+PASS: lockstep
+
+## multi_cycle_reg_xsim exit 0
+Built simulation snapshot snapshot
+PASS: all 1114 register file checks passed.
+Built simulation snapshot snapshot
+PASS: all 1534 ALU checks passed.
+Built simulation snapshot snapshot
+PASS: all 205 immediate generator checks passed.
+PASS: xsim register_file, alu, immediate_generator
+Built simulation snapshot control_pkg_sim
+PASS: control_pkg contract checks
+Built simulation snapshot synchronous_instruction_memory_sim
+PASS: 10 synchronous IMEM cycles
+Built simulation snapshot synchronous_data_memory_sim
+PASS: 64 synchronous DMEM cycles
+Built simulation snapshot multicycle_decoder_sim
+PASS: 135172 decoder vectors, both M configurations
+Built simulation snapshot multicycle_lsu_sim
+PASS: 898 LSU checks
+Built simulation snapshot datapath_sim
+PASS: datapath control and capture checks
+Built simulation snapshot control_unit_sim
+PASS: control_unit state and side-effect checks
+Built simulation snapshot multiplier_dsp_sim
+PASS: multiplier_dsp 4 operations, 400 directed, 4096 random, 4 reset cancellations
+Built simulation snapshot divider_iterative_sim
+PASS: divider_iterative 4 operations, 400 directed, 4096 random, 4 reset cancellations
+Built simulation snapshot multicycle_mdu_sim
+PASS: multicycle_mdu dispatch, timing, result hold and reset
+Built simulation snapshot rv32im_multicycle_core_sim
+PASS: RV32I Core side-effect guards
+Built simulation snapshot rv32im_multicycle_core_window_sim
+PASS: DMEM window matches the 33-bit reference in 5 configurations
+Built simulation snapshot rv32im_multicycle_system_sim
+PASS: RV32I System 23 commits, 129 cycles, 8 loads, 3 stores, EBREAK
+Built simulation snapshot rv32im_integration_sim
+M pc=00000010 op=000 waits=5 cycles=10 result=ffffffd9
+M pc=00000010 op=000 waits=5 cycles=10 result=ffffffd9
+M pc=00000014 op=100 waits=34 cycles=39 result=fffffff3
+M pc=00000018 op=001 waits=5 cycles=10 result=00000000
+M pc=0000001c op=010 waits=5 cycles=10 result=fffffff3
+M pc=00000020 op=011 waits=5 cycles=10 result=fffffff2
+M pc=00000024 op=101 waits=34 cycles=39 result=55555551
+M pc=00000028 op=110 waits=34 cycles=39 result=ffffffff
+M pc=0000002c op=111 waits=34 cycles=39 result=7ffffff3
+M pc=00000030 op=100 waits=1 cycles=6 result=ffffffff
+M pc=00000034 op=101 waits=1 cycles=6 result=ffffffff
+M pc=00000038 op=110 waits=1 cycles=6 result=fffffff3
+M pc=0000003c op=111 waits=1 cycles=6 result=fffffff3
+M pc=00000040 op=100 waits=1 cycles=6 result=80000000
+M pc=00000044 op=110 waits=1 cycles=6 result=00000000
+M pc=00000048 op=100 waits=34 cycles=39 result=fffffffc
+M pc=0000004c op=000 waits=5 cycles=10 result=fffffff4
+PASS: RV32IM System 21 commits, 306 cycles, 16 M instructions, EBREAK
+Built simulation snapshot regression
+PASS: RV32I retirement monitor
+PASS: 49 cases, 277 commits, 1437 cycles, 38 mnemonics, 12 branch outcomes
+Built simulation snapshot regression
+CANCEL state=12 no late effects
+CANCEL state=18 no late effects
+PASS: RV32IM cycle monitor
+states=20 edges=35 faults={1: 13, 2: 6, 3: 6, 4: 9, 5: 7, 6: 9, 7: 7, 8: 1, 9: 166}
+directed cases=78 commits=524 cycles=5096
+riscv-tests cases=46 commits=12197 cycles=63181
+random cases=100 commits=114783 cycles=843280
+PASS: RV32IM trace, memory, coverage
+PASS: pynq_z2_multicycle_top 45 LED checks, 969 traced commits
+
+## multi_cycle_regression exit 0
+PASS: all 1114 register file checks passed.
+PASS: all 1534 ALU checks passed.
+PASS: all 205 immediate generator checks passed.
+PASS: iverilog register_file, alu, immediate_generator
+PASS: control_pkg contract checks
+PASS: 10 synchronous IMEM cycles
+PASS: 64 synchronous DMEM cycles
+PASS: 135172 decoder vectors, both M configurations
+PASS: 898 LSU checks
+PASS: datapath control and capture checks
+PASS: control_unit state and side-effect checks
+PASS: multiplier_dsp 4 operations, 400 directed, 4096 random, 4 reset cancellations
+PASS: divider_iterative 4 operations, 400 directed, 4096 random, 4 reset cancellations
+PASS: multicycle_mdu dispatch, timing, result hold and reset
+PASS: RV32I Core side-effect guards
+PASS: DMEM window matches the 33-bit reference in 5 configurations
+PASS: RV32I System 23 commits, 129 cycles, 8 loads, 3 stores, EBREAK
+M pc=00000010 op=000 waits=5 cycles=10 result=ffffffd9
+M pc=00000010 op=000 waits=5 cycles=10 result=ffffffd9
+M pc=00000014 op=100 waits=34 cycles=39 result=fffffff3
+M pc=00000018 op=001 waits=5 cycles=10 result=00000000
+M pc=0000001c op=010 waits=5 cycles=10 result=fffffff3
+M pc=00000020 op=011 waits=5 cycles=10 result=fffffff2
+M pc=00000024 op=101 waits=34 cycles=39 result=55555551
+M pc=00000028 op=110 waits=34 cycles=39 result=ffffffff
+M pc=0000002c op=111 waits=34 cycles=39 result=7ffffff3
+M pc=00000030 op=100 waits=1 cycles=6 result=ffffffff
+M pc=00000034 op=101 waits=1 cycles=6 result=ffffffff
+M pc=00000038 op=110 waits=1 cycles=6 result=fffffff3
+M pc=0000003c op=111 waits=1 cycles=6 result=fffffff3
+M pc=00000040 op=100 waits=1 cycles=6 result=80000000
+M pc=00000044 op=110 waits=1 cycles=6 result=00000000
+M pc=00000048 op=100 waits=34 cycles=39 result=fffffffc
+M pc=0000004c op=000 waits=5 cycles=10 result=fffffff4
+PASS: RV32IM System 21 commits, 306 cycles, 16 M instructions, EBREAK
+PASS: RV32I retirement monitor
+PASS: 49 cases, 277 commits, 1437 cycles, 38 mnemonics, 12 branch outcomes
+CANCEL state=12 no late effects
+CANCEL state=18 no late effects
+PASS: RV32IM cycle monitor
+states=20 edges=35 faults={1: 13, 2: 6, 3: 6, 4: 9, 5: 7, 6: 9, 7: 7, 8: 1, 9: 166}
+directed cases=78 commits=524 cycles=5096
+riscv-tests cases=46 commits=12197 cycles=63181
+random cases=100 commits=114783 cycles=843280
+PASS: RV32IM trace, memory, coverage
+PASS: pynq_z2_multicycle_top 45 LED checks, 969 traced commits
+
+## multi_cycle_sim exit 0
+M pc=00000010 op=000 waits=5 cycles=10 result=ffffffd9
+M pc=00000010 op=000 waits=5 cycles=10 result=ffffffd9
+M pc=00000014 op=100 waits=34 cycles=39 result=fffffff3
+M pc=00000018 op=001 waits=5 cycles=10 result=00000000
+M pc=0000001c op=010 waits=5 cycles=10 result=fffffff3
+M pc=00000020 op=011 waits=5 cycles=10 result=fffffff2
+M pc=00000024 op=101 waits=34 cycles=39 result=55555551
+M pc=00000028 op=110 waits=34 cycles=39 result=ffffffff
+M pc=0000002c op=111 waits=34 cycles=39 result=7ffffff3
+M pc=00000030 op=100 waits=1 cycles=6 result=ffffffff
+M pc=00000034 op=101 waits=1 cycles=6 result=ffffffff
+M pc=00000038 op=110 waits=1 cycles=6 result=fffffff3
+M pc=0000003c op=111 waits=1 cycles=6 result=fffffff3
+M pc=00000040 op=100 waits=1 cycles=6 result=80000000
+M pc=00000044 op=110 waits=1 cycles=6 result=00000000
+M pc=00000048 op=100 waits=34 cycles=39 result=fffffffc
+M pc=0000004c op=000 waits=5 cycles=10 result=fffffff4
+PASS: RV32IM System 21 commits, 306 cycles, 16 M instructions, EBREAK
+
+## multi_cycle_synth exit 0
+PASS: synthesized multicycle_mdu
+PASS: synthesized rv32im_multicycle_core
+PASS: synthesized rv32im_multicycle_system
+PASS: rv32im OOC synthesis and loop checks
+
+## multi_cycle_xsim exit 0
+Built simulation snapshot rv32im_integration_sim
+M pc=00000010 op=000 waits=5 cycles=10 result=ffffffd9
+M pc=00000010 op=000 waits=5 cycles=10 result=ffffffd9
+M pc=00000014 op=100 waits=34 cycles=39 result=fffffff3
+M pc=00000018 op=001 waits=5 cycles=10 result=00000000
+M pc=0000001c op=010 waits=5 cycles=10 result=fffffff3
+M pc=00000020 op=011 waits=5 cycles=10 result=fffffff2
+M pc=00000024 op=101 waits=34 cycles=39 result=55555551
+M pc=00000028 op=110 waits=34 cycles=39 result=ffffffff
+M pc=0000002c op=111 waits=34 cycles=39 result=7ffffff3
+M pc=00000030 op=100 waits=1 cycles=6 result=ffffffff
+M pc=00000034 op=101 waits=1 cycles=6 result=ffffffff
+M pc=00000038 op=110 waits=1 cycles=6 result=fffffff3
+M pc=0000003c op=111 waits=1 cycles=6 result=fffffff3
+M pc=00000040 op=100 waits=1 cycles=6 result=80000000
+M pc=00000044 op=110 waits=1 cycles=6 result=00000000
+M pc=00000048 op=100 waits=34 cycles=39 result=fffffffc
+M pc=0000004c op=000 waits=5 cycles=10 result=fffffff4
+PASS: RV32IM System 21 commits, 306 cycles, 16 M instructions, EBREAK
+
+## p_branch_flush exit 0
+PASS: branch_flush 24 runs 100 redirects 80 cancellations 352 retired 208 RF writes 44 RAM writes
+Built simulation snapshot branch_sim
+PASS: branch_flush 24 runs 100 redirects 80 cancellations 352 retired 208 RF writes 44 RAM writes
+PASS: branch_flush 24 runs 100 redirects 80 cancellations 352 retired 208 RF writes 44 RAM writes
+PASS: branch_flush 24 runs 100 redirects 80 cancellations 352 retired 208 RF writes 44 RAM writes
+
+## p_decode_stage exit 0
+PASS: decode_stage 131072 encodings, RF and WB bypass, ENABLE_M=0
+Built simulation snapshot decode_sim
+PASS: decode_stage 131072 encodings, RF and WB bypass, ENABLE_M=0
+PASS: decode_stage 131072 encodings, RF and WB bypass, ENABLE_M=0
+PASS: decode_stage 131072 encodings, RF and WB bypass, ENABLE_M=0
+PASS: decode_stage 131072 encodings, RF and WB bypass, ENABLE_M=1
+Built simulation snapshot decode_sim
+PASS: decode_stage 131072 encodings, RF and WB bypass, ENABLE_M=1
+PASS: decode_stage 131072 encodings, RF and WB bypass, ENABLE_M=1
+PASS: decode_stage 131072 encodings, RF and WB bypass, ENABLE_M=1
+
+## p_divider_restoring exit 0
+PASS: divider_restoring STEPS=1 latency 35 accepted 2944 returned 2462 cancelled 482 zero 250 overflow 28 blocked 585
+Built simulation snapshot divider_sim
+PASS: divider_restoring STEPS=1 latency 35 accepted 2944 returned 2462 cancelled 482 zero 250 overflow 28 blocked 585
+PASS: divider_restoring STEPS=1 latency 35 accepted 2944 returned 2462 cancelled 482 zero 250 overflow 28 blocked 585
+PASS: divider_restoring STEPS=1 latency 35 accepted 2944 returned 2462 cancelled 482 zero 250 overflow 28 blocked 585
+PASS: divider_restoring STEPS=2 latency 19 accepted 4407 returned 3957 cancelled 450 zero 393 overflow 68 blocked 1001
+Built simulation snapshot divider_sim
+PASS: divider_restoring STEPS=2 latency 19 accepted 4407 returned 3957 cancelled 450 zero 393 overflow 68 blocked 1001
+PASS: divider_restoring STEPS=2 latency 19 accepted 4407 returned 3957 cancelled 450 zero 393 overflow 68 blocked 1001
+PASS: divider_restoring STEPS=2 latency 19 accepted 4407 returned 3957 cancelled 450 zero 393 overflow 68 blocked 1001
+PASS: divider_restoring STEPS=4 latency 11 accepted 6705 returned 6271 cancelled 434 zero 587 overflow 77 blocked 1810
+Built simulation snapshot divider_sim
+PASS: divider_restoring STEPS=4 latency 11 accepted 6705 returned 6271 cancelled 434 zero 587 overflow 77 blocked 1810
+PASS: divider_restoring STEPS=4 latency 11 accepted 6705 returned 6271 cancelled 434 zero 587 overflow 77 blocked 1810
+PASS: divider_restoring STEPS=4 latency 11 accepted 6705 returned 6271 cancelled 434 zero 587 overflow 77 blocked 1810
+SYNTH: STEPS=1 period=20.0 WNS=15.060 delay=4.933 levels=10 remainder_reg[0]/C -> result_reg[28]/D
+SYNTH: STEPS=1 period=10.0 WNS=5.060 delay=4.933 levels=10 remainder_reg[0]/C -> result_reg[28]/D
+SYNTH: STEPS=2 period=20.0 WNS=13.751 delay=6.242 levels=20 remainder_reg[0]/C -> remainder_reg[29]/D
+SYNTH: STEPS=2 period=10.0 WNS=3.751 delay=6.242 levels=20 remainder_reg[0]/C -> remainder_reg[29]/D
+SYNTH: STEPS=4 period=20.0 WNS=8.043 delay=11.950 levels=39 remainder_reg[0]/C -> remainder_reg[29]/D
+SYNTH: STEPS=4 period=10.0 WNS=-1.957 delay=11.950 levels=39 remainder_reg[0]/C -> remainder_reg[29]/D
+
+## p_execute_stage exit 0
+PASS: execute_stage ALU, control flow and alignment (91 vectors)
+Built simulation snapshot execute_sim
+PASS: execute_stage ALU, control flow and alignment (91 vectors)
+PASS: execute_stage ALU, control flow and alignment (91 vectors)
+PASS: execute_stage ALU, control flow and alignment (91 vectors)
+
+## p_execution_control exit 0
+PASS: execution_control 6823 instructions 2605 MDU 2759 requests 154 cancelled in flight
+Built simulation snapshot unit_sim
+PASS: execution_control 6823 instructions 2605 MDU 2759 requests 154 cancelled in flight
+PASS: execution_control 6823 instructions 2605 MDU 2759 requests 154 cancelled in flight
+PASS: execution_control 6823 instructions 2605 MDU 2759 requests 154 cancelled in flight
+
+## p_fetch_stage exit 0
+PASS: fetch_stage 2048 cycles, 711 outputs, 149 errors, 23 stale requests
+Built simulation snapshot fetch_sim
+PASS: fetch_stage 2048 cycles, 711 outputs, 149 errors, 23 stale requests
+PASS: fetch_stage 2048 cycles, 711 outputs, 149 errors, 23 stale requests
+PASS: fetch_stage 2048 cycles, 711 outputs, 149 errors, 23 stale requests
+
+## p_forwarding_unit exit 0
+PASS: forwarding_unit priority and hold 8220 checks
+Built simulation snapshot forward_sim
+PASS: forwarding_unit priority and hold 8220 checks
+PASS: forwarding_unit priority and hold 8220 checks
+PASS: forwarding_unit priority and hold 8220 checks
+
+## p_hazard_detection exit 0
+PASS: hazard_detection load-use 262144 vectors, 22 decode cases
+Built simulation snapshot hazard_sim
+PASS: hazard_detection load-use 262144 vectors, 22 decode cases
+PASS: hazard_detection load-use 262144 vectors, 22 decode cases
+PASS: hazard_detection load-use 262144 vectors, 22 decode cases
+
+## p_instruction_memory_adapter exit 0
+PASS: instruction_memory_adapter 3 windows
+Built simulation snapshot adapter_sim
+PASS: instruction_memory_adapter 3 windows
+PASS: instruction_memory_adapter 3 windows
+PASS: instruction_memory_adapter 3 windows
+
+## p_memory_stage exit 0
+PASS: memory_stage transactions and byte lanes 173 completed 20 rejected 79 writes
+PASS: memory_stage transactions and byte lanes 173 completed 20 rejected 79 writes
+Built simulation snapshot memory_sim
+PASS: memory_stage transactions and byte lanes 173 completed 20 rejected 79 writes
+PASS: memory_stage transactions and byte lanes 173 completed 20 rejected 79 writes
+PASS: memory_stage transactions and byte lanes 173 completed 20 rejected 79 writes
+PASS: memory_stage transactions and byte lanes 173 completed 20 rejected 79 writes
+
+## p_multiplier_pipelined exit 0
+PASS: multiplier_pipelined II=1 latency=3 accepted 3241 returned 2714 cancelled 527 blocked 2734
+Built simulation snapshot multiplier_sim
+PASS: multiplier_pipelined II=1 latency=3 accepted 3241 returned 2714 cancelled 527 blocked 2734
+PASS: multiplier_pipelined II=1 latency=3 accepted 3241 returned 2714 cancelled 527 blocked 2734
+PASS: multiplier_pipelined II=1 latency=3 accepted 3241 returned 2714 cancelled 527 blocked 2734
+
+## p_pipeline_control exit 0
+PASS: pipeline_control stop and drain 6 collisions, 257 retired, 125 requests, 86 writes, 295 stalls
+Built simulation snapshot control_sim
+PASS: pipeline_control stop and drain 6 collisions, 257 retired, 125 requests, 86 writes, 295 stalls
+PASS: pipeline_control stop and drain 6 collisions, 257 retired, 125 requests, 86 writes, 295 stalls
+PASS: pipeline_control stop and drain 6 collisions, 257 retired, 125 requests, 86 writes, 295 stalls
+
+## p_pipeline_mdu exit 0
+PASS: pipeline_mdu 4512 completed 51 cancelled
+Built simulation snapshot unit_sim
+PASS: pipeline_mdu 4512 completed 51 cancelled
+PASS: pipeline_mdu 4512 completed 51 cancelled
+PASS: pipeline_mdu 4512 completed 51 cancelled
+
+## p_pipeline_register exit 0
+PASS: pipeline_register 1024 cycles
+Built simulation snapshot slot_sim
+PASS: pipeline_register 1024 cycles
+PASS: pipeline_register 1024 cycles
+PASS: pipeline_register 1024 cycles
+
+## p_pynq_z2_impl exit 0
+Worst setup slack (ns): 1.805
+Worst hold slack (ns): 0.098
+DRC errors or critical warnings: 0
+All timing constraints met: 1
+CHECK: power-up self-test (LED=1010)
+CHECK: self-test after button restart (LED=1010)
+PASS: routed netlist board self-test
+
+## p_pynq_z2_tb exit 0
+PASS: pynq_z2_pipeline_top 45 LED checks, 969 traced commits, 691 cycles per run
+
+## p_replay exit 0
+REPLAY: pass 0 case 0, 1905 commits
+REPLAY: pass 0 case 0, 1905 commits
+
+## p_rv32i_regression exit 0
+Assertions: 2238 fetched 1495 retired 1862 operands 2636 held 3319 cancelled 1917 blocked cycles
+Data RAM: 114 writes matched to stores 455 read-data checks 244 full comparisons
+Stalled cycles: ireq 1930 irsp 1145 dreq 212 drsp 164 wb 1781
+Unstalled pass: 50 load-use waits 31 redirects. Resets 61, 28 with work in flight
+PASS: rv32i_pipeline_regression 4 passes 61 cases 1412 commits
+pass 0 pipeline: 12 cases 76 commits 6 writes 190 cycles CPI 2.500
+pass 0 shared: 49 cases 277 commits 22 writes 573 cycles CPI 2.069
+pass 1 pipeline: 12 cases 76 commits 6 writes 327 cycles CPI 4.303
+pass 1 shared: 49 cases 277 commits 22 writes 1062 cycles CPI 3.834
+pass 2 pipeline: 12 cases 76 commits 6 writes 404 cycles CPI 5.316
+pass 2 shared: 49 cases 277 commits 22 writes 1313 cycles CPI 4.740
+pass 3 pipeline: 12 cases 76 commits 6 writes 356 cycles CPI 4.684
+pass 3 shared: 49 cases 277 commits 22 writes 1063 cycles CPI 3.838
+Lab 02 shared: 277 commits 1437 cycles
+PASS: retirement matches reference and Lab 02, 38 mnemonics, 12 branch outcomes
+Built simulation snapshot regression
+Assertions: 2238 fetched 1495 retired 1862 operands 2636 held 3319 cancelled 1917 blocked cycles
+Data RAM: 114 writes matched to stores 455 read-data checks 244 full comparisons
+Stalled cycles: ireq 1930 irsp 1145 dreq 212 drsp 164 wb 1781
+Unstalled pass: 50 load-use waits 31 redirects. Resets 61, 28 with work in flight
+PASS: rv32i_pipeline_regression 4 passes 61 cases 1412 commits
+pass 0 pipeline: 12 cases 76 commits 6 writes 190 cycles CPI 2.500
+pass 0 shared: 49 cases 277 commits 22 writes 573 cycles CPI 2.069
+pass 1 pipeline: 12 cases 76 commits 6 writes 327 cycles CPI 4.303
+pass 1 shared: 49 cases 277 commits 22 writes 1062 cycles CPI 3.834
+pass 2 pipeline: 12 cases 76 commits 6 writes 404 cycles CPI 5.316
+pass 2 shared: 49 cases 277 commits 22 writes 1313 cycles CPI 4.740
+pass 3 pipeline: 12 cases 76 commits 6 writes 356 cycles CPI 4.684
+pass 3 shared: 49 cases 277 commits 22 writes 1063 cycles CPI 3.838
+Lab 02 shared: 277 commits 1437 cycles
+PASS: retirement matches reference and Lab 02, 38 mnemonics, 12 branch outcomes
+PASS: identical traces in both simulators
+
+## p_rv32i_synth exit 0
+PASS: synthesized instruction_memory_adapter, WNS 5.565 ns at 10 ns
+PASS: synthesized rv32im_pipeline_core, WNS -5.014 ns at 10 ns
+PASS: synthesized rv32im_pipeline_system, WNS -3.953 ns at 10 ns
+PASS: synthesized instruction_memory_adapter, WNS 5.565 ns at 10 ns
+PASS: synthesized rv32im_pipeline_core, WNS -5.014 ns at 10 ns
+PASS: synthesized rv32im_pipeline_system, WNS -3.953 ns at 10 ns
+
+## p_rv32im_hazards exit 0
+Assertions: 143626 fetched 135747 retired 154800 operands 317213 held 15985 cancelled 161877 blocked cycles
+Data RAM: 6257 writes matched to stores 23377 read-data checks 616 full comparisons
+MDU load-use waits 4778. Cycles with a result blocked by EX/MEM 3520
+MDU requests 16959 busy cycles 152709. While busy: 14093 older retirements 443 RAM accesses. Resets in flight 10
+Stalled cycles: ireq 113281 irsp 75218 dreq 12681 drsp 9591 wb 158661
+Unstalled pass: 1123 load-use waits 2166 redirects. Resets 154, 67 with work in flight
+PASS: rv32i_pipeline_regression 4 passes 154 cases 132532 commits
+pass 0 hazards: 19 cases 20339 commits 1417 writes 63817 cycles
+pass 0 lab02: 89 cases 597 commits 30 writes 2675 cycles
+pass 0 riscv-tests: 46 cases 12197 commits 104 writes 16061 cycles
+pass 1 hazards: 19 cases 20339 commits 1417 writes 90401 cycles
+pass 1 lab02: 89 cases 597 commits 30 writes 3507 cycles
+pass 1 riscv-tests: 46 cases 12197 commits 104 writes 37087 cycles
+pass 2 hazards: 19 cases 20339 commits 1417 writes 110226 cycles
+pass 2 lab02: 89 cases 597 commits 30 writes 4064 cycles
+pass 2 riscv-tests: 46 cases 12197 commits 104 writes 50155 cycles
+pass 3 hazards: 19 cases 20339 commits 1417 writes 90240 cycles
+pass 3 lab02: 89 cases 597 commits 30 writes 3602 cycles
+pass 3 riscv-tests: 46 cases 12197 commits 104 writes 37249 cycles
+coverage producer x consumer x distance 1-4: 280/280
+coverage with each class in between: 1260/1260
+coverage two producers, one per source: 348/348
+coverage same register written twice: 180/180
+coverage x0 written then read: 30/30
+PASS: RV32IM mixed dependences match reference, 154 programs
+Built simulation snapshot regression
+Assertions: 143626 fetched 135747 retired 154800 operands 317213 held 15985 cancelled 161877 blocked cycles
+Data RAM: 6257 writes matched to stores 23377 read-data checks 616 full comparisons
+MDU load-use waits 4778. Cycles with a result blocked by EX/MEM 3520
+MDU requests 16959 busy cycles 152709. While busy: 14093 older retirements 443 RAM accesses. Resets in flight 10
+Stalled cycles: ireq 113281 irsp 75218 dreq 12681 drsp 9591 wb 158661
+Unstalled pass: 1123 load-use waits 2166 redirects. Resets 154, 67 with work in flight
+PASS: rv32i_pipeline_regression 4 passes 154 cases 132532 commits
+pass 0 hazards: 19 cases 20339 commits 1417 writes 63817 cycles
+pass 0 lab02: 89 cases 597 commits 30 writes 2675 cycles
+pass 0 riscv-tests: 46 cases 12197 commits 104 writes 16061 cycles
+pass 1 hazards: 19 cases 20339 commits 1417 writes 90401 cycles
+pass 1 lab02: 89 cases 597 commits 30 writes 3507 cycles
+pass 1 riscv-tests: 46 cases 12197 commits 104 writes 37087 cycles
+pass 2 hazards: 19 cases 20339 commits 1417 writes 110226 cycles
+pass 2 lab02: 89 cases 597 commits 30 writes 4064 cycles
+pass 2 riscv-tests: 46 cases 12197 commits 104 writes 50155 cycles
+pass 3 hazards: 19 cases 20339 commits 1417 writes 90240 cycles
+pass 3 lab02: 89 cases 597 commits 30 writes 3602 cycles
+pass 3 riscv-tests: 46 cases 12197 commits 104 writes 37249 cycles
+coverage producer x consumer x distance 1-4: 280/280
+coverage with each class in between: 1260/1260
+coverage two producers, one per source: 348/348
+coverage same register written twice: 180/180
+coverage x0 written then read: 30/30
+PASS: RV32IM mixed dependences match reference, 154 programs
+PASS: identical traces in both simulators
+
+## p_rv32im_mdu exit 0
+Assertions: 3432 fetched 2585 retired 3492 operands 8838 held 3530 cancelled 3353 blocked cycles
+Data RAM: 168 writes matched to stores 667 read-data checks 264 full comparisons
+MDU load-use waits 108. Cycles with a result blocked by EX/MEM 158
+MDU requests 545 busy cycles 5299. While busy: 492 older retirements 11 RAM accesses. Resets in flight 4
+Stalled cycles: ireq 2879 irsp 1777 dreq 305 drsp 272 wb 3181
+Unstalled pass: 63 load-use waits 38 redirects. Resets 66, 34 with work in flight
+PASS: rv32i_pipeline_regression 4 passes 66 cases 2436 commits
+pass 0 MDU: 14 cases 259 commits 12 writes 1659 cycles
+pass 0 RV32I: 52 cases 350 commits 28 writes 754 cycles
+pass 1 MDU: 14 cases 259 commits 12 writes 1898 cycles
+pass 1 RV32I: 52 cases 350 commits 28 writes 1397 cycles
+pass 2 MDU: 14 cases 259 commits 12 writes 2136 cycles
+pass 2 RV32I: 52 cases 350 commits 28 writes 1736 cycles
+pass 3 MDU: 14 cases 259 commits 12 writes 1916 cycles
+pass 3 RV32I: 52 cases 350 commits 28 writes 1377 cycles
+PASS: RV32IM retirement matches reference, 8 M mnemonics
+Built simulation snapshot regression
+Assertions: 3432 fetched 2585 retired 3492 operands 8838 held 3530 cancelled 3353 blocked cycles
+Data RAM: 168 writes matched to stores 667 read-data checks 264 full comparisons
+MDU load-use waits 108. Cycles with a result blocked by EX/MEM 158
+MDU requests 545 busy cycles 5299. While busy: 492 older retirements 11 RAM accesses. Resets in flight 4
+Stalled cycles: ireq 2879 irsp 1777 dreq 305 drsp 272 wb 3181
+Unstalled pass: 63 load-use waits 38 redirects. Resets 66, 34 with work in flight
+PASS: rv32i_pipeline_regression 4 passes 66 cases 2436 commits
+pass 0 MDU: 14 cases 259 commits 12 writes 1659 cycles
+pass 0 RV32I: 52 cases 350 commits 28 writes 754 cycles
+pass 1 MDU: 14 cases 259 commits 12 writes 1898 cycles
+pass 1 RV32I: 52 cases 350 commits 28 writes 1397 cycles
+pass 2 MDU: 14 cases 259 commits 12 writes 2136 cycles
+pass 2 RV32I: 52 cases 350 commits 28 writes 1736 cycles
+pass 3 MDU: 14 cases 259 commits 12 writes 1916 cycles
+pass 3 RV32I: 52 cases 350 commits 28 writes 1377 cycles
+PASS: RV32IM retirement matches reference, 8 M mnemonics
+PASS: identical traces in both simulators
+
+## p_rv32im_random exit 0
+Assertions: 890236 fetched 823054 retired 1147898 operands 2033522 held 9912 cancelled 925005 blocked cycles
+Data RAM: 59190 writes matched to stores 289512 read-data checks 800 full comparisons
+MDU load-use waits 18743. Cycles with a result blocked by EX/MEM 29635
+MDU requests 114729 busy cycles 962274. While busy: 94790 older retirements 6482 RAM accesses. Resets in flight 32
+Stalled cycles: ireq 750429 irsp 501006 dreq 156620 drsp 124853 wb 917078
+Unstalled pass: 14114 load-use waits 22474 redirects. Resets 200, 160 with work in flight
+PASS: rv32i_pipeline_regression 4 passes 200 cases 815228 commits
+pass 0 hazard-heavy: 100 cases 89024 commits 8331 writes 244933 cycles
+pass 0 lab02: 100 cases 114783 commits 6438 writes 320131 cycles
+pass 1 hazard-heavy: 100 cases 89024 commits 8331 writes 378780 cycles
+pass 1 lab02: 100 cases 114783 commits 6438 writes 484356 cycles
+pass 2 hazard-heavy: 100 cases 89024 commits 8331 writes 448319 cycles
+pass 2 lab02: 100 cases 114783 commits 6438 writes 580801 cycles
+pass 3 hazard-heavy: 100 cases 89024 commits 8331 writes 379081 cycles
+pass 3 lab02: 100 cases 114783 commits 6438 writes 484254 cycles
+mnemonics 46/46, branch outcomes 12/12, stop causes 9/9, M instructions 28627
+random dependences producer x consumer x distance 1-4: 222/280
+random dependences with each class in between: 555/1260
+random dependences two producers, one per source: 167/348
+random dependences same register written twice: 103/180
+random dependences x0 written then read: 24/30
+PASS: RV32IM random differential, 200 programs
+Built simulation snapshot regression
+Assertions: 890236 fetched 823054 retired 1147898 operands 2033522 held 9912 cancelled 925005 blocked cycles
+Data RAM: 59190 writes matched to stores 289512 read-data checks 800 full comparisons
+MDU load-use waits 18743. Cycles with a result blocked by EX/MEM 29635
+MDU requests 114729 busy cycles 962274. While busy: 94790 older retirements 6482 RAM accesses. Resets in flight 32
+Stalled cycles: ireq 750429 irsp 501006 dreq 156620 drsp 124853 wb 917078
+Unstalled pass: 14114 load-use waits 22474 redirects. Resets 200, 160 with work in flight
+PASS: rv32i_pipeline_regression 4 passes 200 cases 815228 commits
+pass 0 hazard-heavy: 100 cases 89024 commits 8331 writes 244933 cycles
+pass 0 lab02: 100 cases 114783 commits 6438 writes 320131 cycles
+pass 1 hazard-heavy: 100 cases 89024 commits 8331 writes 378780 cycles
+pass 1 lab02: 100 cases 114783 commits 6438 writes 484356 cycles
+pass 2 hazard-heavy: 100 cases 89024 commits 8331 writes 448319 cycles
+pass 2 lab02: 100 cases 114783 commits 6438 writes 580801 cycles
+pass 3 hazard-heavy: 100 cases 89024 commits 8331 writes 379081 cycles
+pass 3 lab02: 100 cases 114783 commits 6438 writes 484254 cycles
+mnemonics 46/46, branch outcomes 12/12, stop causes 9/9, M instructions 28627
+random dependences producer x consumer x distance 1-4: 222/280
+random dependences with each class in between: 555/1260
+random dependences two producers, one per source: 167/348
+random dependences same register written twice: 103/180
+random dependences x0 written then read: 24/30
+PASS: RV32IM random differential, 200 programs
+PASS: identical traces in both simulators
+
+## p_rv32im_synth exit 0
+SYNTH pipeline_mdu 10 ns: 3.056 ns, 6.937 ns 15 levels multiplier/hl_reg/CLK -> multiplier/result_reg[31]/D
+SYNTH rv32im_pipeline_core 10 ns: -4.603 ns, 13.595 ns 18 levels slots/ex_mem/out_data_reg[109]/C -> imem_req_valid
+SYNTH rv32im_pipeline_system 10 ns: -4.087 ns, 13.479 ns 17 levels core/slots/ex_mem/out_data_reg[153]/C -> core/slots/id_ex/out_data_reg[0]/R
+ROUTE setup: 1.399 ns, 17.904 ns 17 levels core/slots/mem_wb/out_data_reg[8]/C -> core/fetch/pc_reg_0_1_24_29/RAMA/WE
+ROUTE internal hold: 0.114 ns, 0.293 ns 0 levels imem/rsp_error_reg/C -> core/fetch/response_reg_0_1_30_32/RAMB/I
+ROUTE port hold: -1.081 ns, 1.024 ns 1 levels rst_n -> core/slots/mem_wb/occupied_reg/D
+ROUTE cells: LUT 2099 FF 1184
+PASS: routed at 20 ns
+SYNTH pipeline_mdu 10 ns: 3.056 ns, 6.937 ns 15 levels multiplier/hl_reg/CLK -> multiplier/result_reg[31]/D
+SYNTH rv32im_pipeline_core 10 ns: -4.603 ns, 13.595 ns 18 levels slots/ex_mem/out_data_reg[109]/C -> imem_req_valid
+SYNTH rv32im_pipeline_system 10 ns: -4.087 ns, 13.479 ns 17 levels core/slots/ex_mem/out_data_reg[153]/C -> core/slots/id_ex/out_data_reg[0]/R
+ROUTE setup: 1.399 ns, 17.904 ns 17 levels core/slots/mem_wb/out_data_reg[8]/C -> core/fetch/pc_reg_0_1_24_29/RAMA/WE
+ROUTE internal hold: 0.114 ns, 0.293 ns 0 levels imem/rsp_error_reg/C -> core/fetch/response_reg_0_1_30_32/RAMB/I
+ROUTE port hold: -1.081 ns, 1.024 ns 1 levels rst_n -> core/slots/mem_wb/occupied_reg/D
+ROUTE cells: LUT 2099 FF 1184
+PASS: routed at 20 ns
+
+## p_rv32im_waves exit 0
+REPLAY: pass 0 case 0, 12 commits
+REPLAY: pass 0 case 1, 9 commits
+REPLAY: pass 0 case 2, 10 commits
+REPLAY: pass 0 case 3, 6 commits
+REPLAY: pass 0 case 4, 8 commits
+REPLAY: pass 2 case 5, 8 commits
+REPLAY: pass 0 case 6, 4 commits
+  ok  every instruction spends one cycle in each of ID, EX, MEM and WB
+  ok  12 retirements in 12 consecutive cycles
+  ok  distance 1: both operands come from EX/MEM
+  ok  distance 1 and 2: rs1 from EX/MEM, rs2 from MEM/WB
+  ok  x1 written twice in a row: both stages match and the newer value 60 is used, not 30
+  ok  register matches of all eight dependent instructions
+  ok  no stall cycles
+  ok  the dependent add waits 2 cycles in ID
+  ok  then takes the load result from MEM/WB
+  ok  2 cycles lost: 1 for the load's second MEM cycle, 1 more for the dependence
+  ok  with one independent instruction between, 1 wait cycle
+  ok  one redirect for the branch and one for the jump
+  ok  no wrong-path instruction reaches EX
+  ok  no wrong-path store or division request
+  ok  4 empty retirement cycles after each redirect
+  ok  exactly one request and one result per M instruction
+  ok  result taken on edge 3 (mul) and 19 (div)
+  ok  EX is held for 4 and 20 cycles
+  ok  the older stores retire while the MDU is busy
+  ok  the dependent add receives -100
+  ok  9 blocked request cycles keep address, strobe and data
+  ok  each of the 5 accesses enables the RAM once, in program order
+  ok  6 blocked retirement cycles keep WB unchanged
+  ok  cancel_ex when the fault is in MEM, stop in WB, recorded one cycle later
+  ok  cause is illegal instruction
+  ok  the older division retires and is the last retirement
+  ok  the younger store and multiplication send no request
+PASS: 7 waveforms
+
+## p_writeback_stage exit 0
+PASS: writeback_stage retirement, RF and faults 18 commits 15 writes 10 stops
+Built simulation snapshot writeback_sim
+PASS: writeback_stage retirement, RF and faults 18 commits 15 writes 10 stops
+PASS: writeback_stage retirement, RF and faults 18 commits 15 writes 10 stops
+PASS: writeback_stage retirement, RF and faults 18 commits 15 writes 10 stops
+
+## pipeline5-observer exit 0
+Assertions: 143626 fetched 135747 retired 154800 operands 317213 held 15985 cancelled 161877 blocked cycles
+Data RAM: 6257 writes matched to stores 23377 read-data checks 616 full comparisons
+MDU load-use waits 4778. Cycles with a result blocked by EX/MEM 3520
+MDU requests 16959 busy cycles 152709. While busy: 14093 older retirements 443 RAM accesses. Resets in flight 10
+Stalled cycles: ireq 113281 irsp 75218 dreq 12681 drsp 9591 wb 158661
+Unstalled pass: 1123 load-use waits 2166 redirects. Resets 154, 67 with work in flight
+PASS: rv32i_pipeline_regression 4 passes 154 cases 132532 commits
+pass 0 hazards: 19 cases 20339 commits 1417 writes 63817 cycles
+pass 0 lab02: 89 cases 597 commits 30 writes 2675 cycles
+pass 0 riscv-tests: 46 cases 12197 commits 104 writes 16061 cycles
+pass 1 hazards: 19 cases 20339 commits 1417 writes 90401 cycles
+pass 1 lab02: 89 cases 597 commits 30 writes 3507 cycles
+pass 1 riscv-tests: 46 cases 12197 commits 104 writes 37087 cycles
+pass 2 hazards: 19 cases 20339 commits 1417 writes 110226 cycles
+pass 2 lab02: 89 cases 597 commits 30 writes 4064 cycles
+pass 2 riscv-tests: 46 cases 12197 commits 104 writes 50155 cycles
+pass 3 hazards: 19 cases 20339 commits 1417 writes 90240 cycles
+pass 3 lab02: 89 cases 597 commits 30 writes 3602 cycles
+pass 3 riscv-tests: 46 cases 12197 commits 104 writes 37249 cycles
+coverage producer x consumer x distance 1-4: 280/280
+coverage with each class in between: 1260/1260
+coverage two producers, one per source: 348/348
+coverage same register written twice: 180/180
+coverage x0 written then read: 30/30
+PASS: RV32IM mixed dependences match reference, 154 programs
+RF snapshots 616
+
+## pipeline5_elab_iverilog exit 134
+/home/shane/Desktop/digital_ic/riscv-core/rtl/cores/rv32/multi_cycle/core/control_pkg.sv:62: assert: elab_type.cc:86: failed assertion scope
+Aborted (core dumped)
+
+## pipeline5_elab_xsim exit 0
+Built simulation snapshot system
+
+## pipeline5_ip exit 0
+Built simulation snapshot board
+PASS: pynq_z2_pipeline_top 45 LED checks, 969 traced commits, 691 cycles per run
+
+## single_cycle-observer exit 0
+RV32IM committed M instructions: 19
+PASS: all 271 RV32IM system checks passed.
+RF snapshots 271
+
+## single_cycle_elab_iverilog exit 0
+
+## single_cycle_elab_xsim exit 0
+Built simulation snapshot system
+
+## single_cycle_impl exit 0
+
+## single_cycle_ip exit 0
+Built simulation snapshot pynq_z2_top_tb_sim
+PASS: all 27 PYNQ-Z2 board checks passed.
+
+## single_cycle_reg_xsim exit 0
+Built simulation snapshot imem_tb_sim
+PASS: all 40 IMEM checks passed.
+Built simulation snapshot program_counter_tb_sim
+PASS: all 33 program counter checks passed.
+Built simulation snapshot instruction_fetch_tb_sim
+PASS: all 314 instruction fetch checks passed.
+Built simulation snapshot register_file_tb_sim
+PASS: all 1114 register file checks passed.
+Built simulation snapshot immediate_generator_tb_sim
+PASS: all 205 immediate generator checks passed.
+Built simulation snapshot alu_tb_sim
+PASS: all 1534 ALU checks passed.
+Built simulation snapshot instruction_decoder_tb_sim
+PASS: all 2318 instruction decoder checks passed.
+Built simulation snapshot branch_unit_tb_sim
+PASS: all 1040 branch unit checks passed.
+Built simulation snapshot next_pc_logic_tb_sim
+PASS: all 45 next PC logic checks passed.
+Built simulation snapshot data_memory_tb_sim
+PASS: all 2753 data memory checks passed.
+Built simulation snapshot load_store_unit_tb_sim
+PASS: all 950 load/store unit checks passed.
+Built simulation snapshot mdu_tb_sim
+PASS: all 6181 MDU checks passed.
+Built simulation snapshot rv32i_system_top_tb_sim
+PASS: all 232 RV32I system checks passed.
+Built simulation snapshot rv32im_instruction_decoder_tb_sim
+PASS: all 2329 RV32IM instruction decoder checks passed.
+Built simulation snapshot rv32im_system_top_tb_sim
+RV32IM committed M instructions: 19
+PASS: all 271 RV32IM system checks passed.
+PASS: all 27 PYNQ-Z2 board checks passed.
+
+## single_cycle_regression exit 0
+PASS: all 40 IMEM checks passed.
+PASS: invalid_depth rejected
+PASS: invalid_base rejected
+PASS: invalid_wrap rejected
+PASS: all 33 program counter checks passed.
+PASS: all 314 instruction fetch checks passed.
+PASS: all 1114 register file checks passed.
+PASS: all 205 immediate generator checks passed.
+PASS: all 1534 ALU checks passed.
+PASS: all 2318 instruction decoder checks passed.
+PASS: all 1040 branch unit checks passed.
+PASS: all 45 next PC logic checks passed.
+PASS: all 2753 data memory checks passed.
+PASS: invalid_depth rejected
+PASS: invalid_negative_depth rejected
+PASS: invalid_base rejected
+PASS: invalid_wrap rejected
+PASS: all 950 load/store unit checks passed.
+PASS: all 6181 MDU checks passed.
+PASS: all 232 RV32I system checks passed.
+PASS: all 2329 RV32IM instruction decoder checks passed.
+RV32IM committed M instructions: 19
+PASS: all 271 RV32IM system checks passed.
+PASS: all 27 PYNQ-Z2 board checks passed.
+
+## single_cycle_sim exit 0
+RV32IM committed M instructions: 19
+PASS: all 271 RV32IM system checks passed.
+
+## single_cycle_synth exit 0
+
+## single_cycle_xsim exit 0
+Built simulation snapshot rv32im_system_top_tb_sim
+RV32IM committed M instructions: 19
+PASS: all 271 RV32IM system checks passed.

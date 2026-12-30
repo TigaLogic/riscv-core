@@ -1,5 +1,7 @@
 # RV32 工程架构与迁移说明
 
+> 本文记录首次双核迁移的历史方案。当前开发顺序、Lab03 接入和独立生产核规则以[仓库架构](../architecture/repository_architecture.md)为准。
+
 ## 起点和范围
 
 基于 `0888c1dbb5659aab1a58d52eadf3ece225b89b72`，原分支 main，审计时没有 Git 标签。原工作树包括两个已提交的核、两个根 README 的流水线修改和 165 个未跟踪的流水线文件。各架构另有本地 build，含 Vivado 工程、检查点、波形、镜像、日志和位流。工作区的 AGENTS.md 是本地忽略文件，其中微架构进度早于 Lab 02。本次采用用户指定的 RV32 路线。原树没有根 Makefile、CoreMark 运行结果或可继承的项目 LICENSE，授权条款待权利人指定。
@@ -18,7 +20,7 @@
 | 两核 scripts | [仿真](../../scripts/simulation/)、[回归](../../scripts/regression/)、[综合与布线](../../scripts/synthesis/) | 功能目录下按核划分。板级流程在 fpga/pynq_z2/scripts，程序构建在 software/tools |
 | 两核 README 和 README.zh-CN | labs/lab01_single_cycle、labs/lab02_multi_cycle | 每个实验的双语手册直接索引源码、接口与验证记录 |
 | 两核 build | build/legacy/single_cycle、build/legacy/multi_cycle | 归档原有本地产物，生成工程内部可能含历史绝对路径。新构建应从源码运行 |
-| rv32im-pipeline | 原工作区路径 | 独立保留未跟踪输入。见 [Lab 03 接入条件](../../labs/lab03_pipeline5/README.zh-CN.md) |
+| rv32im-pipeline | 原工作区路径 | 独立保留未跟踪输入。见 [Lab 03 接入条件](../../labs/lab03_five_stage_pipeline/docs/import/README.zh-CN.md) |
 
 根 Make 入口直接读取正式目录，按编译清单选择源文件。Bash 以脚本位置定位仓库根目录，Vivado Tcl 通过 info script 定位输入。Lab 01 和 Lab 02 的旧目录及 common/rtl 兼容链接已移除。仿真器所需的镜像和期望值会复制到运行目录，保留测试平台原有的相对读取路径。波形与报告按核隔离，精选记录另存入 Lab 文档。未跟踪的流水线工作区沿用自己的脚本入口，仅调整对外路径。
 

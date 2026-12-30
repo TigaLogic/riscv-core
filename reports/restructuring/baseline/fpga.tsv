@@ -1,0 +1,8 @@
+target	LUT	FF	DSP	BRAM_tile	WNS_ns	TNS_ns	WHS_ns	THS_ns	bit_sha256
+single_cycle_ooc_125ns	2896	140	4	0	12.339	0.000	0.283	0.000	-
+multi_cycle_ooc_10ns	1623	726	4	14	-7.780	-2165.711	0.090	0.000	-
+pipeline5_ooc_10ns	1959	1184	4	9	-4.087	N/A	N/A	N/A	-
+pipeline5_route_20ns	1873	1184	4	9	1.399	0.000	-1.081	-7.878	-
+single_cycle_board_160ns	2760	97	4	0	14.480	0.000	0.122	0.000	6af85b3e234bee431f21ae8de7d15aa9d38a825028eef2b7c4fd941c27a7582b
+multi_cycle_board_20ns	1506	664	4	16	0.876	0.000	0.088	0.000	7836686068e5effc819a086028ec29e5eb911ecb597e329fd66254513b7a3bf9
+pipeline5_board_20ns	1830	797	4	16	1.805	0.000	0.098	0.000	a12c4115f3df8866cdce84ef278366f98323417883467a93ec9b9bc96c5b83c9

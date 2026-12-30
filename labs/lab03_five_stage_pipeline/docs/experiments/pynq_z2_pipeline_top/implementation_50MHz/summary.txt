@@ -1,0 +1,1 @@
+words=215 commits=323 cycles=1868 mnemonics=46 stop_pc=00000330

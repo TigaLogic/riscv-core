@@ -4,49 +4,55 @@
 
 本项目以 RV32IM 为起点，面向可配置、可复用的嵌入式 RV32 处理器 IP。各核独立控制时序，通过显式接口共享 [公共 RTL](rtl/common/)。目前验证范围是 RV32I 和 M 扩展的既有实现，指令覆盖、异常与存储限制见各 Lab 记录。
 
-## 六个里程碑与 Lab 路线
+## Phase 2 路线与当前状态
 
-| 里程碑 | Lab 与目标 | 整核状态 |
+Lab 是按顺序推进的学习和验收里程碑。一个 CPU 版本可经历多个 Lab。前三个核保留各自的数据通路和周期行为。Production Core 作为长期工程 IP 独立演进，Lab11 只承担该阶段的集成验收。完成 Lab08 后启动 Phase 3 与魔塔 SoC 集成，同时继续按顺序完成 Lab09–11。
+
+| Lab | 目标 | 状态 |
 |---|---|---|
-| [single_cycle](labs/lab01_single_cycle/README.zh-CN.md) | 01 单周期 | IMPLEMENTED · SIMULATED · SYNTHESIZED · TIMING VERIFIED · HARDWARE VERIFIED (6.25 MHz) |
-| [multi_cycle](labs/lab02_multi_cycle/README.zh-CN.md) | 02 多周期 | IMPLEMENTED · SIMULATED · SYNTHESIZED · TIMING VERIFIED · HARDWARE VERIFIED (50 MHz)，100 MHz 未收敛 |
-| [pipeline5](labs/lab03_pipeline5/README.zh-CN.md) | 03 五级阻塞流水线 | DESIGNED，待正式接入 |
-| embedded | 04 CSR、陷阱与中断 → 05 特权与 PMP → 06 ISA 扩展与取指优化 → 07 缓存和存储子系统 → 08 总线和内存顺序 | PLANNED |
-| high_performance | 09 分支预测 → 10 非阻塞执行 | PLANNED |
-| production | 11 调试、RTOS 与核验收 | PLANNED，内部工程目标 |
+| 01 | [单周期 single_cycle](labs/lab01_single_cycle/README.zh-CN.md) | 组合 MDU、异步读。已有 6.25 MHz 板测 |
+| 02 | [多周期 multi_cycle](labs/lab02_multi_cycle/README.zh-CN.md) | FSM、同步 BRAM。已有 50 MHz 板测，100 MHz 未通过 |
+| 03 | [五级流水线 pipeline5](labs/lab03_five_stage_pipeline/README.zh-CN.md) | IF/ID/EX/MEM/WB、阻塞 MDU。03.21 通过 50 MHz 实板自检和 BTN0 重启验证。03.22 基准待做 |
+| 04 | CSR、陷阱与中断 | 计划 |
+| 05 | PMP 与特权模式 | 计划 |
+| 06 | ISA 扩展 | 计划 |
+| 07 | 正式引入 Cache | 计划 |
+| 08 | 正式引入 AXI 接口 | 计划 |
+| 09 | 分支预测 | 计划 |
+| 10 | 非阻塞执行 | 计划 |
+| 11 | 调试、RTOS 与核集成 | 计划 |
 
-## 目录与构建
+## 工程组织与验证
 
-[工程架构](docs/development/repository_architecture.md) 说明源码、配置和依赖。核位于 `rtl/cores/rv32/`，验证位于 `verification/cores/`，程序位于 `software/tests/`，板级工程位于 `fpga/pynq_z2/`。从仓库根执行，CORE 可取 single_cycle 或 multi_cycle。需要 Bash、GNU Make、Python 3.9+、Icarus 11、RISC-V GNU Binutils 和 Vivado 2024.1 系列。
+[仓库架构](docs/architecture/repository_architecture.md)说明公共 IP、核与实验的边界。核的 SystemVerilog 源表在 configs 下，按包、模块、系统的顺序独立编译。rtl/common 存放复用模块，rtl/cores/rv32 存放各核。verification/cores 存放测试平台、断言和参考模型，software/tests 存放程序、镜像与生成器。labs 保留各阶段的双语手册、规范、图和实验记录。
+
+| 核 | 编译顺序 | 顶层与时钟 | 既有验证范围 |
+|---|---|---|---|
+| single_cycle | [19 项](configs/single_cycle/rtl.f) | [配置](configs/single_cycle/core.sh) | 40 个 RV32I 助记符和 8 条 M 指令 |
+| multi_cycle | [23 项](configs/multi_cycle/rtl.f) | [配置](configs/multi_cycle/core.sh) | 38 条 RV32I 与 8 条 M 正常提交，ECALL/EBREAK 停机 |
+| pipeline5 | [36 项](configs/pipeline5/rtl.f) | [配置](configs/pipeline5/core.sh) | 同步存储器，整核默认 ENABLE_M=0，RV32IM 回归和板顶启用 M |
+
+从仓库根运行。需要 Bash、GNU Make、Python 3.9+、Icarus 11、RISC-V GNU Binutils。XSim、综合和实现需要 Vivado 2024.1 系列，流水线绘图还需 matplotlib。test 与 sim 执行整核冒烟。前两核默认 Icarus，可选 SIM=xsim。流水线沿用双模拟器比较，完整回归还包括单元综合、冒险、随机、波形和板级行为测试。无 CORE 的 regression 顺序运行三核。Lab02 和 Lab03 可用 SUITE 追加 46 个外部程序。输出位于 build 下。
 
 ```bash
-make sim CORE=single_cycle
-make regression CORE=multi_cycle
+make help
+make test CORE=single_cycle
 source /path/to/Vivado/2024.1/settings64.sh
 make sim CORE=multi_cycle SIM=xsim
-make synth CORE=single_cycle
-make impl CORE=multi_cycle
-```
-
-PYNQ-Z2 使用 xc7z020clg400-1。默认仿真使用 Icarus。综合为独立设计分析，板级实现生成位流。每次构建使用独立的 `build/` 子目录。[迁移回归记录](docs/verification/repository_refactoring.md) 区分本次运行与历史板测。Lab 02 历史 224 个程序中，默认运行 178 个，其余 46 个需要 `SUITE=/path/to/riscv-tests`。CoreMark 尚无分数，BENCHMARK VERIFIED 待测。未来核及 CoreMark 入口返回非零。
-
-复现 224 个程序可执行下列命令。板测记录见 [Lab 01](labs/lab01_single_cycle/docs/experiments/pynq_z2/board_validation.md) 与 [Lab 02](labs/lab02_multi_cycle/docs/experiments/pynq_z2_multicycle_top/verification.md)。指令约束、模块接口和工具细节见[单周期手册](labs/lab01_single_cycle/README.zh-CN.md)和[多周期手册](labs/lab02_multi_cycle/README.zh-CN.md)。
-
-```bash
+make test CORE=pipeline5
 make regression CORE=multi_cycle SUITE=/path/to/riscv-tests
+make regression
+make synth CORE=single_cycle
+make impl CORE=pipeline5
 ```
 
-两个核均已重新通过 Icarus 回归、XSim 整核测试、综合与板级实现。Lab 02 的 224 个程序共 127,504 次提交，迁移前后轨迹一致。重新布线的建立余量分别为 +14.480 ns 和 +0.876 ns。HARDWARE VERIFIED 引用历史上板自检。
+## FPGA 与 PYNQ-Z2 验证
 
-## 源码与配置
+[板级工程](fpga/pynq_z2/)使用 xc7z020clg400-1 与 125 MHz 输入。synth 生成独立综合报告，流水线还做 20 ns 独立布线。impl 使用对应 XDC、Clocking Wizard 与自检 ROM，检查时序和 DRC 后在 build/pynq_z2 下生成位流，不会烧录。检查 implementation_result.txt 和位流哈希，多周期和流水线还要检查路由网表仿真。确认板卡、镜像和时钟后再单独通过 JTAG 验证 LED 签名和 BTN0 重启。
 
-| 入口 | 单周期 | 多周期 |
-|---|---|---|
-| 编译顺序 | [19 个源文件](configs/single_cycle/rtl.f) | [23 个源文件](configs/multi_cycle/rtl.f) |
-| 顶层、回归与时钟 | [single_cycle](configs/single_cycle/core.sh) | [multi_cycle](configs/multi_cycle/core.sh) |
-| 支持范围 | 40 条 RV32I 指令助记符及 8 条 M 扩展指令 | 38 条 RV32I 指令和 8 条 M 扩展指令正常提交，ECALL 和 EBREAK 停机 |
+[Lab01 板测](labs/lab01_single_cycle/docs/experiments/pynq_z2/board_validation.md)和 [Lab02 板测](labs/lab02_multi_cycle/docs/experiments/pynq_z2_multicycle_top/verification.md)来自历史验收。[Lab03 板级实现](labs/lab03_five_stage_pipeline/docs/experiments/pynq_z2_pipeline_top/verification.md)满足 50 MHz。[03.21 实板记录](labs/lab03_five_stage_pipeline/docs/experiments/pynq_z2_pipeline_top/hardware_2026-12-29/verification.md)包含 JTAG 配置状态和用户确认的自检及 BTN0 重启结果。独立系统 100 MHz 未收敛。Icarus 11 单独展开多周期和流水线系统顶层存在内部断言，使用原有 TB 或 XSim。见[本轮回归](reports/restructuring/regression_comparison.md)、[迁移映射](docs/maintenance/migration_map.md)与[早期双核记录](docs/verification/repository_refactoring.md)。
 
-两个核均使用独立指令和数据存储器。CSR、中断、特权模式、压缩指令和缓存属于后续实验。编译清单以仓库根目录为基准。板级时钟、复位和引脚约束集中在 [PYNQ-Z2](fpga/pynq_z2/)。回归产物与位流分别写入 `build/<core>/` 和 `build/pynq_z2/<core>/`。
+复现 Lab02 全部 224 个程序使用上面的 SUITE 命令。两核的首次迁移记录中，Lab02 共提交 127,504 条指令，迁移前后轨迹一致。Lab01 和 Lab02 板级建立余量分别为 +14.480 ns 和 +0.876 ns。当前三核均使用独立的指令和数据存储器。CSR、中断、特权模式、压缩指令和缓存尚未集成。
 
 ## Lab 01 实现与历史证据
 
